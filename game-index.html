@@ -1,0 +1,1233 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>COMP 465 RTS | Buildings &amp; Units</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Serif:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/game-index.css" />
+    <script src="js/game-index.js" defer></script>
+  </head>
+
+  <body>
+    <div class="site-container">
+      <header>
+        <div class="content-wrap">
+          <h1>Buildings &amp; Units</h1>
+          <h2>Phase 3 Balance Targets</h2>
+          <p>Costs, build times, requirements, and gameplay stats for the RTS roster.</p>
+          <p class="as-of-date"><strong>As of:</strong> November 30, 2026</p>
+        </div>
+      </header>
+
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="project.html">Project Overview</a>
+        <a href="game-index.html" aria-current="page">Buildings &amp; Units</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="changelog.html">Changelog</a>
+      </nav>
+
+      <main class="page-content catalog">
+        <section aria-labelledby="balance-notes-title">
+          <h2 id="balance-notes-title">Balance Notes</h2>
+          <p>These are Phase 3 targets for the Unity build. Costs are paid once per item. Times are real seconds at normal speed, and movement and attack distances use Unity units.</p>
+          <p>Standard opening target: 10,000 Money, 12 manpower capacity, one Humvee, and the six starting warehouses. Stock them with 400 Wood, 500 Metal, 150 Electronics, 300 Fuel, 150 Food, and 150 Water. Build the Headquarters and Maintenance from those supplies. The preplaced heavy vehicles are for sandbox testing.</p>
+          <p>Building times are proposed delays that start when the builder gets in range. They need a construction timer in Unity. Training times use the production queue. This balance pass uses health for durability and assigns no separate armor, power, upkeep, unlocks, or upgrade values.</p>
+        </section>
+
+        <div class="catalog-toolbar" hidden>
+          <div class="catalog-categories" role="group" aria-label="Entry type">
+            <button type="button" data-category="buildings" aria-pressed="true" aria-controls="buildings">Buildings</button>
+            <button type="button" data-category="units" aria-pressed="false" aria-controls="units">Units</button>
+          </div>
+          <label class="catalog-search">
+            Search the roster
+            <input type="search" aria-controls="buildings units" placeholder="Name, role, resource, or requirement" />
+          </label>
+        </div>
+        <p class="catalog-count" role="status"></p>
+
+        <section class="catalog-section" id="buildings" aria-labelledby="buildings-title">
+          <h2 id="buildings-title">Buildings</h2>
+          <details class="catalog-entry" id="headquarters">
+            <summary>
+              <span class="catalog-entry-name">Headquarters</span>
+              <span class="catalog-entry-faction">Player · Primary command building</span>
+              <span class="catalog-entry-key-stats">
+                <span><strong>Cost:</strong> 1,000 Money · 150 Wood · 200 Metal · 50 Electronics</span>
+                <span><strong>Build time:</strong> 25 s</span>
+                <span><strong>Requires:</strong> Humvee, listed resources, and open grid space</span>
+              </span>
+            </summary>
+            <div class="catalog-entry-details">
+              <p>The first production building for the player. It trains Humvees for construction, scouting, and early defense.</p>
+              <div class="catalog-entry-fields">
+              <div>
+                <h3>Construction &amp; durability</h3>
+                <dl>
+                  <div>
+                    <dt>Builder</dt>
+                    <dd>Humvee</dd>
+                  </div>
+                  <div>
+                    <dt>Health</dt>
+                    <dd>1,000</dd>
+                  </div>
+                  <div>
+                    <dt>Footprint</dt>
+                    <dd>1 × 1 grid cells</dd>
+                  </div>
+                </dl>
+              </div>
+              <div>
+                <h3>Production &amp; capacity</h3>
+                <dl>
+                  <div>
+                    <dt>Produces</dt>
+                    <dd>Humvee</dd>
+                  </div>
+                </dl>
+              </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="catalog-entry" id="barracks">
+            <summary>
+              <span class="catalog-entry-name">Barracks</span>
+              <span class="catalog-entry-faction">Player · Manpower support</span>
+              <span class="catalog-entry-key-stats">
+                <span><strong>Cost:</strong> 300 Money · 100 Wood · 50 Metal · 10 Electronics</span>
+                <span><strong>Build time:</strong> 12 s</span>
+                <span><strong>Requires:</strong> Humvee, listed resources, and open grid space</span>
+              </span>
+            </summary>
+            <div class="catalog-entry-details">
+              <p>Increases the number of vehicles the player can field.</p>
+              <div class="catalog-entry-fields">
+              <div>
+                <h3>Construction &amp; durability</h3>
+                <dl>
+                  <div>
+                    <dt>Builder</dt>
+                    <dd>Humvee</dd>
+                  </div>
+                  <div>
+                    <dt>Health</dt>
+                    <dd>400</dd>
+                  </div>
+                  <div>
+                    <dt>Footprint</dt>
+                    <dd>1 × 1 grid cells</dd>
+                  </div>
+                </dl>
+              </div>
+              <div>
+                <h3>Production &amp; capacity</h3>
+                <dl>
+                  <div>
+                    <dt>Produces</dt>
+                    <dd>None</dd>
+                  </div>
+                  <div>
+                    <dt>Manpower capacity</dt>
+                    <dd>+10</dd>
+                  </div>
+                </dl>
+              </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="catalog-entry" id="maintenance">
+            <summary>
+              <span class="catalog-entry-name">Maintenance</span>
+              <span class="catalog-entry-faction">Player · Logistics vehicle production</span>
+              <span class="catalog-entry-key-stats">
+                <span><strong>Cost:</strong> 400 Money · 75 Wood · 125 Metal · 30 Electronics</span>
+                <span><strong>Build time:</strong> 18 s</span>
+                <span><strong>Requires:</strong> Humvee, listed resources, and open grid space</span>
+              </span>
+            </summary>
+            <div class="catalog-entry-details">
+              <p>Produces the Heavy Duty Truck for material transport and road construction.</p>
+              <div class="catalog-entry-fields">
+              <div>
+                <h3>Construction &amp; durability</h3>
+                <dl>
+                  <div>
+                    <dt>Builder</dt>
+                    <dd>Humvee</dd>
+                  </div>
+                  <div>
+                    <dt>Health</dt>
+                    <dd>550</dd>
+                  </div>
+                  <div>
+                    <dt>Footprint</dt>
+                    <dd>2 × 1 grid cells</dd>
+                  </div>
+                </dl>
+              </div>
+              <div>
+                <h3>Production &amp; capacity</h3>
+                <dl>
+                  <div>
+                    <dt>Produces</dt>
+                    <dd>Heavy Duty Truck (HDT)</dd>
+                  </div>
+                </dl>
+              </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="catalog-entry" id="heavy-truck-production-depot">
+            <summary>
+              <span class="catalog-entry-name">Heavy Truck Production Depot</span>
+              <span class="catalog-entry-faction">Player · Heavy wheeled vehicle production</span>
+              <span class="catalog-entry-key-stats">
+                <span><strong>Cost:</strong> 600 Money · 75 Wood · 200 Metal · 40 Electronics</span>
+                <span><strong>Build time:</strong> 22 s</span>
+                <span><strong>Requires:</strong> Humvee, listed resources, and open grid space</span>
+              </span>
+            </summary>
+            <div class="catalog-entry-details">
+              <p>Produces the specialist fuel carrier and wheeled rocket artillery.</p>
+              <div class="catalog-entry-fields">
+              <div>
+                <h3>Construction &amp; durability</h3>
+                <dl>
+                  <div>
+                    <dt>Builder</dt>
+                    <dd>Humvee</dd>
+                  </div>
+                  <div>
+                    <dt>Health</dt>
+                    <dd>700</dd>
+                  </div>
+                  <div>
+                    <dt>Footprint</dt>
+                    <dd>2 × 1 grid cells</dd>
+                  </div>
+                </dl>
+              </div>
+              <div>
+                <h3>Production &amp; capacity</h3>
+                <dl>
+                  <div>
+                    <dt>Produces</dt>
+                    <dd>Fuel Truck and HIMARS</dd>
+                  </div>
+                </dl>
+              </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="catalog-entry" id="tracked-vehicle-production">
+            <summary>
+              <span class="catalog-entry-name">Tracked Vehicle Production</span>
+              <span class="catalog-entry-faction">Player · Tracked vehicle production</span>
+              <span class="catalog-entry-key-stats">
+                <span><strong>Cost:</strong> 800 Money · 50 Wood · 300 Metal · 75 Electronics</span>
+                <span><strong>Build time:</strong> 25 s</span>
+                <span><strong>Requires:</strong> Humvee, listed resources, and open grid space</span>
+              </span>
+            </summary>
+            <div class="catalog-entry-details">
+              <p>Produces the Battle Tank for direct combat and Tracked Artillery for indirect fire.</p>
+              <div class="catalog-entry-fields">
+              <div>
+                <h3>Construction &amp; durability</h3>
+                <dl>
+                  <div>
+                    <dt>Builder</dt>
+                    <dd>Humvee</dd>
+                  </div>
+                  <div>
+                    <dt>Health</dt>
+                    <dd>850</dd>
+                  </div>
+                  <div>
+                    <dt>Footprint</dt>
+                    <dd>2 × 1 grid cells</dd>
+                  </div>
+                </dl>
+              </div>
+              <div>
+                <h3>Production &amp; capacity</h3>
+                <dl>
+                  <div>
+                    <dt>Produces</dt>
+                    <dd>Battle Tank and Tracked Artillery</dd>
+                  </div>
+                </dl>
+              </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="catalog-entry" id="food-warehouse">
+            <summary>
+              <span class="catalog-entry-name">Food Warehouse</span>
+              <span class="catalog-entry-faction">Player · Resource storage</span>
+              <span class="catalog-entry-key-stats">
+                <span><strong>Cost:</strong> 150 Money · 75 Wood · 25 Metal</span>
+                <span><strong>Build time:</strong> 8 s</span>
+                <span><strong>Requires:</strong> Humvee, listed resources, and open grid space</span>
+              </span>
+            </summary>
+            <div class="catalog-entry-details">
+              <p>Accepts food deliveries and makes the stored resource available to the player.</p>
+              <div class="catalog-entry-fields">
+              <div>
+                <h3>Construction &amp; durability</h3>
+                <dl>
+                  <div>
+                    <dt>Builder</dt>
+                    <dd>Humvee</dd>
+                  </div>
+                  <div>
+                    <dt>Health</dt>
+                    <dd>300</dd>
+                  </div>
+                  <div>
+                    <dt>Footprint</dt>
+                    <dd>3 × 1 grid cells</dd>
+                  </div>
+                </dl>
+              </div>
+              <div>
+                <h3>Production &amp; capacity</h3>
+                <dl>
+                  <div>
+                    <dt>Produces</dt>
+                    <dd>None</dd>
+                  </div>
+                  <div>
+                    <dt>Stores</dt>
+                    <dd>Food</dd>
+                  </div>
+                  <div>
+                    <dt>Capacity</dt>
+                    <dd>1,000 Food</dd>
+                  </div>
+                </dl>
+              </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="catalog-entry" id="water-warehouse">
+            <summary>
+              <span class="catalog-entry-name">Water Warehouse</span>
+              <span class="catalog-entry-faction">Player · Resource storage</span>
+              <span class="catalog-entry-key-stats">
+                <span><strong>Cost:</strong> 150 Money · 75 Wood · 25 Metal</span>
+                <span><strong>Build time:</strong> 8 s</span>
+                <span><strong>Requires:</strong> Humvee, listed resources, and open grid space</span>
+              </span>
+            </summary>
+            <div class="catalog-entry-details">
+              <p>Accepts water deliveries and makes the stored resource available to the player.</p>
+              <div class="catalog-entry-fields">
+              <div>
+                <h3>Construction &amp; durability</h3>
+                <dl>
+                  <div>
+                    <dt>Builder</dt>
+                    <dd>Humvee</dd>
+                  </div>
+                  <div>
+                    <dt>Health</dt>
+                    <dd>300</dd>
+                  </div>
+                  <div>
+                    <dt>Footprint</dt>
+                    <dd>3 × 1 grid cells</dd>
+                  </div>
+                </dl>
+              </div>
+              <div>
+                <h3>Production &amp; capacity</h3>
+                <dl>
+                  <div>
+                    <dt>Produces</dt>
+                    <dd>None</dd>
+                  </div>
+                  <div>
+                    <dt>Stores</dt>
+                    <dd>Water</dd>
+                  </div>
+                  <div>
+                    <dt>Capacity</dt>
+                    <dd>1,000 Water</dd>
+                  </div>
+                </dl>
+              </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="catalog-entry" id="fuel-warehouse">
+            <summary>
+              <span class="catalog-entry-name">Fuel Warehouse</span>
+              <span class="catalog-entry-faction">Player · Resource storage</span>
+              <span class="catalog-entry-key-stats">
+                <span><strong>Cost:</strong> 150 Money · 75 Wood · 25 Metal</span>
+                <span><strong>Build time:</strong> 8 s</span>
+                <span><strong>Requires:</strong> Humvee, listed resources, and open grid space</span>
+              </span>
+            </summary>
+            <div class="catalog-entry-details">
+              <p>Accepts fuel deliveries and makes the stored resource available to the player.</p>
+              <div class="catalog-entry-fields">
+              <div>
+                <h3>Construction &amp; durability</h3>
+                <dl>
+                  <div>
+                    <dt>Builder</dt>
+                    <dd>Humvee</dd>
+                  </div>
+                  <div>
+                    <dt>Health</dt>
+                    <dd>300</dd>
+                  </div>
+                  <div>
+                    <dt>Footprint</dt>
+                    <dd>3 × 1 grid cells</dd>
+                  </div>
+                </dl>
+              </div>
+              <div>
+                <h3>Production &amp; capacity</h3>
+                <dl>
+                  <div>
+                    <dt>Produces</dt>
+                    <dd>None</dd>
+                  </div>
+                  <div>
+                    <dt>Stores</dt>
+                    <dd>Fuel</dd>
+                  </div>
+                  <div>
+                    <dt>Capacity</dt>
+                    <dd>3,000 Fuel</dd>
+                  </div>
+                </dl>
+              </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="catalog-entry" id="wood-warehouse">
+            <summary>
+              <span class="catalog-entry-name">Wood Warehouse</span>
+              <span class="catalog-entry-faction">Player · Resource storage</span>
+              <span class="catalog-entry-key-stats">
+                <span><strong>Cost:</strong> 150 Money · 75 Wood · 25 Metal</span>
+                <span><strong>Build time:</strong> 8 s</span>
+                <span><strong>Requires:</strong> Humvee, listed resources, and open grid space</span>
+              </span>
+            </summary>
+            <div class="catalog-entry-details">
+              <p>Accepts wood deliveries and makes the stored resource available to the player.</p>
+              <div class="catalog-entry-fields">
+              <div>
+                <h3>Construction &amp; durability</h3>
+                <dl>
+                  <div>
+                    <dt>Builder</dt>
+                    <dd>Humvee</dd>
+                  </div>
+                  <div>
+                    <dt>Health</dt>
+                    <dd>300</dd>
+                  </div>
+                  <div>
+                    <dt>Footprint</dt>
+                    <dd>3 × 1 grid cells</dd>
+                  </div>
+                </dl>
+              </div>
+              <div>
+                <h3>Production &amp; capacity</h3>
+                <dl>
+                  <div>
+                    <dt>Produces</dt>
+                    <dd>None</dd>
+                  </div>
+                  <div>
+                    <dt>Stores</dt>
+                    <dd>Wood</dd>
+                  </div>
+                  <div>
+                    <dt>Capacity</dt>
+                    <dd>1,000 Wood</dd>
+                  </div>
+                </dl>
+              </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="catalog-entry" id="metal-warehouse">
+            <summary>
+              <span class="catalog-entry-name">Metal Warehouse</span>
+              <span class="catalog-entry-faction">Player · Resource storage</span>
+              <span class="catalog-entry-key-stats">
+                <span><strong>Cost:</strong> 150 Money · 75 Wood · 25 Metal</span>
+                <span><strong>Build time:</strong> 8 s</span>
+                <span><strong>Requires:</strong> Humvee, listed resources, and open grid space</span>
+              </span>
+            </summary>
+            <div class="catalog-entry-details">
+              <p>Accepts metal deliveries and makes the stored resource available to the player.</p>
+              <div class="catalog-entry-fields">
+              <div>
+                <h3>Construction &amp; durability</h3>
+                <dl>
+                  <div>
+                    <dt>Builder</dt>
+                    <dd>Humvee</dd>
+                  </div>
+                  <div>
+                    <dt>Health</dt>
+                    <dd>300</dd>
+                  </div>
+                  <div>
+                    <dt>Footprint</dt>
+                    <dd>3 × 1 grid cells</dd>
+                  </div>
+                </dl>
+              </div>
+              <div>
+                <h3>Production &amp; capacity</h3>
+                <dl>
+                  <div>
+                    <dt>Produces</dt>
+                    <dd>None</dd>
+                  </div>
+                  <div>
+                    <dt>Stores</dt>
+                    <dd>Metal</dd>
+                  </div>
+                  <div>
+                    <dt>Capacity</dt>
+                    <dd>1,000 Metal</dd>
+                  </div>
+                </dl>
+              </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="catalog-entry" id="electronics-warehouse">
+            <summary>
+              <span class="catalog-entry-name">Electronics Warehouse</span>
+              <span class="catalog-entry-faction">Player · Resource storage</span>
+              <span class="catalog-entry-key-stats">
+                <span><strong>Cost:</strong> 150 Money · 75 Wood · 25 Metal</span>
+                <span><strong>Build time:</strong> 8 s</span>
+                <span><strong>Requires:</strong> Humvee, listed resources, and open grid space</span>
+              </span>
+            </summary>
+            <div class="catalog-entry-details">
+              <p>Accepts electronics deliveries and makes the stored resource available to the player.</p>
+              <div class="catalog-entry-fields">
+              <div>
+                <h3>Construction &amp; durability</h3>
+                <dl>
+                  <div>
+                    <dt>Builder</dt>
+                    <dd>Humvee</dd>
+                  </div>
+                  <div>
+                    <dt>Health</dt>
+                    <dd>300</dd>
+                  </div>
+                  <div>
+                    <dt>Footprint</dt>
+                    <dd>3 × 1 grid cells</dd>
+                  </div>
+                </dl>
+              </div>
+              <div>
+                <h3>Production &amp; capacity</h3>
+                <dl>
+                  <div>
+                    <dt>Produces</dt>
+                    <dd>None</dd>
+                  </div>
+                  <div>
+                    <dt>Stores</dt>
+                    <dd>Electronics</dd>
+                  </div>
+                  <div>
+                    <dt>Capacity</dt>
+                    <dd>1,000 Electronics</dd>
+                  </div>
+                </dl>
+              </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="catalog-entry" id="road-segments">
+            <summary>
+              <span class="catalog-entry-name">Road Segments</span>
+              <span class="catalog-entry-faction">Player · Infrastructure</span>
+              <span class="catalog-entry-key-stats">
+                <span><strong>Cost:</strong> Free</span>
+                <span><strong>Build time:</strong> Instant when the builder is in range</span>
+                <span><strong>Requires:</strong> Heavy Duty Truck and open road grid space</span>
+              </span>
+            </summary>
+            <div class="catalog-entry-details">
+              <p>Place connected road pieces to lay out a route. The set includes two straight pieces, four curves, four T-junctions, and one crossing.</p>
+              <div class="catalog-entry-fields">
+              <div>
+                <h3>Placement</h3>
+                <dl>
+                  <div>
+                    <dt>Builder</dt>
+                    <dd>Heavy Duty Truck (HDT)</dd>
+                  </div>
+                  <div>
+                    <dt>Footprint</dt>
+                    <dd>1 road grid cell per piece</dd>
+                  </div>
+                </dl>
+              </div>
+              <div>
+                <h3>Gameplay</h3>
+                <dl>
+                  <div>
+                    <dt>Health</dt>
+                    <dd>Not applicable</dd>
+                  </div>
+                  <div>
+                    <dt>Production and storage</dt>
+                    <dd>None</dd>
+                  </div>
+                </dl>
+              </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="catalog-entry" id="enemy-headquarters">
+            <summary>
+              <span class="catalog-entry-name">Enemy Headquarters</span>
+              <span class="catalog-entry-faction">Enemy · AI command and production</span>
+              <span class="catalog-entry-key-stats">
+                <span><strong>Cost:</strong> Scenario placed</span>
+                <span><strong>Build time:</strong> Scenario placed</span>
+                <span><strong>Requires:</strong> Starting map setup</span>
+              </span>
+            </summary>
+            <div class="catalog-entry-details">
+              <p>The scenario starts with this headquarters, which produces the Humvees the AI assigns to patrol, attack, or collect resources.</p>
+              <div class="catalog-entry-fields">
+              <div>
+                <h3>Durability</h3>
+                <dl>
+                  <div>
+                    <dt>Health</dt>
+                    <dd>1,000</dd>
+                  </div>
+                </dl>
+              </div>
+              <div>
+                <h3>Production</h3>
+                <dl>
+                  <div>
+                    <dt>Produces</dt>
+                    <dd>Enemy Humvee</dd>
+                  </div>
+                </dl>
+              </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="catalog-entry" id="enemy-warehouse">
+            <summary>
+              <span class="catalog-entry-name">Enemy Warehouse</span>
+              <span class="catalog-entry-faction">Enemy · AI logistics</span>
+              <span class="catalog-entry-key-stats">
+                <span><strong>Cost:</strong> Scenario placed</span>
+                <span><strong>Build time:</strong> Scenario placed</span>
+                <span><strong>Requires:</strong> Starting map setup</span>
+              </span>
+            </summary>
+            <div class="catalog-entry-details">
+              <p>AI collectors drop resources here. Deliveries feed the enemy faction stockpile.</p>
+              <div class="catalog-entry-fields">
+              <div>
+                <h3>Durability</h3>
+                <dl>
+                  <div>
+                    <dt>Health</dt>
+                    <dd>450</dd>
+                  </div>
+                </dl>
+              </div>
+              <div>
+                <h3>Storage</h3>
+                <dl>
+                  <div>
+                    <dt>Drop-off role</dt>
+                    <dd>Accepts AI deliveries</dd>
+                  </div>
+                  <div>
+                    <dt>Stockpile limit</dt>
+                    <dd>10,000 per resource across the enemy faction</dd>
+                  </div>
+                </dl>
+              </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="catalog-entry" id="enemy-barracks">
+            <summary>
+              <span class="catalog-entry-name">Enemy Barracks</span>
+              <span class="catalog-entry-faction">Enemy · Reserve prefab</span>
+              <span class="catalog-entry-key-stats">
+                <span><strong>Cost:</strong> 300 Money · 100 Wood · 50 Metal · 10 Electronics</span>
+                <span><strong>Build time:</strong> 12 s if enabled</span>
+                <span><strong>Requires:</strong> Scenario support for AI building placement</span>
+              </span>
+            </summary>
+            <div class="catalog-entry-details">
+              <p>A reserve manpower building. This entry defines its targets if a later scenario enables AI construction of it.</p>
+              <div class="catalog-entry-fields">
+              <div>
+                <h3>Durability</h3>
+                <dl>
+                  <div>
+                    <dt>Health</dt>
+                    <dd>400</dd>
+                  </div>
+                </dl>
+              </div>
+              <div>
+                <h3>Capacity</h3>
+                <dl>
+                  <div>
+                    <dt>Manpower capacity</dt>
+                    <dd>+10 if enabled</dd>
+                  </div>
+                  <div>
+                    <dt>Produces</dt>
+                    <dd>None</dd>
+                  </div>
+                  <div>
+                    <dt>Match availability</dt>
+                    <dd>Inactive in the current Main scene</dd>
+                  </div>
+                </dl>
+              </div>
+              </div>
+            </div>
+          </details>
+        </section>
+
+        <section class="catalog-section" id="units" aria-labelledby="units-title">
+          <h2 id="units-title">Units</h2>
+          <details class="catalog-entry" id="humvee">
+            <summary>
+              <span class="catalog-entry-name">Humvee</span>
+              <span class="catalog-entry-faction">Player · Light scout and builder</span>
+              <span class="catalog-entry-key-stats">
+                <span><strong>Cost:</strong> 150 Money · 25 Metal · 10 Electronics</span>
+                <span><strong>Train time:</strong> 10 s</span>
+                <span><strong>Requires:</strong> Headquarters, listed resources, and 2 free manpower</span>
+              </span>
+            </summary>
+            <div class="catalog-entry-details">
+              <p>The starter vehicle builds structures and scouts or defends the opening base.</p>
+              <div class="catalog-entry-fields">
+              <div>
+                <h3>Production &amp; movement</h3>
+                <dl>
+                  <div>
+                    <dt>Produced at</dt>
+                    <dd>Headquarters</dd>
+                  </div>
+                  <div>
+                    <dt>Manpower</dt>
+                    <dd>2</dd>
+                  </div>
+                  <div>
+                    <dt>Health</dt>
+                    <dd>110</dd>
+                  </div>
+                  <div>
+                    <dt>Move speed</dt>
+                    <dd>8 units/s</dd>
+                  </div>
+                </dl>
+              </div>
+              <div>
+                <h3>Combat</h3>
+                <dl>
+                  <div>
+                    <dt>Damage</dt>
+                    <dd>18 per attack</dd>
+                  </div>
+                  <div>
+                    <dt>Attack interval</dt>
+                    <dd>1 s</dd>
+                  </div>
+                  <div>
+                    <dt>Range</dt>
+                    <dd>30 units</dd>
+                  </div>
+                </dl>
+              </div>
+              <div>
+                <h3>Abilities &amp; logistics</h3>
+                <dl>
+                  <div>
+                    <dt>Role or ability</dt>
+                    <dd>Builds player structures within 7 units</dd>
+                  </div>
+                  <div>
+                    <dt>Cargo</dt>
+                    <dd>10 general resources</dd>
+                  </div>
+                </dl>
+              </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="catalog-entry" id="heavy-duty-truck">
+            <summary>
+              <span class="catalog-entry-name">Heavy Duty Truck (HDT)</span>
+              <span class="catalog-entry-faction">Player · General logistics and roads</span>
+              <span class="catalog-entry-key-stats">
+                <span><strong>Cost:</strong> 225 Money · 55 Metal · 10 Electronics</span>
+                <span><strong>Train time:</strong> 14 s</span>
+                <span><strong>Requires:</strong> Maintenance, listed resources, and 3 free manpower</span>
+              </span>
+            </summary>
+            <div class="catalog-entry-details">
+              <p>Transports general resources and places road pieces.</p>
+              <div class="catalog-entry-fields">
+              <div>
+                <h3>Production &amp; movement</h3>
+                <dl>
+                  <div>
+                    <dt>Produced at</dt>
+                    <dd>Maintenance</dd>
+                  </div>
+                  <div>
+                    <dt>Manpower</dt>
+                    <dd>3</dd>
+                  </div>
+                  <div>
+                    <dt>Health</dt>
+                    <dd>150</dd>
+                  </div>
+                  <div>
+                    <dt>Move speed</dt>
+                    <dd>6.5 units/s</dd>
+                  </div>
+                </dl>
+              </div>
+              <div>
+                <h3>Combat</h3>
+                <dl>
+                  <div>
+                    <dt>Attack</dt>
+                    <dd>None</dd>
+                  </div>
+                </dl>
+              </div>
+              <div>
+                <h3>Abilities &amp; logistics</h3>
+                <dl>
+                  <div>
+                    <dt>Role or ability</dt>
+                    <dd>Resource transport and road placement</dd>
+                  </div>
+                  <div>
+                    <dt>Cargo</dt>
+                    <dd>50 general resources</dd>
+                  </div>
+                </dl>
+              </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="catalog-entry" id="fuel-truck">
+            <summary>
+              <span class="catalog-entry-name">Fuel Truck</span>
+              <span class="catalog-entry-faction">Player · Specialist fuel logistics</span>
+              <span class="catalog-entry-key-stats">
+                <span><strong>Cost:</strong> 200 Money · 40 Metal · 10 Electronics</span>
+                <span><strong>Train time:</strong> 12 s</span>
+                <span><strong>Requires:</strong> Heavy Truck Production Depot, listed resources, and 3 free manpower</span>
+              </span>
+            </summary>
+            <div class="catalog-entry-details">
+              <p>Moves fuel from resource nodes to storage.</p>
+              <div class="catalog-entry-fields">
+              <div>
+                <h3>Production &amp; movement</h3>
+                <dl>
+                  <div>
+                    <dt>Produced at</dt>
+                    <dd>Heavy Truck Production Depot</dd>
+                  </div>
+                  <div>
+                    <dt>Manpower</dt>
+                    <dd>3</dd>
+                  </div>
+                  <div>
+                    <dt>Health</dt>
+                    <dd>125</dd>
+                  </div>
+                  <div>
+                    <dt>Move speed</dt>
+                    <dd>7 units/s</dd>
+                  </div>
+                </dl>
+              </div>
+              <div>
+                <h3>Combat</h3>
+                <dl>
+                  <div>
+                    <dt>Attack</dt>
+                    <dd>None</dd>
+                  </div>
+                </dl>
+              </div>
+              <div>
+                <h3>Abilities &amp; logistics</h3>
+                <dl>
+                  <div>
+                    <dt>Role or ability</dt>
+                    <dd>Transfers fuel only</dd>
+                  </div>
+                  <div>
+                    <dt>Cargo</dt>
+                    <dd>100 fuel</dd>
+                  </div>
+                </dl>
+              </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="catalog-entry" id="battle-tank">
+            <summary>
+              <span class="catalog-entry-name">Battle Tank</span>
+              <span class="catalog-entry-faction">Player · Direct combat</span>
+              <span class="catalog-entry-key-stats">
+                <span><strong>Cost:</strong> 600 Money · 180 Metal · 40 Electronics</span>
+                <span><strong>Train time:</strong> 25 s</span>
+                <span><strong>Requires:</strong> Tracked Vehicle Production, listed resources, and 4 free manpower</span>
+              </span>
+            </summary>
+            <div class="catalog-entry-details">
+              <p>The most durable frontline vehicle. It uses direct fire to fight at close to medium range.</p>
+              <div class="catalog-entry-fields">
+              <div>
+                <h3>Production &amp; movement</h3>
+                <dl>
+                  <div>
+                    <dt>Produced at</dt>
+                    <dd>Tracked Vehicle Production</dd>
+                  </div>
+                  <div>
+                    <dt>Manpower</dt>
+                    <dd>4</dd>
+                  </div>
+                  <div>
+                    <dt>Health</dt>
+                    <dd>320</dd>
+                  </div>
+                  <div>
+                    <dt>Move speed</dt>
+                    <dd>5 units/s</dd>
+                  </div>
+                </dl>
+              </div>
+              <div>
+                <h3>Combat</h3>
+                <dl>
+                  <div>
+                    <dt>Damage</dt>
+                    <dd>75 per attack</dd>
+                  </div>
+                  <div>
+                    <dt>Attack interval</dt>
+                    <dd>2.5 s</dd>
+                  </div>
+                  <div>
+                    <dt>Range</dt>
+                    <dd>35 units</dd>
+                  </div>
+                </dl>
+              </div>
+              <div>
+                <h3>Abilities &amp; logistics</h3>
+                <dl>
+                  <div>
+                    <dt>Role or ability</dt>
+                    <dd>Direct fire</dd>
+                  </div>
+                  <div>
+                    <dt>Cargo</dt>
+                    <dd>None</dd>
+                  </div>
+                </dl>
+              </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="catalog-entry" id="himars">
+            <summary>
+              <span class="catalog-entry-name">HIMARS</span>
+              <span class="catalog-entry-faction">Player · Wheeled rocket artillery</span>
+              <span class="catalog-entry-key-stats">
+                <span><strong>Cost:</strong> 650 Money · 150 Metal · 75 Electronics</span>
+                <span><strong>Train time:</strong> 30 s</span>
+                <span><strong>Requires:</strong> Heavy Truck Production Depot, listed resources, and 4 free manpower</span>
+              </span>
+            </summary>
+            <div class="catalog-entry-details">
+              <p>Fires a volley of six rockets at targets outside its minimum range.</p>
+              <div class="catalog-entry-fields">
+              <div>
+                <h3>Production &amp; movement</h3>
+                <dl>
+                  <div>
+                    <dt>Produced at</dt>
+                    <dd>Heavy Truck Production Depot</dd>
+                  </div>
+                  <div>
+                    <dt>Manpower</dt>
+                    <dd>4</dd>
+                  </div>
+                  <div>
+                    <dt>Health</dt>
+                    <dd>155</dd>
+                  </div>
+                  <div>
+                    <dt>Move speed</dt>
+                    <dd>5.5 units/s</dd>
+                  </div>
+                </dl>
+              </div>
+              <div>
+                <h3>Combat</h3>
+                <dl>
+                  <div>
+                    <dt>Damage</dt>
+                    <dd>28 per rocket</dd>
+                  </div>
+                  <div>
+                    <dt>Salvo</dt>
+                    <dd>6 rockets, 0.25 s apart</dd>
+                  </div>
+                  <div>
+                    <dt>Salvo interval</dt>
+                    <dd>12 s</dd>
+                  </div>
+                  <div>
+                    <dt>Range</dt>
+                    <dd>30–100 units</dd>
+                  </div>
+                  <div>
+                    <dt>Splash radius</dt>
+                    <dd>5 units</dd>
+                  </div>
+                </dl>
+              </div>
+              <div>
+                <h3>Abilities &amp; logistics</h3>
+                <dl>
+                  <div>
+                    <dt>Role or ability</dt>
+                    <dd>Area damage from an indirect fire salvo</dd>
+                  </div>
+                  <div>
+                    <dt>Cargo</dt>
+                    <dd>None</dd>
+                  </div>
+                </dl>
+              </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="catalog-entry" id="tracked-artillery">
+            <summary>
+              <span class="catalog-entry-name">Tracked Artillery</span>
+              <span class="catalog-entry-faction">Player · Long-range indirect fire</span>
+              <span class="catalog-entry-key-stats">
+                <span><strong>Cost:</strong> 1,000 Money · 300 Metal · 175 Electronics</span>
+                <span><strong>Train time:</strong> 40 s</span>
+                <span><strong>Requires:</strong> Tracked Vehicle Production, listed resources, and 5 free manpower</span>
+              </span>
+            </summary>
+            <div class="catalog-entry-details">
+              <p>Fires a single heavy projectile with a wide area of effect.</p>
+              <div class="catalog-entry-fields">
+              <div>
+                <h3>Production &amp; movement</h3>
+                <dl>
+                  <div>
+                    <dt>Produced at</dt>
+                    <dd>Tracked Vehicle Production</dd>
+                  </div>
+                  <div>
+                    <dt>Manpower</dt>
+                    <dd>5</dd>
+                  </div>
+                  <div>
+                    <dt>Health</dt>
+                    <dd>175</dd>
+                  </div>
+                  <div>
+                    <dt>Move speed</dt>
+                    <dd>4 units/s</dd>
+                  </div>
+                </dl>
+              </div>
+              <div>
+                <h3>Combat</h3>
+                <dl>
+                  <div>
+                    <dt>Damage</dt>
+                    <dd>150 per shot</dd>
+                  </div>
+                  <div>
+                    <dt>Attack interval</dt>
+                    <dd>12 s</dd>
+                  </div>
+                  <div>
+                    <dt>Range</dt>
+                    <dd>65–150 units</dd>
+                  </div>
+                  <div>
+                    <dt>Splash radius</dt>
+                    <dd>10 units</dd>
+                  </div>
+                </dl>
+              </div>
+              <div>
+                <h3>Abilities &amp; logistics</h3>
+                <dl>
+                  <div>
+                    <dt>Role or ability</dt>
+                    <dd>Long-range area damage</dd>
+                  </div>
+                  <div>
+                    <dt>Cargo</dt>
+                    <dd>None</dd>
+                  </div>
+                </dl>
+              </div>
+              </div>
+            </div>
+          </details>
+
+          <details class="catalog-entry" id="enemy-humvee">
+            <summary>
+              <span class="catalog-entry-name">Enemy Humvee</span>
+              <span class="catalog-entry-faction">Enemy · AI patrol, combat, and collection</span>
+              <span class="catalog-entry-key-stats">
+                <span><strong>Cost:</strong> 150 Money · 25 Metal · 10 Electronics</span>
+                <span><strong>Train time:</strong> 10 s</span>
+                <span><strong>Requires:</strong> Enemy Headquarters, listed resources, and 2 free manpower</span>
+              </span>
+            </summary>
+            <div class="catalog-entry-details">
+              <p>The AI assigns its Humvees to patrol, attack, or collect Metal and Electronics. It shares the player Humvee’s combat stats.</p>
+              <div class="catalog-entry-fields">
+              <div>
+                <h3>Production &amp; movement</h3>
+                <dl>
+                  <div>
+                    <dt>Produced at</dt>
+                    <dd>Enemy Headquarters</dd>
+                  </div>
+                  <div>
+                    <dt>Manpower</dt>
+                    <dd>2</dd>
+                  </div>
+                  <div>
+                    <dt>Health</dt>
+                    <dd>110</dd>
+                  </div>
+                  <div>
+                    <dt>Move speed</dt>
+                    <dd>8 units/s</dd>
+                  </div>
+                </dl>
+              </div>
+              <div>
+                <h3>Combat</h3>
+                <dl>
+                  <div>
+                    <dt>Damage</dt>
+                    <dd>18 per attack</dd>
+                  </div>
+                  <div>
+                    <dt>Attack interval</dt>
+                    <dd>1 s</dd>
+                  </div>
+                  <div>
+                    <dt>Range</dt>
+                    <dd>30 units</dd>
+                  </div>
+                </dl>
+              </div>
+              <div>
+                <h3>Abilities &amp; logistics</h3>
+                <dl>
+                  <div>
+                    <dt>Role or ability</dt>
+                    <dd>AI patrol, attack, or resource collection</dd>
+                  </div>
+                  <div>
+                    <dt>Cargo</dt>
+                    <dd>10 general resources</dd>
+                  </div>
+                </dl>
+              </div>
+              </div>
+            </div>
+          </details>
+        </section>
+      </main>
+
+      <footer>
+        <div class="content-wrap">
+          <p>COMP 465 RTS Development Project</p>
+          <p>Copyright 2026 by Tim K.</p>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

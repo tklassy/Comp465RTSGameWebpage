@@ -1,0 +1,45 @@
+const catalog = document.querySelector(".catalog");
+const controls = catalog.querySelector(".catalog-toolbar");
+const buttons = [...controls.querySelectorAll("[data-category]")];
+const search = controls.querySelector("input");
+const status = catalog.querySelector(".catalog-count");
+const sections = [...catalog.querySelectorAll(".catalog-section")];
+let selectedCategory = "buildings";
+
+function updateCatalog() {
+  const terms = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const searching = terms.length > 0;
+  let count = 0;
+
+  for (const section of sections) {
+    const showSection = searching || section.id === selectedCategory;
+    let matches = 0;
+    for (const entry of section.querySelectorAll(".catalog-entry")) {
+      const haystack = entry.textContent.toLowerCase();
+      entry.hidden = !terms.every(term => haystack.includes(term));
+      if (!entry.hidden) matches += 1;
+    }
+    section.hidden = !showSection || matches === 0;
+    if (!section.hidden) count += matches;
+  }
+
+  for (const button of buttons) {
+    button.setAttribute("aria-pressed", String(!searching && button.dataset.category === selectedCategory));
+  }
+
+  status.textContent = count
+    ? count + (count === 1 ? " entry" : " entries")
+    : "No buildings or units match.";
+}
+
+for (const button of buttons) {
+  button.addEventListener("click", () => {
+    selectedCategory = button.dataset.category;
+    search.value = "";
+    updateCatalog();
+  });
+}
+
+search.addEventListener("input", updateCatalog);
+controls.hidden = false;
+updateCatalog();

@@ -1,0 +1,160 @@
+/* Buildings and units index */
+.catalog [hidden] {
+  display: none;
+}
+
+.catalog-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin: 24px 0 12px;
+}
+
+.catalog-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.catalog-categories button,
+.catalog-search input {
+  min-height: 42px;
+  border: 1px solid #847e70;
+  border-radius: 8px;
+  color: #3f3a35;
+  background: #f7f5f0;
+  font: inherit;
+}
+
+.catalog-categories button {
+  padding: 8px 16px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.catalog-categories button[aria-pressed="true"] {
+  background: #bfcaaf;
+}
+
+.catalog-search {
+  display: grid;
+  gap: 4px;
+  flex: 0 1 320px;
+  max-width: 100%;
+}
+
+.catalog-search input {
+  padding: 8px 12px;
+  width: 100%;
+}
+
+.catalog-count {
+  margin: 0 0 15px;
+}
+
+.catalog-section {
+  margin-bottom: 24px;
+}
+
+.catalog-section h2 {
+  margin-bottom: 12px;
+}
+
+.catalog-entry {
+  margin-bottom: 12px;
+  border: 1px solid #d9cbb8;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.catalog-entry > summary {
+  position: relative;
+  background: #c9ddf2;
+  list-style: none;
+  cursor: pointer;
+  padding: 12px 56px 12px 18px;
+  color: #3f3a35;
+}
+
+.catalog-entry > summary::-webkit-details-marker {
+  display: none;
+}
+
+.catalog-entry > summary::after {
+  content: "+" / "";
+  position: absolute;
+  top: 50%;
+  right: 20px;
+  transform: translateY(-50%);
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.catalog-entry[open] > summary::after {
+  content: "−" / "";
+}
+
+.catalog-entry > summary:focus-visible {
+  outline-offset: -3px;
+}
+
+.catalog-entry-name {
+  display: block;
+  font-family: "IBM Plex Serif", Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.catalog-entry-key-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 20px;
+  line-height: 1.5;
+}
+
+.catalog-entry-faction {
+  font-size: .9rem;
+}
+
+.catalog-entry-details {
+  padding: 15px 18px 18px;
+}
+
+.catalog-entry-details p {
+  margin: 0 0 12px;
+}
+
+.catalog-entry-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 16px 24px;
+}
+
+.catalog-entry-fields h3 {
+  margin: 0 0 6px;
+}
+
+.catalog-entry-fields dl {
+  margin: 0;
+}
+
+.catalog-entry-fields dl div {
+  display: grid;
+  grid-template-columns: minmax(90px, 2fr) minmax(0, 3fr);
+  gap: 8px;
+  border-top: 1px solid #ded7cc;
+  padding: 5px 0;
+  overflow-wrap: anywhere;
+}
+
+.catalog-entry-fields dt {
+  color: #3f3a35;
+  font-weight: 600;
+}
+
+.catalog-entry-fields dd {
+  margin: 0;
+}
