@@ -120,7 +120,7 @@ header p { margin-block: 8px 0; }
 }
 
 .model-heading, #pager, .row, .leg, .switches, .transport,
-.view-controls, .lighting-tools, .zoom, .viewer [role="group"] {
+.view-controls, .lighting-tools, .zoom, .viewer [role="group"]:not([hidden]) {
   display: flex;
   align-items: center;
   gap: 7px;
