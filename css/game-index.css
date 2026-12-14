@@ -158,3 +158,139 @@
 .catalog-entry-fields dd {
   margin: 0;
 }
+
+/* Each preview is a sibling of the disclosure so opening the viewer
+   and expanding the gameplay details remain separate keyboard actions. */
+.catalog-guide {
+  margin: 0 0 10px;
+}
+
+.balance-notes summary {
+  font-weight: 600;
+  cursor: pointer;
+  color: #3f3a35;
+}
+
+.catalog-row {
+  position: relative;
+  --preview-width: 126px;
+  --preview-height: 84px;
+  --preview-inset: 14px;
+}
+
+.catalog-entry {
+  scroll-margin-top: 14px;
+}
+
+.catalog-row summary {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  padding-left: calc(var(--preview-width) + 2 * var(--preview-inset));
+  min-height: calc(var(--preview-height) + 30px + 2 * var(--preview-inset));
+}
+
+.catalog-entry[hidden] + .model-link {
+  display: none;
+}
+
+.model-link {
+  position: absolute;
+  top: var(--preview-inset);
+  left: var(--preview-inset);
+  width: var(--preview-width);
+  display: block;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #354732;
+  color: white;
+  text-align: center;
+  font-weight: 600;
+  line-height: 30px;
+  font-size: .88rem;
+  text-decoration: none;
+}
+
+.model-link img {
+  display: block;
+  width: 100%;
+  height: var(--preview-height);
+  object-fit: cover;
+}
+
+.model-link:hover {
+  color: white;
+  background: #233320;
+  text-decoration: underline;
+}
+
+.model-link:focus-visible {
+  outline: 3px solid #3f3a35;
+}
+
+.build-note {
+  background: #e5ebde;
+  padding: 8px 12px;
+  border-radius: 6px;
+}
+
+@media (max-width: 650px) {
+  .catalog-row {
+    --preview-width: 88px;
+    --preview-height: 62px;
+    --preview-inset: 10px;
+  }
+
+  .catalog-row summary {
+    display: block;
+    padding: 12px;
+  }
+
+  .catalog-row summary::after {
+    right: 12px;
+    top: 26px;
+  }
+
+  .catalog-row .catalog-entry-name,
+  .catalog-row .catalog-entry-faction {
+    padding-left: 98px;
+    padding-right: 20px;
+  }
+
+  .catalog-row .catalog-entry-faction {
+    display: block;
+    margin: 4px 0 0;
+  }
+
+  .catalog-row summary::before {
+    content: "";
+    float: left;
+    width: 1px;
+    height: 97px;
+  }
+
+  .catalog-row .catalog-entry-key-stats {
+    clear: both;
+    padding-top: 6px;
+    font-size: .92rem;
+  }
+
+  .catalog-row .catalog-entry-key-stats span {
+    display: block;
+    width: 100%;
+  }
+
+  .model-link {
+    font-size: .81rem;
+  }
+
+  .catalog-search {
+    flex-basis: 100%;
+  }
+
+  .catalog-entry-details {
+    padding: 12px;
+  }
+}

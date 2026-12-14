@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Attachments | COMP 465</title>
+<style>
+:root{--bg:#171d1b;--panel:#1c2320;--line:#38433d;--ink:#f0f3e9;--muted:#b3c0b6;--acid:#d1e89a;--team:#f4d896;--wash:#413b2b;--mono:"Cascadia Mono",Consolas,"Liberation Mono",monospace;--g:clamp(18px,2.25vw,42px);font:14px/1.35 "Segoe UI Variable","Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);background:var(--bg)}
+*{box-sizing:border-box}body,h1,h2,h3,p{margin:0}button,select,a{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}button,a{cursor:pointer;border:0;background:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0;text-decoration:none}button:focus-visible,select:focus-visible,a:focus-visible,canvas:focus-visible{outline:2px solid var(--acid);outline-offset:-3px}
+svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;width:18px;height:18px;flex-shrink:0;vertical-align:middle}
+body{display:grid;grid-template-columns:clamp(265px,21.3vw,323px) 1fr;height:var(--viewer-height);min-height:430px;overflow:hidden}
+aside{min-height:0;background:var(--panel);border-right:1px solid var(--line);display:flex;flex-flow:column}
+.brand{padding:clamp(18px,3.1vh,30px) 23px;display:flex;gap:13px;align-items:center;border-bottom:1px solid var(--line)}
+.brand>svg{width:35px;height:35px;color:var(--acid);stroke-width:1.4}.brand h1{font-size:20px;font-weight:650;letter-spacing:-.5px}
+.micro{font:600 10.5px/1.4 var(--mono);letter-spacing:.115em;text-transform:uppercase}.brand p{color:var(--muted);font-size:10px;margin-bottom:2px}.brand p i{font-style:normal;color:var(--acid)}
+#list{padding:5px 12px 18px;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#546057 transparent}
+#list h3{font:600 10.5px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;margin:clamp(12px,2.65vh,25px) 10px 8px;color:#9ba99d}
+#list button{width:100%;text-align:left;justify-content:flex-start;gap:10px;min-height:clamp(45px,calc((var(--viewer-height) - 167px) / 8),84px);padding:5px 10px;line-height:1.24;border-radius:6px;font-size:clamp(13.4px,1.05vw,15.8px);color:#d8e0d9}
+#list canvas{width:clamp(59px,10.35vh,min(6.4vw,99px));height:auto;aspect-ratio:5/3;pointer-events:none}
+#list button:hover,.icon:hover,nav button:hover,a:hover{background:#ffffff12;color:white}
+#list button[aria-current=true]{background:var(--wash);color:var(--team);font-weight:600;box-shadow:inset 3px 0 var(--team)}
+main{position:relative;display:grid;grid-template-rows:auto 1fr auto;min-width:0;min-height:0}
+header{display:flex;align-items:center;justify-content:space-between;padding:clamp(17px,3.2vh,36px) var(--g);gap:12px}
+header h2{font-size:clamp(23px,2.3vw,36px);font-weight:625;line-height:1.12;letter-spacing:-.036em}
+#group{color:var(--team);margin-bottom:6px}
+#pager,nav,.row,.leg,.zoom,.actions,.pickrow{display:flex;align-items:center}
+.pickrow{flex:1;min-width:0}.actions{gap:clamp(12px,1.55vw,26px)}
+#pager{gap:6px}#count{padding-right:9px;color:#c2cdc2;font:13px var(--mono);white-space:nowrap}
+.icon,nav button,a{border:1px solid #48554c;border-radius:6px;min-width:34px;min-height:34px;transition:background-color .12s,color .12s}
+#stage{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:0;margin:0 var(--g);border:1px solid #48574e;border-radius:10px;overflow:hidden;background:radial-gradient(ellipse at center,#39463e 0%,#2b3630 67%,#252e2a 100%);isolation:isolate}
+.row,.leg{position:relative;pointer-events:none;justify-content:space-between;gap:8px;padding:clamp(13px,1.7vw,24px);z-index:1}
+
+.badge{display:inline-flex;align-items:center;gap:9px;font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--team);background:#39362c;padding:8px 12px;border:1px solid #615640;border-radius:6px}
+.badge:before{content:"";border:1.5px solid currentColor;width:7px;height:7px;transform:rotate(45deg)}
+.leg{color:#e1ebdf;font:13px var(--mono);gap:6px;white-space:nowrap}
+.leg small{color:#b5c2b8;font:inherit}
+#view{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;z-index:0}
+#view:active{cursor:grabbing}
+footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:clamp(13px,2.7vh,26px) var(--g)}
+nav{gap:4px;padding:3px;border:1px solid var(--line);background:#202823;border-radius:8px}
+nav button{min-height:32px;min-width:52px;padding:5px 13px;border:0;font-size:13px;font-weight:550;color:#c0ccc1;border-radius:5px}
+nav button[aria-pressed=true],nav button[aria-pressed=true]:hover{background:var(--team);color:#1e261e}
+.hint{color:#a5b5aa;font-size:12.5px;display:flex;align-items:center;gap:8px}.hint svg{width:16px;height:16px}
+.zoom{gap:6px}.zoom button svg{width:16px;height:16px}.zoom button:last-child{margin-left:6px;padding:0 11px;color:#d7e0d7;font-size:13px}
+#status{pointer-events:none;position:absolute;top:50%;width:100%;text-align:center;transform:translateY(-50%);z-index:3}
+#status span{background:#17201bee;border:1px solid #526453;padding:12px 17px;border-radius:5px;display:inline-block;max-width:90%}
+#pick{display:none;max-width:100%;border:1px solid #516052;border-radius:6px;background:#202a24;padding:8px 5px;color:var(--ink);font-weight:600;font-size:16px}
+@media(max-height:760px){#list h3{margin-top:12px}#list button{padding-block:4px;min-height:clamp(42px,calc((var(--viewer-height) - 132px) / 8),68px)}.brand{padding-block:15px}}
+
+@media(max-width:1140px){.hint{display:none}.leg{font-size:12px;padding:16px}.row{padding:14px}#count{display:none}}
+@media(max-width:965px),(max-height:560px){header h2,#group,aside{display:none}body{display:block;min-height:320px}main{height:var(--viewer-height);min-height:320px}#pick{display:block;width:100%;max-width:375px}header{padding:12px var(--g)}footer{padding:13px var(--g)}}
+@media(max-width:710px){:root{--g:12px}.zoom span{display:none}nav{gap:2px}nav button{min-width:0;padding:6px 9px}.zoom{gap:4px}.zoom button:last-child{margin-left:0;padding:0}.row,.leg{padding:12px}.leg{font-size:11.5px}footer{gap:6px}}
+@media(max-width:537px){
+ #pick{font-size:15px}header,footer{padding-block:10px}.leg small{display:none}.badge{font-size:10px}
+}
+@media(max-width:440px){.zoom button:not(:last-child),#count{display:none}#pager{gap:4px}#pick{font-size:14px}}
+@media(max-width:375px){#camera button{padding-inline:6px;font-size:12px;white-space:nowrap}}
+@media(max-height:480px){header{padding-block:6px}footer{padding-block:6px}.row,.leg{padding:6px 10px}.badge{padding:6px 8px}}
+
+#list h3{margin:14px 10px 6px;color:#b5beb8}
+#list button{font-size:14px;min-height:54px;padding:4px 9px}
+#list canvas{width:78px}.clip{display:block;margin-top:3px;color:#aab9a9;font:11px var(--mono)}[aria-current=true] .clip{color:#e3c586}
+.category{padding:14px 17px 2px}
+#filter{width:100%;background:#27342e;color:var(--ink);padding:9px 11px;border:1px solid #45594b;border-radius:5px;font-size:14px}
+#motion{pointer-events:auto;min-height:34px;background:#f3cf84;color:#1f261e;font-size:13px;font-weight:650;line-height:1;border-radius:6px;padding:0 12px}
+#motion:hover{background:#ffe8bd}
+[hidden]{display:none!important}
+@media(max-width:460px){.badge{letter-spacing:.03em;padding:7px 8px}#motion{padding:0 9px}.row{gap:4px}.leg{font-size:10.5px}.leg small{display:none}}
+
+#list button{min-height:57px}#list canvas{width:74px}
+.transport{margin:auto clamp(14px,2.1vw,28px) 0;display:flex;align-items:center;gap:17px;position:relative;z-index:2}
+#motion{width:87px;flex:none}
+#scrub{flex:1;margin:0;min-width:0;accent-color:var(--team);cursor:ew-resize}
+#seconds,#speed,#measure{font:500 12.5px var(--mono);color:var(--ink)}
+#seconds{min-width:95px;white-space:nowrap;text-align:right}
+#speed{border:1px solid #ffffff40;border-radius:5px;padding:5px 6px;background:#182121;cursor:pointer}
+#measure{pointer-events:auto;padding:5px 0;gap:10px}
+#extent{color:var(--team);font-weight:500;border-bottom:1px dotted currentColor}
+#measure small{font:inherit;color:#b5c2b8}.leg{padding-top:7px;gap:8px}
+body[data-lighting=night] #speed{background:#182536}
+@media(max-width:640px){.transport{gap:10px}#motion{width:74px;padding:0 4px}#measure,#speed,#seconds{font-size:11px}#seconds{min-width:64px}#measure small{display:none}#measure{gap:6px}}
+@media(max-width:390px){#measure,.leg{font-size:10px}.leg{gap:4px;padding-inline:9px}.transport{margin-inline:10px;gap:6px}#speed{padding:4px 1px}#motion{width:62px;font-size:12px}}
+@media(max-height:460px){.transport{margin-inline:12px}#motion{min-height:25px}.leg{padding-block:2px}#speed{padding-block:2px}}
+
+.lighting-tools{display:flex;align-items:center;gap:15px;flex-shrink:0}
+#lighting{padding:0 10px;min-width:87px;font-size:13px;font-weight:550;white-space:nowrap;gap:7px}
+#lighting svg{width:17px;height:17px}
+#lighting[aria-checked=false]{color:#ffe3a3;border-color:#6f6447;background:#3c3828}
+#lighting[aria-checked=true]{color:#c4deff;border-color:#527099;background:#263950}
+#lighting[aria-checked=false] .night-label,#lighting[aria-checked=true] .day-label{display:none}
+#lighting:hover{filter:brightness(1.26)}
+body[data-lighting=night] #stage{background:radial-gradient(ellipse at center,#1e2c40 0%,#111f33 67%,#0c1624 100%);border-color:#3c5064}
+body[data-lighting=night] .view+.view{border-color:#354b63}
+body[data-lighting=night] .view:before{background:radial-gradient(ellipse at 50% 55%,transparent 54%,#0a152460)}
+@media(max-width:1210px){footer .hint{display:none}}
+@media(max-width:710px){#lighting{min-width:34px;padding:0}#lighting span{display:none}.lighting-tools{gap:6px}}
+@media(max-width:487px){.zoom button:not(:last-child){display:none}#camera button{padding-inline:7px;white-space:nowrap}}
+@media(max-width:365px){#camera button{padding-inline:4px;font-size:12px}footer{gap:4px}.lighting-tools{gap:4px}}
+@media(max-width:340px){#camera button{font-size:11.5px;padding-inline:3px}}
+</style>
+<link rel="stylesheet" href="../css/viewer.css">
+</head>
+<body data-collection="attachments">
+<div class="viewer-bar">
+  <a class="library-link" href="../models.html#attachments"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Model Library</a>
+  <a class="roster-link" href="../game-index.html">Roster</a>
+  <button id="rotate" type="button" aria-pressed="false" title="Toggle automatic rotation">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6C4 7 2 9 2 12c0 4 4 7 10 7s10-3 10-7-4-7-10-7m3-3-3 3 3 3"/></svg>
+    <span>Rotate</span>
+  </button>
+</div>
+<aside><div class="brand">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 8.5 16 2l13 6.5v15L16 30 3 23.5zM3 8.5 16 15l13-6.5M16 15v15M9.5 5.25l13 6.5v6.4l2.5-1.3v-6.35L12 4M7 20l5 2.5m-5 .5 5 2.5"/></svg>
+  <div><p class="micro"><i>COMP 465</i> &nbsp; / &nbsp; RTS</p><h1>Animated parts</h1></div>
+</div><div class="category"><select id="filter" aria-label="Filter attachments by category"><option value="">All categories</option></select></div><div id="list"  aria-label="Attachments"></div></aside>
+<main>
+ <header><div class="pickrow"><div><p class="micro" id="group"></p><h2 id="heading" aria-live="polite"></h2></div><select id="pick" aria-label="Choose an attachment"></select></div>
+ <div class="actions"><div id="pager"><span id="count"></span><button class="icon" id="prev" aria-label="Previous attachment" title="Previous attachment" data-icon="prev"></button><button class="icon" id="next" aria-label="Next attachment" title="Next attachment" data-icon="next"></button></div></div></header>
+ <section id="stage" aria-label="3D preview">
+  <canvas id="view" tabindex="0" aria-label="Drag to orbit, scroll to zoom, or use arrow keys to rotate."></canvas>
+  <div class="row">
+   <span class="badge"></span>
+
+  </div>
+  <div id="status" role="status"><span>Loading model…</span></div>
+  <div class="transport"><button id="motion" hidden>Pause</button>
+ <input type="range" id="scrub" aria-label="Animation time" min="0" max="6" step="0.001" value="0">
+ <output id="seconds">0.00 / 6 s</output><select id="speed" aria-label="Playback speed">
+ <option value=".25">¼×</option><option value=".5">½×</option><option selected value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></div>
+ <div class="leg"><span id="tris"></span><button id="measure" title="Switch between full motion clearance and the starting dimensions"><b id="extent">Clearance</b><small> W × D × H </small><span id="dims"></span></button></div>
+ </section>
+ <footer>
+ <nav id="camera" aria-label="View angle"><button aria-pressed="true">Orbit</button><button aria-pressed="false">Front</button><button aria-pressed="false">Side</button><button aria-pressed="false">RTS</button><button aria-pressed="false">Top</button></nav>
+ <div class="hint"><span data-icon="hand"></span>Drag to orbit &nbsp;·&nbsp; Scroll to zoom</div>
+
+<div class="lighting-tools">
+<button type="button" id="lighting" class="icon" role="switch" aria-label="Night lighting" aria-checked="false" title="Switch to night lighting">
+<svg class="day-label" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.1"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+<svg class="night-label" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14.5A9 9 0 0 1 9.5 3.2a9 9 0 1 0 11.3 11.3Z"/><path d="M17 2v6m-3-3h6"/></svg>
+<span class="day-label">Day</span><span class="night-label">Night</span></button>
+<div class="zoom"><button class="icon" title="Zoom out" aria-label="Zoom out" data-icon="minus"></button><button class="icon" title="Zoom in" aria-label="Zoom in" data-icon="plus"></button><button class="icon" title="Reset view" aria-label="Reset view"><i data-icon="reset"></i><span>Reset</span></button></div>
+ </div></footer>
+</main>
+<script>
+'use strict';
+let nightMode=false;
+const lightingControl=document.getElementById('lighting');
+document.body.dataset.lighting='day';
+lightingControl.addEventListener('click',()=>{
+ nightMode=!nightMode;
+ document.body.dataset.lighting=nightMode?'night':'day';
+ lightingControl.setAttribute('aria-checked',String(nightMode));
+ lightingControl.title='Switch to '+(nightMode?'day':'night')+' lighting';
+ frame();
+});
+
+const assets = [
+  {"stem":"LatticeRepeater","name":"Telescoping relay","category":"Roof antennas","duration":48,"data":[1,0,32592],"envelope":[2.326,2.039,8.344]},
+  {"stem":"SectorArray","name":"Sector relay","category":"Roof antennas","duration":60,"data":[1,32592,40411],"envelope":[2.462,2.462,4.527]},
+  {"stem":"DirectionalYagi","name":"Rotary Yagi aerial","category":"Roof antennas","duration":40,"data":[1,73003,28710],"envelope":[4.958,4.958,3.816]},
+  {"stem":"PetalTerminal","name":"Folding satellite terminal","category":"Roof antennas","duration":60,"data":[1,101713,151144],"envelope":[3.627,3.627,2.749]},
+  {"stem":"LoopReceiver","name":"Rotating loop aerial","category":"Roof antennas","duration":30,"data":[1,252857,27176],"envelope":[2.58,2.579,4.35]},
+  {"stem":"CommandStandard","name":"Olive command flag","category":"Roof flags","duration":30,"data":[1,280033,144600],"envelope":[3.231,1.815,4.24]},
+  {"stem":"EmberStandard","name":"Red command flag","category":"Roof flags","duration":24,"data":[1,424633,118193],"envelope":[3.227,1.882,4.24]},
+  {"stem":"DepotBanner","name":"Supply depot banner","category":"Roof flags","duration":40,"data":[1,542826,170164],"envelope":[2.463,1.215,3.426]},
+  {"stem":"ApronFlag","name":"Checkered airfield flag","category":"Roof flags","duration":20,"data":[2,0,153315],"envelope":[3.462,1.447,4.142]},
+  {"stem":"SplitCondenser","name":"Split AC condenser","category":"Roof cooling","duration":12,"data":[2,153315,18090],"envelope":[2.264,1.098,1.502]},
+  {"stem":"CascadeChiller","name":"Three-stage chiller","category":"Roof cooling","duration":48,"data":[2,171405,47499],"envelope":[5.87,2.226,1.794]},
+  {"stem":"TurbineVent","name":"Wind turbine vent","category":"Roof cooling","duration":20,"data":[2,218904,27289],"envelope":[1.923,1.923,2.253]},
+  {"stem":"BreezeCowl","name":"Intake wind cowl","category":"Roof cooling","duration":60,"data":[2,246193,26999],"envelope":[3.621,3.415,2.967]},
+  {"stem":"ScrollBlower","name":"Centrifugal blower","category":"Roof cooling","duration":16,"data":[2,273192,19812],"envelope":[3.748,2.033,2.302]},
+  {"stem":"CoolingTower","name":"Cooling cell","category":"Roof cooling","duration":30,"data":[2,293004,39050],"envelope":[3.824,3.827,3.601]},
+  {"stem":"RidgeSkylight","name":"Venting skylight","category":"Roof cooling","duration":40,"data":[2,332054,20900],"envelope":[4.275,2.567,2.163]},
+  {"stem":"SpotCooler","name":"Oscillating duct fan","category":"Roof cooling","duration":24,"data":[2,352954,32091],"envelope":[2.631,2.359,2.962]},
+  {"stem":"FoldBlade","name":"Folding radio blade","category":"Vehicle antennas","duration":24,"data":[2,385045,19027],"envelope":[0.645,1.639,1.705]},
+  {"stem":"TwinCB","name":"Twin cab whips","category":"Vehicle antennas","duration":12,"data":[2,404072,37769],"envelope":[1.889,0.396,1.781]},
+  {"stem":"MobileSatcom","name":"Cab satellite panel","category":"Vehicle antennas","duration":40,"data":[2,441841,34051],"envelope":[1.223,1.146,0.718]},
+  {"stem":"ConvoyFlag","name":"Convoy flag","category":"Vehicle flags","duration":12,"data":[2,475892,51024],"envelope":[1.124,0.608,1.272]},
+  {"stem":"EscortPennants","name":"Twin marker pennants","category":"Vehicle flags","duration":16,"data":[2,526916,110634],"envelope":[0.975,0.52,1.645]},
+  {"stem":"TruckMuffler","name":"Suspended muffler","category":"Vehicle hardware","duration":12,"data":[2,637550,20523],"envelope":[0.562,0.499,1.894]},
+  {"stem":"TwinTailpipes","name":"Twin tailpipes","category":"Vehicle hardware","duration":16,"data":[2,658073,25660],"envelope":[1.048,0.924,0.62]},
+  {"stem":"CycloneSnorkel","name":"Cyclone intake","category":"Vehicle hardware","duration":24,"data":[2,683733,22403],"envelope":[0.699,0.55,1.661]},
+  {"stem":"RadiatorFan","name":"Radiator fan","category":"Vehicle hardware","duration":30,"data":[2,706136,23394],"envelope":[1.297,0.636,1.089]},
+  {"stem":"HoodScoops","name":"Active hood scoops","category":"Vehicle hardware","duration":20,"data":[2,729530,13393],"envelope":[1.129,1.048,0.384]},
+  {"stem":"ReeferPod","name":"Refrigeration pod","category":"Vehicle hardware","duration":48,"data":[3,0,37310],"envelope":[1.781,0.66,0.845]},
+  {"stem":"DeckCompressor","name":"Deck compressor","category":"Vehicle hardware","duration":16,"data":[3,37310,22592],"envelope":[1.404,0.817,1.134]},
+  {"stem":"CabSteps","name":"Sliding cab steps","category":"Vehicle hardware","duration":24,"data":[3,59902,15150],"envelope":[1.149,1.501,0.659]},
+  {"stem":"CabWipers","name":"Intermittent wipers","category":"Vehicle hardware","duration":40,"data":[3,75052,19157],"envelope":[1.719,0.293,0.865]},
+  {"stem":"TankerHatch","name":"Tanker service hatch","category":"Vehicle hardware","duration":30,"data":[3,94209,27385],"envelope":[1.061,1.096,1.135]},
+  {"stem":"RoofAnemometer","name":"Rooftop anemometer","category":"Buildings","duration":6,"data":[3,121594,25337],"envelope":[2.21,2.21,2.873]},
+  {"stem":"SolarTracker","name":"Twin solar tracker","category":"Buildings","duration":6,"data":[3,146931,19282],"envelope":[5.4,2.54,2.403]},
+  {"stem":"LouverVent","name":"Opening roof louvers","category":"Buildings","duration":6,"data":[3,166213,17224],"envelope":[3.3,2.08,1.267]},
+  {"stem":"HangarShutter","name":"Sectional hangar door","category":"Buildings","duration":6,"data":[3,183437,24726],"envelope":[5.801,4.802,4.835]},
+  {"stem":"AirfieldWindsock","name":"Airfield windsock","category":"Buildings","duration":6,"data":[3,208163,20502],"envelope":[3.956,2.856,4.627]},
+  {"stem":"LandingLift","name":"Drone landing lift","category":"Buildings","duration":6,"data":[3,228665,22840],"envelope":[6.4,6.4,4.105]},
+  {"stem":"DrumScrubber","name":"Rotary air scrubber","category":"Buildings","duration":6,"data":[3,251505,21859],"envelope":[3.9,2.4,2.151]},
+  {"stem":"FreightGantry","name":"Freight gantry","category":"Buildings","duration":6,"data":[3,273364,27696],"envelope":[8.4,3.8,5.762]},
+  {"stem":"WoodLogTurner","name":"Sawmill log turner","category":"Resource nodes","duration":6,"data":[3,301060,21621],"envelope":[3.322,1.713,1.561]},
+  {"stem":"FoodReel","name":"Grain gathering reel","category":"Resource nodes","duration":6,"data":[3,322681,22815],"envelope":[3.18,2.04,1.925]},
+  {"stem":"WaterPaddle","name":"Sluice paddle wheel","category":"Resource nodes","duration":6,"data":[3,345496,21959],"envelope":[3.276,1.872,2.422]},
+  {"stem":"FuelMeter","name":"Fuel flow meter","category":"Resource nodes","duration":6,"data":[3,367455,18946],"envelope":[2.579,1.489,2.676]},
+  {"stem":"MetalPress","name":"Metal forging press","category":"Resource nodes","duration":6,"data":[3,386401,14419],"envelope":[2.449,1.656,3.074]},
+  {"stem":"ElectronicsGantry","name":"Pick-and-place gantry","category":"Resource nodes","duration":6,"data":[3,400820,16245],"envelope":[2.813,1.899,2.096]},
+  {"stem":"SulfurSifter","name":"Sulfur sifting screen","category":"Resource nodes","duration":6,"data":[3,417065,26478],"envelope":[2.858,1.863,1.669]},
+  {"stem":"CoalConveyor","name":"Coal conveyor","category":"Resource nodes","duration":6,"data":[3,443543,25666],"envelope":[3.569,1.622,1.671]},
+  {"stem":"VehicleLightbar","name":"Twin amber lightbar","category":"Vehicles","duration":6,"data":[3,469209,19508],"envelope":[1.563,0.422,0.48]},
+  {"stem":"FlexWhip","name":"Flexing marker antenna","category":"Vehicles","duration":6,"data":[3,488717,15384],"envelope":[0.662,0.285,1.725]},
+  {"stem":"WorkMast","name":"Telescoping work lights","category":"Vehicles","duration":6,"data":[3,504101,19130],"envelope":[0.834,0.655,2.832]},
+  {"stem":"StackCap","name":"Exhaust rain cap","category":"Vehicles","duration":6,"data":[3,523231,10310],"envelope":[0.36,0.465,0.616]},
+  {"stem":"RecoveryReel","name":"Recovery cable reel","category":"Vehicles","duration":6,"data":[3,533541,16726],"envelope":[1.057,0.691,0.74]},
+  {"stem":"CabCooler","name":"Twin cab fans","category":"Vehicles","duration":6,"data":[3,550267,18422],"envelope":[1.128,0.638,0.417]},
+  {"stem":"CargoRamp","name":"Folding cargo ramp","category":"Vehicles","duration":6,"data":[3,568689,16198],"envelope":[1.684,1.703,1.667]},
+  {"stem":"ServiceBox","name":"Rising tool tray","category":"Vehicles","duration":6,"data":[3,584887,15705],"envelope":[0.995,0.703,0.93]}
+];
+const $=q=>document.querySelector(q),all=q=>Array.from(document.querySelectorAll(q));
+const icons={
+
+ prev:'m15 6-6 6 6 6',next:'m9 6 6 6-6 6',one:'m4 15 8-6 8 6',two:'m4 17 8-6 8 6M4 11l8-6 8 6',
+ minus:'M5 12h14',plus:'M5 12h14M12 5v14',reset:'M3 11a9 9 0 1 1 3 8M3 4v7h7',
+ hand:'M8 8V5a1.6 1.6 0 0 1 3.2 0v6-8a1.6 1.6 0 0 1 3.2 0v8-6a1.6 1.6 0 0 1 3.2 0v7-4a1.6 1.6 0 0 1 3.2 0v6.5C20.8 19 18 22 13 22c-3 0-5-1-7-4l-3-5c-.9-2.5 1.4-3.9 3-2l2 2.6V8'
+};
+function icon(id){return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+icons[id]+'"/></svg>'}
+all('[data-icon]').forEach(b=>b.innerHTML=icon(b.dataset.icon));
+const items=$('#list');
+let previous='',groupTag,visible=assets.map((_,i)=>i);
+const selectedSet=$('#filter');
+assets.forEach((a,i)=>{
+  if(a.category!==previous){
+    previous=a.category;
+    selectedSet.append(new Option(previous,previous));
+    const h=document.createElement('h3');h.textContent=previous;items.append(h);
+    groupTag=document.createElement('optgroup');groupTag.label=previous;$('#pick').append(groupTag);
+  }
+  const item=document.createElement('button');item.title=a.name;
+  item.innerHTML='<canvas width="168" height="102" aria-hidden="true"></canvas><span>'+a.name+'<small class="clip">'+a.duration+' s</small></span>';
+  item.onclick=()=>choose(i);items.append(item);groupTag.append(new Option(a.name,i))
+});
+function filter(jump){
+ const cat=selectedSet.value;
+ visible=[];
+ entries.forEach((e,i)=>{e.hidden=!!cat&&assets[i].category!==cat;if(!e.hidden)visible.push(i)});
+ all('#list h3').forEach(e=>e.hidden=!!cat&&cat!==e.textContent);
+ if(jump)choose(visible[0]);
+}
+selectedSet.onchange=()=>filter(true);
+const entries=all('#list button'),thumbs=all('#list canvas'),angles=all('#camera button'),ctl=all('.zoom button');
+const canvas=$('#view'), gl=canvas.getContext('webgl2',{alpha:true,antialias:true,stencil:false});
+const pad=n=>String(n).padStart(2,'0');
+let current=0,ticket=0,model=null,paint=null;
+const step=d=>choose(visible[(visible.indexOf(current)+d+visible.length)%visible.length]);
+$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);$('#pick').onchange=e=>choose(+e.target.value);
+function msg(s){$('#status').hidden=!s;$('#status span').textContent=s}
+function error(e){document.body.dataset.error=String(e);console.error(e);msg('Could not load the preview. Check your connection and try a browser with WebGL 2.')}
+async function decode(s){
+ const packed = await readPreview(s);
+ const raw=await new Response(new Blob([packed]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer();
+ const n=new DataView(raw).getUint32(12,true),doc=JSON.parse(new TextDecoder().decode(new Uint8Array(raw,20,n))),off=28+n;
+ const view=i=>doc.bufferViews[i],start=v=>off+(v.byteOffset||0);
+ function array(i){
+   const a=doc.accessors[i],v=view(a.bufferView),T=({5126:Float32Array,5125:Uint32Array,5123:Uint16Array,5121:Uint8Array})[a.componentType];
+   const sizes={SCALAR:1,VEC3:3,VEC2:2,VEC4:4},dim=sizes[a.type],stride=(v.byteStride||dim*T.BYTES_PER_ELEMENT)/T.BYTES_PER_ELEMENT;
+   const src=new T(raw,start(v)+(a.byteOffset||0),(a.count-1)*stride+dim);
+   if(dim===stride)return src;
+   const arr=new T(a.count*dim);
+   for(let k=0;k<a.count;k++)arr.set(src.subarray(k*stride,k*stride+dim),k*dim);
+   return arr
+ }
+
+ const surface=doc.materials[0];
+ async function readMap(ref){
+   const image=doc.images[doc.textures[ref.index].source],imv=view(image.bufferView);
+   return createImageBitmap(new Blob([new Uint8Array(raw,start(imv),imv.byteLength)],{type:image.mimeType}),{colorSpaceConversion:'none'});
+ }
+ const [bitmap,illumination]=await Promise.all([readMap(surface.pbrMetallicRoughness.baseColorTexture),surface.emissiveTexture?readMap(surface.emissiveTexture):null]);
+ const emitPower=surface.extensions?.KHR_materials_emissive_strength?.emissiveStrength||1;
+
+ const frameMeshes=[],meshes=[],min=[Infinity,Infinity,Infinity],max=[-Infinity,-Infinity,-Infinity];let tris=0;
+ const nodes=[];
+ const tracks=new Map();let keysDuration=0;
+ for(const clip of doc.animations||[])for(const c of clip.channels){
+    const s=clip.samplers[c.sampler],id=c.target.node;keysDuration=Math.max(keysDuration,doc.accessors[s.input].max[0]);
+    if(!tracks.has(id))tracks.set(id,{});
+    tracks.get(id)[c.target.path]={keys:array(s.input),values:array(s.output)}
+ }
+ function visit(index,base){
+   const nd=doc.nodes[index],t=(nd.translation||[0,0,0]).map((v,j)=>v+base[j]);
+   nodes.push({...nd,translation:t,id:index});
+   for(const child of (nd.children||[]))visit(child,t)
+ }
+ for(const child of doc.scenes[doc.scene||0].nodes)visit(child,[0,0,0]);
+ for(const nd of nodes){
+   if(nd.mesh===undefined)continue;
+   for(const pr of doc.meshes[nd.mesh].primitives){
+     const at=pr.attributes,t=nd.translation||[0,0,0],p=array(at.POSITION).slice(),normal=array(at.NORMAL),uv=array(at.TEXCOORD_0),idx=array(pr.indices);
+     const normals=normal.slice(),data=p.slice(),rotation=nd.rotation||[0,0,0,1],track=tracks.get(nd.id);
+     function sample(channel,time,fallback,size){
+       if(!channel)return fallback;
+       const {keys,values}=channel;let u=0,limit=keys.length-1;
+       while(limit>u+1){const mid=(limit+u)>>1;if(keys[mid]<=time)u=mid;else limit=mid}
+       const i=u*size,j=i+size,k=Math.min(1,Math.max(0,(time-keys[u])/(keys[u+1]-keys[u]||1)));
+       let sign=1;if(size===4){let dot=0;for(let a=0;a<4;a++)dot+=values[i+a]*values[j+a];if(dot<0)sign=-1}
+       const v=Array.from({length:size},(_,a)=>values[i+a]*(1-k)+sign*k*values[j+a]);
+       return size===4?v.map(x=>x/Math.hypot(...v)):v
+     }
+     function pose(time){
+       const [x,y,z,w]=sample(track?.rotation,time,rotation,4),off=sample(track?.translation,time,t,3);
+       const a=1-2*(y*y+z*z),b=2*(x*y-z*w),c=2*(x*z+y*w),d=2*(x*y+z*w),e=1-2*(z*z+x*x),f=2*(y*z-x*w),g=2*(x*z-y*w),h=2*(y*z+x*w),k=1-2*(x*x+y*y);
+       for(let j=0;j<p.length;j+=3){
+         let X=data[j],Y=data[j+1],Z=data[j+2];
+         p[j]=a*X+b*Y+c*Z+off[0];p[j+1]=d*X+e*Y+f*Z+off[1];p[j+2]=g*X+h*Y+k*Z+off[2];
+         X=normal[j];Y=normal[j+1];Z=normal[j+2];
+         normals[j]=a*X+b*Y+c*Z;normals[j+1]=d*X+e*Y+f*Z;normals[j+2]=g*X+h*Y+k*Z;
+       }
+     }
+     pose(0);
+     for(let j=0;j<p.length;j++){let d=j%3;min[d]=Math.min(min[d],p[j]);max[d]=Math.max(max[d],p[j]);}
+     if(track){
+       // Frame the swept volume once. No camera pumping during the loop.
+       const dur=keysDuration;
+       for(let j=0;j<49;j++){pose(j*dur/49);frameMeshes.push({p:p.slice()})}
+       pose(0);
+     }else frameMeshes.push({p});
+     tris+=idx.length/3;meshes.push({p,normal:normals,uv,idx,pose:track?pose:null})
+   }
+ }
+ return {bitmap,illumination,emitPower,frameMeshes,meshes,min,max,tris,dims:max.map((v,i)=>v-min[i])}
+}
+function openLink(){
+ const hash=location.hash.slice(1).toLowerCase();
+ const i=assets.findIndex(a=>a.name.toLowerCase()===hash || a.stem.toLowerCase()===hash);
+ return choose(i<0?0:i,false)
+}
+window.addEventListener('hashchange',openLink);
+async function choose(index,write=true){
+ const token=++ticket;
+ current=(index+assets.length)%assets.length;const a=assets[current],key=a.stem;
+ if(write&&location.hash!=='#'+a.stem){
+   try{history.replaceState(null,'','#'+a.stem)}catch{location.hash=a.stem}
+ }
+ $('#heading').textContent=a.name;$('#group').textContent='Attachments / '+a.category;
+ if(!visible.includes(current)){selectedSet.value='';filter(false)}
+ $('#motion').hidden=!a.duration;$('.badge').textContent=a.duration?a.duration+' s loop':a.category;$('#scrub').max=a.duration;
+ playing=a.duration>0&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+ elapsed=0;lastTime=performance.now();syncPlay();
+
+ $('#count').textContent=pad(visible.indexOf(current)+1)+' / '+pad(visible.length);$('#pick').value=String(current);
+ entries.forEach((el,i)=>el.setAttribute('aria-current',String(i===current)));
+ entries[current].scrollIntoView({block:'nearest'});document.body.dataset.ready='false';
+ try{
+   const m=await decode(a.data);
+   if(token!==ticket){(m.bitmap.close(),m.illumination?.close());return}
+   model?.dispose?.();model=m;
+   const d=m.dims;
+   $('#tris').textContent=m.tris.toLocaleString('en-US')+' tris';
+   measurement();
+   if(!gl){(m.bitmap.close(),m.illumination?.close());msg('Enable WebGL 2 to rotate the model, or return to the Model Library for still images.');return}
+   upload(m);
+   zoom=1;
+   msg('');paint();document.body.dataset.ready='true';playActive();
+ }catch(e){error(e)}
+}
+
+const vs=`#version 300 es
+layout(location=0) in vec3 position;
+layout(location=1) in vec3 norm;
+layout(location=2) in vec2 uv;
+uniform vec3 right,up,eye;
+uniform vec2 center,scale;
+uniform float clipFactor;
+uniform vec3 lightRight,lightUp,light;
+uniform float lightScale;
+uniform bool depthPass;
+out vec3 N,P,shadowPos;
+out vec2 tex;
+void main(){
+  P=position; N=norm;tex=uv;
+  shadowPos=vec3(dot(P,lightRight),dot(P,lightUp),-dot(P,light))*lightScale;
+  vec2 st=(vec2(dot(P,right),dot(P,up))-center)*scale;
+  gl_Position=depthPass?vec4(shadowPos,1.):vec4(st,-dot(P,eye)*clipFactor,1.);
+}`;
+const fs=`#version 300 es
+precision highp float;
+in vec3 P,N,shadowPos;
+in vec2 tex;
+uniform vec3 eye,light,lightRight,lightUp;
+uniform vec2 footprint;
+uniform float gridUnit;
+uniform bool floorPass,depthPass;
+uniform sampler2D palette,shadowMap,illumMap;
+uniform bool nightLighting;
+uniform float glowStrength;
+out vec4 outColor;
+float shadow(vec3 n){
+ vec3 s=shadowPos*.5+.5;
+ if(s.x<=.001||s.y<=.001||s.x>=.999||s.y>=.999)return 1.;
+ float d=dot(n,light);
+ if(d<=.01)return 1.;
+ vec2 slope=vec2(dot(n,lightRight),dot(n,lightUp))/max(d,.2);
+ vec2 origin=floor(s.xy*1024.)+.5;
+ float value=0.,weights=0.;
+ for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++){
+   vec2 sampleCoord=(origin+vec2(i,j))/1024.;
+   vec2 diff=sampleCoord-s.xy;
+   vec2 kernel=max(vec2(1.5)-abs(1024.*diff),vec2(0.));
+   float weight=kernel.x*kernel.y;
+   float z=texture(shadowMap,sampleCoord).r;
+   value+=step(s.z+dot(slope,diff)-.00046,z)*weight;weights+=weight;
+ }
+ return value/weights;
+}
+void main(){
+ if(depthPass){outColor=vec4(1.);return;}
+ if(floorPass){
+   vec2 q=P.xz/gridUnit;
+   vec2 dist=abs(fract(q-.5)-.5)/max(fwidth(q),vec2(.00001));
+   float line=1.-min(1.,min(dist.x,dist.y));
+   vec2 r=abs(P.xz)/footprint;
+   float fade=1.-smoothstep(.90,2.35,length(r));
+   float contact=1.-smoothstep(.35,1.18,length(r*vec2(.78,.92)));
+   vec3 base=vec3(.228,.281,.251)+line*.052;
+   float sh=1.-shadow(vec3(0.,1.,0.));
+   base*=1.-contact*.30-sh*.27;
+   if(nightLighting)base*=vec3(.365,.428,.621);
+   outColor=vec4(base,fade);
+   return;
+ }
+ vec3 n=normalize(N);
+ if(!gl_FrontFacing)n=-n;
+ vec3 c=texture(palette,tex).rgb;
+ float lambert=max(dot(light,n),0.);
+ float lit=shadow(n);
+ vec3 fill=normalize(vec3(.82,.36,.23));
+ float rim=pow(1.-clamp(dot(n,eye),0.,1.),4.);
+ float shine=pow(max(dot(n,normalize(eye+light)),0.),24.);
+ float ao=mix(.74,1.,smoothstep(0.,gridUnit*.72,P.y));
+ float intensity=.68+.14*n.y+(.44*lambert+.053)*lit+.36*max(dot(n,fill),0.)-.04*(1.-lit);
+ vec3 color=c*intensity*ao+vec3(.058,.055,.049)*shine*lit+rim*.026;
+
+ vec3 source=texture(illumMap,tex).rgb;
+ vec3 energy=pow(source,vec3(2.2))*glowStrength;
+ if(nightLighting){
+   vec3 moon=color*vec3(.35,.46,.63);
+   moon+=vec3(.05,.09,.135)*rim*(.3+.7*max(n.y,0.));
+   vec3 lamps=pow(1.-exp(-1.48*energy),vec3(.455));
+   color=moon*(1.-.72*max(lamps.r,max(lamps.g,lamps.b)))+lamps;
+ }else{
+   color=sqrt(color*color+.16*energy);
+ }
+ outColor=vec4(color,1.);
+
+}`;
+let program,ground,depthBuffer,lightMap;
+const uniform={},bind=(k,...v)=>gl['uniform'+v.length+'f'](uniform[k],...v);
+const shadowSize=1024;
+function setup(){
+ program=gl.createProgram();
+ for(const [type,code] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){
+   const shader=gl.createShader(type);gl.shaderSource(shader,code);gl.compileShader(shader);
+   if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(shader));
+   gl.attachShader(program,shader);
+ }
+ gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(program));
+ gl.useProgram(program);
+ for(let i=0;i<gl.getProgramParameter(program,gl.ACTIVE_UNIFORMS);i++){
+   const name=gl.getActiveUniform(program,i).name;uniform[name]=gl.getUniformLocation(program,name)
+ }
+ gl.uniform1i(uniform.illumMap,2);gl.uniform1i(uniform.palette,0);gl.uniform1i(uniform.shadowMap,1);
+ const light=axes(Math.PI+.36,.94);
+ bind('lightRight',...light.right);bind('lightUp',...light.up);bind('light',...light.eye);
+ depthBuffer=gl.createFramebuffer();
+ gl.bindFramebuffer(gl.FRAMEBUFFER,depthBuffer);
+ gl.drawBuffers([gl.NONE]);gl.readBuffer(gl.NONE);
+ gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+ gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+ gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);
+ gl.clearColor(0,0,0,0);
+}
+function makeMesh(p,normal,uv,idx){
+ const vao=gl.createVertexArray(),buffers=[];
+ gl.bindVertexArray(vao);
+ [p,normal,uv].forEach((arr,attribute)=>{
+   if(!arr)return;
+   const buf=gl.createBuffer();buffers.push(buf);
+   gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,arr,gl.STATIC_DRAW);
+   gl.enableVertexAttribArray(attribute);
+   gl.vertexAttribPointer(attribute,attribute===2?2:3,gl.FLOAT,false,0,0)
+ });
+ const ib=gl.createBuffer();buffers.push(ib);
+ gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,idx,gl.STATIC_DRAW);
+ const type=idx.BYTES_PER_ELEMENT===4?gl.UNSIGNED_INT:idx.BYTES_PER_ELEMENT===2?gl.UNSIGNED_SHORT:gl.UNSIGNED_BYTE;
+ return {
+  update(){gl.bindBuffer(gl.ARRAY_BUFFER,buffers[0]);gl.bufferSubData(gl.ARRAY_BUFFER,0,p);gl.bindBuffer(gl.ARRAY_BUFFER,buffers[1]);gl.bufferSubData(gl.ARRAY_BUFFER,0,normal)},
+  draw(){gl.bindVertexArray(vao);gl.drawElements(gl.TRIANGLES,idx.length,type,0)},
+  free(){gl.deleteVertexArray(vao);buffers.forEach(b=>gl.deleteBuffer(b))}
+ };
+}
+function texture(slot){
+ const tex=gl.createTexture();gl.activeTexture(gl.TEXTURE0+slot);gl.bindTexture(gl.TEXTURE_2D,tex);
+ for(const k of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,k,gl.NEAREST);
+ for(const k of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE);
+ return tex;
+}
+function upload(m){
+ const meshes=m.meshes.map(a=>makeMesh(a.p,a.normal,a.uv,a.idx));
+ const d=m.dims;
+ let radius=0;
+ for(const {p} of m.frameMeshes)for(let i=0;i<p.length;i+=3)radius=Math.max(radius,Math.hypot(p[i],p[i+1],p[i+2]));
+ const sx=d[0]*1.66,sz=d[2]*1.66;
+ const floor=makeMesh(new Float32Array([-sx,-.006,-sz,-sx,-.006,sz,sx,-.006,sz,sx,-.006,-sz]),null,null,new Uint16Array([0,1,2,2,3,0]));
+
+ const glowTexture=texture(2);
+ if(m.illumination)gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,m.illumination);
+ else gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([0,0,0,255]));
+ let color=texture(0);
+ gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,m.bitmap);(m.bitmap.close(),m.illumination?.close());
+ const depth=texture(1);
+ gl.texImage2D(gl.TEXTURE_2D,0,gl.DEPTH_COMPONENT24,shadowSize,shadowSize,0,gl.DEPTH_COMPONENT,gl.UNSIGNED_INT,null);
+ gl.bindTexture(gl.TEXTURE_2D,null);
+ gl.bindFramebuffer(gl.FRAMEBUFFER,depthBuffer);
+ gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,depth,0);
+ if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error('Shadow framebuffer incomplete');
+ gl.disable(gl.SCISSOR_TEST);gl.clear(gl.DEPTH_BUFFER_BIT);gl.viewport(0,0,shadowSize,shadowSize);
+ gl.uniform1i(uniform.depthPass,1);bind('lightScale',.94/radius);
+ meshes.forEach(a=>a.draw());
+ gl.uniform1i(uniform.depthPass,0);gl.bindFramebuffer(gl.FRAMEBUFFER,null);
+ m.tick=t=>{
+   m.meshes.forEach((mesh,i)=>{if(mesh.pose){mesh.pose(t);meshes[i].update()}});
+   gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,null);
+   gl.bindFramebuffer(gl.FRAMEBUFFER,depthBuffer);
+   gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.DEPTH_ATTACHMENT,gl.TEXTURE_2D,depth,0);
+   gl.clear(gl.DEPTH_BUFFER_BIT);gl.viewport(0,0,shadowSize,shadowSize);
+   gl.uniform1i(uniform.depthPass,1);bind('lightScale',.94/radius);
+   meshes.forEach(a=>a.draw());
+   gl.uniform1i(uniform.depthPass,0);gl.bindFramebuffer(gl.FRAMEBUFFER,null)
+ };
+ m.show=(thumb=false)=>{
+
+  gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,glowTexture);
+  gl.uniform1i(uniform.nightLighting,nightMode&&!(typeof thumb!=='undefined'&&thumb));
+  bind('glowStrength',m.emitPower);
+  gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,color);
+  gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,depth);
+  bind('lightScale',.94/radius);bind('footprint',d[0]/2,d[2]/2);
+  bind('gridUnit',Math.pow(2,Math.round(Math.log2(Math.max(d[0],d[2])/8))));
+  bind('clipFactor',.35/radius);gl.uniform1i(uniform.floorPass,1);
+  gl.enable(gl.BLEND);gl.depthMask(false);if(!thumb)floor.draw();gl.depthMask(true);gl.disable(gl.BLEND);
+  gl.uniform1i(uniform.floorPass,0);meshes.forEach(a=>a.draw())
+ };
+ m.dispose=()=>{
+   meshes.forEach(x=>x.free());floor.free();gl.deleteTexture(glowTexture);gl.deleteTexture(color);gl.deleteTexture(depth)
+ }
+}
+function axes(yaw,pitch){
+ const s=Math.sin(yaw),c=Math.cos(yaw),t=Math.sin(pitch),u=Math.cos(pitch);
+ return {right:[c,0,-s],up:[-s*t,u,-c*t],eye:[s*u,t,c*u]}
+}
+const presets=[[Math.PI-.532,.603],[Math.PI,.047],[Math.PI/2,.047],[Math.PI-.52,1.022],[Math.PI,Math.PI/2]];
+let [yaw,pitch]=presets[0],zoom=1,request=0;
+let playing=false,elapsed=0,lastTime=0,loopTicket=0;
+let full=true;
+function measurement(){
+ const d=model.dims;
+ const dims=full?assets[current].envelope:[d[0],d[2],d[1]];
+ $('#dims').textContent=dims.map(v=>(Math.ceil(100*v-1e-6)/100).toFixed(2)).join(' × ')+' m';
+ $('#extent').textContent=full?'Clearance':'Start';
+}
+$('#measure').onclick=()=>{if(model){full=!full;measurement()}};
+function displayTime(){
+ $('#seconds').textContent=elapsed.toFixed(2)+' / '+assets[current].duration+' s';
+ $('#scrub').value=elapsed;
+}
+$('#scrub').oninput=event=>{
+ if(!model?.tick)return;
+ playing=false;elapsed=+event.target.value;model.tick(elapsed);syncPlay();paint()
+};
+function syncPlay(){displayTime(); $('#motion').textContent=playing?'Ⅱ  Pause':'▶  Play';$('#motion').setAttribute('aria-label',playing?'Pause animation':'Play animation') }
+function playStep(t){
+  loopTicket=0;
+  if(!playing||!model?.tick||!assets[current].duration||document.body.dataset.ready!=='true')return;
+  if(t-lastTime>=30){elapsed=(elapsed+Math.min(.25,(t-lastTime)/1000)*Number($('#speed').value))%assets[current].duration;lastTime=t;model.tick(elapsed);displayTime();paint()}
+  if(playing)loopTicket=requestAnimationFrame(playStep)
+}
+function playActive(){if(playing&&!loopTicket)loopTicket=requestAnimationFrame(playStep)}
+$('#motion').onclick=()=>{playing=!playing;lastTime=performance.now();syncPlay();playActive()};
+function frame(){
+ if(!request)request=requestAnimationFrame(()=>{request=0;paint()})
+}
+function dot(p,k,a){return p[k]*a[0]+p[k+1]*a[1]+p[k+2]*a[2]}
+function draw(m,a,w,h,scale,top=0,bottom=0,thumb=false){
+ const dir=a.eye.join('/');
+ let lowX=Infinity,highX=-Infinity,lowY=Infinity,highY=-Infinity;
+ if(m.basis===dir){[lowX,highX,lowY,highY]=m.limits}else{
+ for(const {p} of m.frameMeshes)for(let i=0;i<p.length;i+=3){
+   const x=dot(p,i,a.right),y=dot(p,i,a.up);
+   lowX=Math.min(lowX,x);highX=Math.max(highX,x);lowY=Math.min(lowY,y);highY=Math.max(highY,y)
+ }
+ m.limits=[lowX,highX,lowY,highY];m.basis=dir;}
+ gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.viewport(0,0,w,h);
+ bind('right',...a.right);bind('up',...a.up);bind('eye',...a.eye);
+ const fitHeight=Math.max(2,h-top-bottom);
+ const px=scale*Math.min(w/(highX-lowX),fitHeight/(highY-lowY));
+ bind('scale',px*2/w,px*2/h);
+ bind('center',(lowX+highX)/2,(lowY+highY)/2+(top-bottom)*.5/px);
+ m.show(thumb)
+}
+paint=function(){
+ if(!gl||!model?.show)return;
+ const w=canvas.width,h=canvas.height;
+ const r=canvas.getBoundingClientRect(),ratio=w/r.width;
+ const top=($('.row').getBoundingClientRect().bottom-r.top)*ratio;
+ const bottom=(r.bottom-$('.transport').getBoundingClientRect().top+13)*ratio;
+ draw(model,axes(yaw,pitch),w,h,(r.width<600?.88:.83)*zoom,top*.88,bottom*.88)
+};
+const cache=new Map();
+let thumbTicket=0;
+async function thumbnails(){
+ if(!gl||!$('aside').offsetWidth)return;
+ const token=++thumbTicket;
+ document.body.dataset.thumbs='loading';
+ for(const i of thumbs.map((_,k)=>(k+current)%thumbs.length)){const t=thumbs[i];
+   const ctx=t.getContext('2d',{willReadFrequently:true});
+   const a=assets[i],key=a.stem;
+   if(!cache.has(key)){
+     const m=await decode(a.data);
+     if(token!==thumbTicket){(m.bitmap.close(),m.illumination?.close());return}
+     upload(m);
+     const w=Math.min(t.width,canvas.width),h=Math.min(t.height,canvas.height);
+     draw(m,axes(Math.PI-.505,.579),w,h,.96,0,0,true);
+     ctx.clearRect(0,0,t.width,t.height);
+     ctx.drawImage(canvas,0,canvas.height-h,w,h,0,0,t.width,t.height);
+     cache.set(key,ctx.getImageData(0,0,t.width,t.height));
+     m.dispose();paint();
+     await new Promise(resolve=>requestAnimationFrame(resolve));
+     if(token!==thumbTicket)return
+   }else{
+     ctx.putImageData(cache.get(key),0,0)
+   }
+ }
+ document.body.dataset.thumbs='ready';
+}
+
+function mark(i){angles.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))}
+function view(i){stopRotation();[yaw,pitch]=presets[i];zoom=1;mark(i);frame()}
+
+</script>
+<script src="../js/viewer.js"></script>
+<script>
+try{if(gl)setup();new ResizeObserver(resize).observe(canvas);resize();openLink().then(thumbnails).catch(error);matchMedia("(max-width:965px),(max-height:560px)").addEventListener("change",()=>thumbnails().catch(error))}catch(e){error(e)}
+</script></body></html>

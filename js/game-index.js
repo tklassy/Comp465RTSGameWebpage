@@ -36,10 +36,26 @@ for (const button of buttons) {
   button.addEventListener("click", () => {
     selectedCategory = button.dataset.category;
     search.value = "";
+    history.replaceState(null, "", "#" + selectedCategory);
     updateCatalog();
   });
 }
 
+function showLinkedEntry() {
+  const destination = document.getElementById(location.hash.slice(1));
+  const section = destination?.closest(".catalog-section");
+  if (section) {
+    selectedCategory = section.id;
+    search.value = "";
+  }
+  updateCatalog();
+  if (destination?.classList.contains("catalog-entry")) {
+    destination.open = true;
+    destination.scrollIntoView({ block: "start" });
+  }
+}
+
 search.addEventListener("input", updateCatalog);
+window.addEventListener("hashchange", showLinkedEntry);
 controls.hidden = false;
-updateCatalog();
+showLinkedEntry();

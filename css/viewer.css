@@ -1,0 +1,85 @@
+/* Shared controls above the five full-window model viewers. */
+:root {
+  --bar-height: 48px;
+  --viewer-height: calc(100dvh - var(--bar-height));
+}
+
+body {
+  height: 100dvh;
+  grid-template-rows: var(--bar-height) minmax(0, 1fr);
+  min-height: 0;
+}
+
+.viewer-bar {
+  grid-column: 1 / -1;
+  height: var(--bar-height);
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #263127;
+  background: #dce4d3;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.viewer-bar a,
+.viewer-bar button {
+  min-height: 34px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  padding: 5px 10px;
+  white-space: nowrap;
+}
+
+.viewer-bar a:hover,
+.viewer-bar button:hover {
+  color: #182619;
+  background: #f7f5f0;
+}
+
+.viewer-bar :focus-visible {
+  outline-color: #263127;
+}
+
+#rotate {
+  margin-left: auto;
+  border-color: #879680;
+}
+
+#rotate[aria-pressed="true"] {
+  color: #fff;
+  background: #34432e;
+}
+
+@media (max-width: 540px) {
+  .viewer-bar {
+    padding: 0 9px;
+    font-size: 13px;
+    gap: 4px;
+  }
+
+  .viewer-bar a,
+  .viewer-bar button {
+    padding-inline: 7px;
+  }
+
+  .viewer-bar .roster-link {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 350px) {
+  .viewer-bar { padding: 0 4px; }
+  .viewer-bar a, .viewer-bar button { padding-inline: 5px; }
+}
+
+@media (max-height: 480px) {
+  :root { --bar-height: 38px; }
+  main { min-height: 0; }
+}
+
+@media (max-height: 330px) {
+  body { overflow-y: auto; }
+  main { min-height: 295px; }
+}

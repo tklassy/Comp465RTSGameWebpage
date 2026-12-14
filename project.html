@@ -29,15 +29,17 @@
           </p>
 
           <p class="as-of-date">
-            <strong>As of:</strong> November 30, 2026
+            <strong>As of:</strong> December 14, 2026
           </p>
         </div>
       </header>
 
-      <nav>
+      <nav aria-label="Main">
         <a href="index.html">Home</a>
-        <a href="project.html">Project Overview</a>
+        <a href="project.html" aria-current="page">Project Overview</a>
         <a href="game-index.html">Buildings &amp; Units</a>
+        <a href="models.html">Model Library</a>
+        <a href="torbia.html">Torbia Map</a>
         <a href="roadmap.html">Roadmap</a>
         <a href="changelog.html">Changelog</a>
       </nav>
@@ -222,6 +224,8 @@
         <section class="project-section alternate">
           <div class="content-wrap">
             <h2>Models and Audio</h2>
+            <p>The <a href="models.html">Model Library</a> shows how buildings change between levels and how vehicles look from the RTS camera. It also includes neutral collection sites, scenery, and animated parts.</p>
+            <p>The <a href="game-index.html">Buildings &amp; Units</a> roster distinguishes Phase 3 balance targets, local build settings, and models that have no gameplay values yet.</p>
             <p>Low-poly military models are integrated into vehicle prefabs with configured turret pivots, launcher pivots, and fire points. Gameplay scripts remain separate from the visual model hierarchy.</p>
             <p>Weapons, projectile impacts, command execution, vehicle movement, and background music have audio feedback. Driving loops fade with movement, while independent impact sounds can finish after a projectile disappears. Settings controls music and driving volume separately.</p>
           </div>

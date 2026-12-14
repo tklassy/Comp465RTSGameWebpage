@@ -181,9 +181,9 @@ nav {
 nav a {
   display: inline-block;
 
-  margin: 5px 15px;
+  margin: 3px 2px;
 
-  padding: 8px 12px;
+  padding: 8px 11px;
 
   text-decoration: none;
 
@@ -194,6 +194,7 @@ nav a {
   border-radius: 8px;
 }
 
+nav a[aria-current="page"],
 nav a:hover {
   background: #f7f5f0;
 }
@@ -598,10 +599,17 @@ footer .content-wrap {
     font-size: 1.6em;
   }
 
-  nav a {
-    display: block;
+  nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    padding: 8px;
+  }
 
-    margin: 5px 0;
+  nav a {
+    margin: 1px;
+    padding: 10px 8px;
+    font-size: 0.93rem;
   }
 
   .page-links {

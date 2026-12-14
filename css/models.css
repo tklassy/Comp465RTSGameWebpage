@@ -1,0 +1,136 @@
+.collections {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 20px;
+}
+
+.collection {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  grid-column: span 2;
+  background: #e6eef5;
+  color: #3f3a35;
+  border-radius: 15px;
+  overflow: hidden;
+  scroll-margin-top: 20px;
+}
+
+.collection:nth-child(-n+2) {
+  grid-column: span 3;
+  background: #c9ddf2;
+}
+
+.viewer-link {
+  display: flex;
+  flex-direction: column;
+  color: inherit;
+  text-decoration: none;
+}
+
+.viewer-link img,
+.yard img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.viewer-link img {
+  aspect-ratio: 1.39;
+  object-fit: cover;
+}
+
+.collection-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 18px 20px 16px;
+}
+
+.collection h2 {
+  font-size: 1.5rem;
+  margin: 0 0 4px;
+}
+
+.collection-count {
+  font-size: .93rem;
+  color: #485868;
+}
+
+.collection p {
+  margin: 10px 0 16px;
+}
+
+.open-preview {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: #354732;
+  color: #fff;
+  font-weight: 600;
+  margin-top: auto;
+}
+
+.viewer-link:hover .open-preview {
+  background: #233320;
+}
+
+.collection :focus-visible {
+  outline-offset: -3px;
+}
+
+.collection details {
+  border-top: 1px solid #aabecf;
+  background: #f0f3f5;
+}
+
+.collection summary {
+  cursor: pointer;
+  padding: 13px 20px;
+  font-weight: 600;
+}
+
+.sheet-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  padding: 0 20px 16px;
+}
+
+.sheet-links a {
+  line-height: 1.8;
+  color: #334f65;
+}
+
+.yard {
+  margin: 24px 0;
+  background: #d9cbb8;
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+.yard figcaption {
+  padding: 16px 20px;
+  color: #3f3a35;
+}
+
+@media (max-width: 900px) {
+  .collection,
+  .collection:nth-child(-n+2) {
+    grid-column: span 3;
+  }
+}
+
+@media (max-width: 650px) {
+  .collections {
+    grid-template-columns: 1fr;
+  }
+
+  .collection,
+  .collection:nth-child(-n+2) {
+    grid-column: span 1;
+  }
+}
