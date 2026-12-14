@@ -1,148 +1,131 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="color-scheme" content="dark">
-<title>Attachments | COMP 465</title>
-<style>
-:root{--bg:#171d1b;--panel:#1c2320;--line:#38433d;--ink:#f0f3e9;--muted:#b3c0b6;--acid:#d1e89a;--team:#f4d896;--wash:#413b2b;--mono:"Cascadia Mono",Consolas,"Liberation Mono",monospace;--g:clamp(18px,2.25vw,42px);font:14px/1.35 "Segoe UI Variable","Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);background:var(--bg)}
-*{box-sizing:border-box}body,h1,h2,h3,p{margin:0}button,select,a{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}button,a{cursor:pointer;border:0;background:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0;text-decoration:none}button:focus-visible,select:focus-visible,a:focus-visible,canvas:focus-visible{outline:2px solid var(--acid);outline-offset:-3px}
-svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;width:18px;height:18px;flex-shrink:0;vertical-align:middle}
-body{display:grid;grid-template-columns:clamp(265px,21.3vw,323px) 1fr;height:var(--viewer-height);min-height:430px;overflow:hidden}
-aside{min-height:0;background:var(--panel);border-right:1px solid var(--line);display:flex;flex-flow:column}
-.brand{padding:clamp(18px,3.1vh,30px) 23px;display:flex;gap:13px;align-items:center;border-bottom:1px solid var(--line)}
-.brand>svg{width:35px;height:35px;color:var(--acid);stroke-width:1.4}.brand h1{font-size:20px;font-weight:650;letter-spacing:-.5px}
-.micro{font:600 10.5px/1.4 var(--mono);letter-spacing:.115em;text-transform:uppercase}.brand p{color:var(--muted);font-size:10px;margin-bottom:2px}.brand p i{font-style:normal;color:var(--acid)}
-#list{padding:5px 12px 18px;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#546057 transparent}
-#list h3{font:600 10.5px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;margin:clamp(12px,2.65vh,25px) 10px 8px;color:#9ba99d}
-#list button{width:100%;text-align:left;justify-content:flex-start;gap:10px;min-height:clamp(45px,calc((var(--viewer-height) - 167px) / 8),84px);padding:5px 10px;line-height:1.24;border-radius:6px;font-size:clamp(13.4px,1.05vw,15.8px);color:#d8e0d9}
-#list canvas{width:clamp(59px,10.35vh,min(6.4vw,99px));height:auto;aspect-ratio:5/3;pointer-events:none}
-#list button:hover,.icon:hover,nav button:hover,a:hover{background:#ffffff12;color:white}
-#list button[aria-current=true]{background:var(--wash);color:var(--team);font-weight:600;box-shadow:inset 3px 0 var(--team)}
-main{position:relative;display:grid;grid-template-rows:auto 1fr auto;min-width:0;min-height:0}
-header{display:flex;align-items:center;justify-content:space-between;padding:clamp(17px,3.2vh,36px) var(--g);gap:12px}
-header h2{font-size:clamp(23px,2.3vw,36px);font-weight:625;line-height:1.12;letter-spacing:-.036em}
-#group{color:var(--team);margin-bottom:6px}
-#pager,nav,.row,.leg,.zoom,.actions,.pickrow{display:flex;align-items:center}
-.pickrow{flex:1;min-width:0}.actions{gap:clamp(12px,1.55vw,26px)}
-#pager{gap:6px}#count{padding-right:9px;color:#c2cdc2;font:13px var(--mono);white-space:nowrap}
-.icon,nav button,a{border:1px solid #48554c;border-radius:6px;min-width:34px;min-height:34px;transition:background-color .12s,color .12s}
-#stage{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:0;margin:0 var(--g);border:1px solid #48574e;border-radius:10px;overflow:hidden;background:radial-gradient(ellipse at center,#39463e 0%,#2b3630 67%,#252e2a 100%);isolation:isolate}
-.row,.leg{position:relative;pointer-events:none;justify-content:space-between;gap:8px;padding:clamp(13px,1.7vw,24px);z-index:1}
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-.badge{display:inline-flex;align-items:center;gap:9px;font:600 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--team);background:#39362c;padding:8px 12px;border:1px solid #615640;border-radius:6px}
-.badge:before{content:"";border:1.5px solid currentColor;width:7px;height:7px;transform:rotate(45deg)}
-.leg{color:#e1ebdf;font:13px var(--mono);gap:6px;white-space:nowrap}
-.leg small{color:#b5c2b8;font:inherit}
-#view{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;z-index:0}
-#view:active{cursor:grabbing}
-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:clamp(13px,2.7vh,26px) var(--g)}
-nav{gap:4px;padding:3px;border:1px solid var(--line);background:#202823;border-radius:8px}
-nav button{min-height:32px;min-width:52px;padding:5px 13px;border:0;font-size:13px;font-weight:550;color:#c0ccc1;border-radius:5px}
-nav button[aria-pressed=true],nav button[aria-pressed=true]:hover{background:var(--team);color:#1e261e}
-.hint{color:#a5b5aa;font-size:12.5px;display:flex;align-items:center;gap:8px}.hint svg{width:16px;height:16px}
-.zoom{gap:6px}.zoom button svg{width:16px;height:16px}.zoom button:last-child{margin-left:6px;padding:0 11px;color:#d7e0d7;font-size:13px}
-#status{pointer-events:none;position:absolute;top:50%;width:100%;text-align:center;transform:translateY(-50%);z-index:3}
-#status span{background:#17201bee;border:1px solid #526453;padding:12px 17px;border-radius:5px;display:inline-block;max-width:90%}
-#pick{display:none;max-width:100%;border:1px solid #516052;border-radius:6px;background:#202a24;padding:8px 5px;color:var(--ink);font-weight:600;font-size:16px}
-@media(max-height:760px){#list h3{margin-top:12px}#list button{padding-block:4px;min-height:clamp(42px,calc((var(--viewer-height) - 132px) / 8),68px)}.brand{padding-block:15px}}
+    <title>COMP 465 RTS | Animated Parts</title>
 
-@media(max-width:1140px){.hint{display:none}.leg{font-size:12px;padding:16px}.row{padding:14px}#count{display:none}}
-@media(max-width:965px),(max-height:560px){header h2,#group,aside{display:none}body{display:block;min-height:320px}main{height:var(--viewer-height);min-height:320px}#pick{display:block;width:100%;max-width:375px}header{padding:12px var(--g)}footer{padding:13px var(--g)}}
-@media(max-width:710px){:root{--g:12px}.zoom span{display:none}nav{gap:2px}nav button{min-width:0;padding:6px 9px}.zoom{gap:4px}.zoom button:last-child{margin-left:0;padding:0}.row,.leg{padding:12px}.leg{font-size:11.5px}footer{gap:6px}}
-@media(max-width:537px){
- #pick{font-size:15px}header,footer{padding-block:10px}.leg small{display:none}.badge{font-size:10px}
-}
-@media(max-width:440px){.zoom button:not(:last-child),#count{display:none}#pager{gap:4px}#pick{font-size:14px}}
-@media(max-width:375px){#camera button{padding-inline:6px;font-size:12px;white-space:nowrap}}
-@media(max-height:480px){header{padding-block:6px}footer{padding-block:6px}.row,.leg{padding:6px 10px}.badge{padding:6px 8px}}
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
-#list h3{margin:14px 10px 6px;color:#b5beb8}
-#list button{font-size:14px;min-height:54px;padding:4px 9px}
-#list canvas{width:78px}.clip{display:block;margin-top:3px;color:#aab9a9;font:11px var(--mono)}[aria-current=true] .clip{color:#e3c586}
-.category{padding:14px 17px 2px}
-#filter{width:100%;background:#27342e;color:var(--ink);padding:9px 11px;border:1px solid #45594b;border-radius:5px;font-size:14px}
-#motion{pointer-events:auto;min-height:34px;background:#f3cf84;color:#1f261e;font-size:13px;font-weight:650;line-height:1;border-radius:6px;padding:0 12px}
-#motion:hover{background:#ffe8bd}
-[hidden]{display:none!important}
-@media(max-width:460px){.badge{letter-spacing:.03em;padding:7px 8px}#motion{padding:0 9px}.row{gap:4px}.leg{font-size:10.5px}.leg small{display:none}}
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Serif:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
 
-#list button{min-height:57px}#list canvas{width:74px}
-.transport{margin:auto clamp(14px,2.1vw,28px) 0;display:flex;align-items:center;gap:17px;position:relative;z-index:2}
-#motion{width:87px;flex:none}
-#scrub{flex:1;margin:0;min-width:0;accent-color:var(--team);cursor:ew-resize}
-#seconds,#speed,#measure{font:500 12.5px var(--mono);color:var(--ink)}
-#seconds{min-width:95px;white-space:nowrap;text-align:right}
-#speed{border:1px solid #ffffff40;border-radius:5px;padding:5px 6px;background:#182121;cursor:pointer}
-#measure{pointer-events:auto;padding:5px 0;gap:10px}
-#extent{color:var(--team);font-weight:500;border-bottom:1px dotted currentColor}
-#measure small{font:inherit;color:#b5c2b8}.leg{padding-top:7px;gap:8px}
-body[data-lighting=night] #speed{background:#182536}
-@media(max-width:640px){.transport{gap:10px}#motion{width:74px;padding:0 4px}#measure,#speed,#seconds{font-size:11px}#seconds{min-width:64px}#measure small{display:none}#measure{gap:6px}}
-@media(max-width:390px){#measure,.leg{font-size:10px}.leg{gap:4px;padding-inline:9px}.transport{margin-inline:10px;gap:6px}#speed{padding:4px 1px}#motion{width:62px;font-size:12px}}
-@media(max-height:460px){.transport{margin-inline:12px}#motion{min-height:25px}.leg{padding-block:2px}#speed{padding-block:2px}}
+    <link rel="stylesheet" href="../css/styles.css" />
+    <link rel="stylesheet" href="../css/viewer.css" />
+  </head>
 
-.lighting-tools{display:flex;align-items:center;gap:15px;flex-shrink:0}
-#lighting{padding:0 10px;min-width:87px;font-size:13px;font-weight:550;white-space:nowrap;gap:7px}
-#lighting svg{width:17px;height:17px}
-#lighting[aria-checked=false]{color:#ffe3a3;border-color:#6f6447;background:#3c3828}
-#lighting[aria-checked=true]{color:#c4deff;border-color:#527099;background:#263950}
-#lighting[aria-checked=false] .night-label,#lighting[aria-checked=true] .day-label{display:none}
-#lighting:hover{filter:brightness(1.26)}
-body[data-lighting=night] #stage{background:radial-gradient(ellipse at center,#1e2c40 0%,#111f33 67%,#0c1624 100%);border-color:#3c5064}
-body[data-lighting=night] .view+.view{border-color:#354b63}
-body[data-lighting=night] .view:before{background:radial-gradient(ellipse at 50% 55%,transparent 54%,#0a152460)}
-@media(max-width:1210px){footer .hint{display:none}}
-@media(max-width:710px){#lighting{min-width:34px;padding:0}#lighting span{display:none}.lighting-tools{gap:6px}}
-@media(max-width:487px){.zoom button:not(:last-child){display:none}#camera button{padding-inline:7px;white-space:nowrap}}
-@media(max-width:365px){#camera button{padding-inline:4px;font-size:12px}footer{gap:4px}.lighting-tools{gap:4px}}
-@media(max-width:340px){#camera button{font-size:11.5px;padding-inline:3px}}
-</style>
-<link rel="stylesheet" href="../css/viewer.css">
-</head>
-<body data-collection="attachments">
-<div class="viewer-bar">
-  <a class="library-link" href="../models.html#attachments"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Model Library</a>
-  <a class="roster-link" href="../game-index.html">Roster</a>
-  <button id="rotate" type="button" aria-pressed="false" title="Toggle automatic rotation">
-    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6C4 7 2 9 2 12c0 4 4 7 10 7s10-3 10-7-4-7-10-7m3-3-3 3 3 3"/></svg>
-    <span>Rotate</span>
-  </button>
-</div>
-<aside><div class="brand">
-  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 8.5 16 2l13 6.5v15L16 30 3 23.5zM3 8.5 16 15l13-6.5M16 15v15M9.5 5.25l13 6.5v6.4l2.5-1.3v-6.35L12 4M7 20l5 2.5m-5 .5 5 2.5"/></svg>
-  <div><p class="micro"><i>COMP 465</i> &nbsp; / &nbsp; RTS</p><h1>Animated parts</h1></div>
-</div><div class="category"><select id="filter" aria-label="Filter attachments by category"><option value="">All categories</option></select></div><div id="list"  aria-label="Attachments"></div></aside>
-<main>
- <header><div class="pickrow"><div><p class="micro" id="group"></p><h2 id="heading" aria-live="polite"></h2></div><select id="pick" aria-label="Choose an attachment"></select></div>
- <div class="actions"><div id="pager"><span id="count"></span><button class="icon" id="prev" aria-label="Previous attachment" title="Previous attachment" data-icon="prev"></button><button class="icon" id="next" aria-label="Next attachment" title="Next attachment" data-icon="next"></button></div></div></header>
- <section id="stage" aria-label="3D preview">
-  <canvas id="view" tabindex="0" aria-label="Drag to orbit, scroll to zoom, or use arrow keys to rotate."></canvas>
-  <div class="row">
-   <span class="badge"></span>
+  <body data-collection="attachments">
+    <div class="site-container">
+      <header>
+        <div class="content-wrap">
+          <h1>Animated Parts</h1>
+          <p>Play an animation, adjust its speed, or check the space a moving part needs.</p>
+          <p class="as-of-date">
+            <strong>As of:</strong> December 14, 2026
+          </p>
+        </div>
+      </header>
 
-  </div>
-  <div id="status" role="status"><span>Loading model…</span></div>
-  <div class="transport"><button id="motion" hidden>Pause</button>
- <input type="range" id="scrub" aria-label="Animation time" min="0" max="6" step="0.001" value="0">
- <output id="seconds">0.00 / 6 s</output><select id="speed" aria-label="Playback speed">
- <option value=".25">¼×</option><option value=".5">½×</option><option selected value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></div>
- <div class="leg"><span id="tris"></span><button id="measure" title="Switch between full motion clearance and the starting dimensions"><b id="extent">Clearance</b><small> W × D × H </small><span id="dims"></span></button></div>
- </section>
- <footer>
- <nav id="camera" aria-label="View angle"><button aria-pressed="true">Orbit</button><button aria-pressed="false">Front</button><button aria-pressed="false">Side</button><button aria-pressed="false">RTS</button><button aria-pressed="false">Top</button></nav>
- <div class="hint"><span data-icon="hand"></span>Drag to orbit &nbsp;·&nbsp; Scroll to zoom</div>
+      <nav aria-label="Main">
+        <a href="../index.html">Home</a>
+        <a href="../project.html">Project Overview</a>
+        <a href="../game-index.html">Buildings &amp; Units</a>
+        <a href="../models.html#attachments" class="library-link" aria-current="page">Model Library</a>
+        <a href="../torbia.html">Torbia Map</a>
+        <a href="../roadmap.html">Roadmap</a>
+        <a href="../changelog.html">Changelog</a>
+      </nav>
 
-<div class="lighting-tools">
-<button type="button" id="lighting" class="icon" role="switch" aria-label="Night lighting" aria-checked="false" title="Switch to night lighting">
-<svg class="day-label" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.1"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
-<svg class="night-label" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14.5A9 9 0 0 1 9.5 3.2a9 9 0 1 0 11.3 11.3Z"/><path d="M17 2v6m-3-3h6"/></svg>
-<span class="day-label">Day</span><span class="night-label">Night</span></button>
-<div class="zoom"><button class="icon" title="Zoom out" aria-label="Zoom out" data-icon="minus"></button><button class="icon" title="Zoom in" aria-label="Zoom in" data-icon="plus"></button><button class="icon" title="Reset view" aria-label="Reset view"><i data-icon="reset"></i><span>Reset</span></button></div>
- </div></footer>
-</main>
-<script>
+      <main class="page-content">
+        <div class="viewer" role="region" aria-label="Interactive 3D viewer">
+          <aside aria-label="Animated parts">
+            <div id="list"></div>
+          </aside>
+          <div class="preview">
+            <div class="model-heading">
+              <div class="model-name">
+                <p id="group"></p>
+                <h2 id="heading" aria-live="polite"></h2>
+              </div>
+              <select id="pick" aria-label="Choose an attachment"></select>
+              <select id="filter" aria-label="Filter attachments by category">
+                <option value="">All categories</option>
+              </select>
+              <div id="pager"><span id="count"></span>
+                <button class="icon" id="prev" aria-label="Previous attachment" title="Previous attachment" data-icon="prev"></button>
+                <button class="icon" id="next" aria-label="Next attachment" title="Next attachment" data-icon="next"></button>
+              </div>
+              <button type="button" id="expand" aria-label="Expand viewer" title="Expand viewer" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/>
+                </svg>
+              </button>
+            </div>
+            <section id="stage" aria-label="3D preview">
+              <canvas id="view" tabindex="0" aria-label="Drag to orbit, scroll to zoom, or use arrow keys to rotate."></canvas>
+              <div class="row">
+                <span class="badge"></span>
+              </div>
+              <div id="status" role="status"><span>Loading model…</span></div>
+              <div class="transport">
+                <button id="motion" hidden>Pause</button>
+                <input type="range" id="scrub" aria-label="Animation time" min="0" max="6" step="0.001" value="0">
+                <output id="seconds">0.00 / 6 s</output>
+                <select id="speed" aria-label="Playback speed">
+                  <option value=".25">¼×</option>
+                  <option value=".5">½×</option>
+                  <option selected value="1">1×</option>
+                  <option value="2">2×</option>
+                  <option value="4">4×</option>
+                </select>
+              </div>
+              <div class="leg"><span id="tris"></span>
+                <button id="measure" title="Switch between full motion clearance and the starting dimensions"><b id="extent">Clearance</b><small> W × D × H </small><span id="dims"></span></button>
+              </div>
+            </section>
+            <div class="view-controls">
+              <div role="group" id="camera" aria-label="View angle">
+                <button aria-pressed="true">Orbit</button>
+                <button aria-pressed="false">Front</button>
+                <button aria-pressed="false">Side</button>
+                <button aria-pressed="false">RTS</button>
+                <button aria-pressed="false">Top</button>
+              </div>
+              <button id="rotate" type="button" aria-pressed="false" title="Toggle automatic rotation">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6C4 7 2 9 2 12c0 4 4 7 10 7s10-3 10-7-4-7-10-7m3-3-3 3 3 3"/></svg>
+                <span>Rotate</span>
+              </button>
+              <div class="lighting-tools">
+                <button type="button" id="lighting" class="icon" role="switch" aria-label="Night lighting" aria-checked="false" title="Switch to night lighting">
+                  <svg class="day-label" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.1"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+                  <svg class="night-label" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14.5A9 9 0 0 1 9.5 3.2a9 9 0 1 0 11.3 11.3Z"/><path d="M17 2v6m-3-3h6"/></svg>
+                  <span class="day-label">Day</span><span class="night-label">Night</span></button>
+                <div class="zoom">
+                  <button class="icon" title="Zoom out" aria-label="Zoom out" data-icon="minus"></button>
+                  <button class="icon" title="Zoom in" aria-label="Zoom in" data-icon="plus"></button>
+                  <button class="icon" title="Reset view" aria-label="Reset view"><i data-icon="reset"></i><span>Reset</span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="viewer-caption">
+          <span>Drag to rotate. Scroll or pinch to zoom.</span>
+        </div>
+      </main>
+
+      <footer>
+        <div class="content-wrap">
+          <p>COMP 465 RTS Development Project</p>
+          <p>Copyright 2026 by Tim K.</p>
+        </div>
+      </footer>
+    </div>
+    <script>
 'use strict';
 let nightMode=false;
 const lightingControl=document.getElementById('lighting');
@@ -346,7 +329,7 @@ async function choose(index,write=true){
 
  $('#count').textContent=pad(visible.indexOf(current)+1)+' / '+pad(visible.length);$('#pick').value=String(current);
  entries.forEach((el,i)=>el.setAttribute('aria-current',String(i===current)));
- entries[current].scrollIntoView({block:'nearest'});document.body.dataset.ready='false';
+ revealSelection(entries[current]);document.body.dataset.ready='false';
  try{
    const m=await decode(a.data);
    if(token!==ticket){(m.bitmap.close(),m.illumination?.close());return}
@@ -418,10 +401,11 @@ void main(){
    vec2 r=abs(P.xz)/footprint;
    float fade=1.-smoothstep(.90,2.35,length(r));
    float contact=1.-smoothstep(.35,1.18,length(r*vec2(.78,.92)));
-   vec3 base=vec3(.228,.281,.251)+line*.052;
    float sh=1.-shadow(vec3(0.,1.,0.));
-   base*=1.-contact*.30-sh*.27;
-   if(nightLighting)base*=vec3(.365,.428,.621);
+   vec3 base=nightLighting
+     ? (vec3(.228,.281,.251)+line*.052)*vec3(.365,.428,.621)
+     : vec3(.875,.906,.906)-line*.057;
+   base*=1.-contact*(nightLighting?.30:.18)-sh*.24;
    outColor=vec4(base,fade);
    return;
  }
@@ -646,5 +630,5 @@ function view(i){stopRotation();[yaw,pitch]=presets[i];zoom=1;mark(i);frame()}
 </script>
 <script src="../js/viewer.js"></script>
 <script>
-try{if(gl)setup();new ResizeObserver(resize).observe(canvas);resize();openLink().then(thumbnails).catch(error);matchMedia("(max-width:965px),(max-height:560px)").addEventListener("change",()=>thumbnails().catch(error))}catch(e){error(e)}
+try{if(gl)setup();new ResizeObserver(resize).observe(canvas);resize();openLink().then(thumbnails).catch(error);matchMedia("(max-width:965px)").addEventListener("change",()=>thumbnails().catch(error))}catch(e){error(e)}
 </script></body></html>

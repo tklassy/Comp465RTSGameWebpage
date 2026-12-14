@@ -20,6 +20,42 @@ async function readPreview([number, offset, length]) {
   return new Uint8Array(await previews.get(number), offset, length);
 }
 
+// Keep the selected item in view without moving the surrounding page.
+function revealSelection(item) {
+  const list = document.getElementById("list");
+  const area = list.getBoundingClientRect();
+  const row = item.getBoundingClientRect();
+  if (row.top < area.top) list.scrollTop += row.top - area.top;
+  if (row.bottom > area.bottom) list.scrollTop += row.bottom - area.bottom;
+}
+
+const viewer = document.querySelector(".viewer");
+const expand = document.getElementById("expand");
+function setExpanded(expanded) {
+  viewer.classList.toggle("expanded", expanded);
+  document.documentElement.classList.toggle("viewer-open", expanded);
+  const siblings = document.querySelectorAll(".site-container > :not(main), main > :not(.viewer)");
+  for (const element of siblings) element.inert = expanded;
+  expand.setAttribute("aria-pressed", String(expanded));
+  expand.title = expanded ? "Restore viewer" : "Expand viewer";
+  expand.setAttribute("aria-label", expand.title);
+  expand.focus({ preventScroll: true });
+}
+expand.addEventListener("click", () => setExpanded(!viewer.classList.contains("expanded")));
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && viewer.classList.contains("expanded")) setExpanded(false);
+});
+
+// Comparison links can select a different model without a page reload.
+for (const link of document.querySelectorAll(".example-pair a")) {
+  link.addEventListener("click", event => {
+    if (!event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+      viewer.scrollIntoView({ block: "center" });
+      canvas.focus({ preventScroll: true });
+    }
+  });
+}
+
 // Rotation is independent of an attachment's own animation.
 const rotation = document.getElementById("rotate");
 let rotationFrame = 0;

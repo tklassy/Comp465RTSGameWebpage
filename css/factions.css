@@ -1,0 +1,82 @@
+/* Shared by the roster, building viewer and unit viewer. */
+.factions {
+  background: #c9ddf2;
+  border-radius: 15px;
+  padding: 24px 30px;
+  color: #3f3a35;
+}
+
+.factions h2,
+.factions h3 {
+  margin: 0;
+}
+
+.factions h3 {
+  font-size: 1.35rem;
+}
+
+.factions p {
+  margin: 8px 0 0;
+}
+
+.faction-example {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 52%);
+  align-items: center;
+  gap: 24px;
+}
+
+.example-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.example-pair a {
+  text-decoration: none;
+  text-align: center;
+  font-weight: 600;
+  color: #3f3a35;
+  background: #f7f5f0;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.example-pair a:hover,
+.example-pair a:focus-visible {
+  outline: 3px solid #4f6679;
+}
+
+.example-pair img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.example-pair span {
+  display: block;
+  padding: 8px;
+}
+
+.catalog .faction-example {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid #a4bcd4;
+}
+
+.enemy-rules > summary {
+  cursor: pointer;
+  color: #3f3a35;
+  font-weight: 600;
+  padding: 16px 0;
+}
+
+.catalog.searching #enemy .factions {
+  display: none;
+}
+
+@media (max-width: 760px) {
+  .factions { padding: 20px; }
+  .faction-example { grid-template-columns: 1fr; gap: 14px; }
+  .example-pair { gap: 10px; }
+}

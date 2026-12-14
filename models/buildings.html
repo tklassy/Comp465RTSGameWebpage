@@ -1,123 +1,141 @@
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="dark">
-<title>Field buildings | COMP 465</title>
-<style>
-:root{--bg:#171d1b;--panel:#1c2320;--line:#38433d;--ink:#f0f3e9;--muted:#b3c0b6;--acid:#d1e89a;--mono:"Cascadia Mono",Consolas,"Liberation Mono",monospace;--g:clamp(18px,2.25vw,42px);font:14px/1.35 "Segoe UI Variable","Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums}
-*{box-sizing:border-box}body,h1,h2,h3,p{margin:0}button,select,a{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}button,a{cursor:pointer}button{border:0;background:none;display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:0}a{text-decoration:none}button:focus-visible,select:focus-visible,a:focus-visible,canvas:focus-visible{outline:2px solid var(--acid);outline-offset:-3px}
-svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;width:18px;height:18px;flex-shrink:0;vertical-align:middle}
-body{--team:#d1e89a;--wash:#34432e;display:grid;grid-template-columns:clamp(252px,20.3vw,296px) 1fr;height:var(--viewer-height);min-height:430px;overflow:hidden}
-body[data-team="enemy"]{--team:#ffad91;--wash:#533832}
-aside{min-height:0;background:var(--panel);border-right:1px solid var(--line);display:flex;flex-flow:column}
-.brand{padding:22px 20px;display:flex;gap:12px;align-items:center;border-bottom:1px solid var(--line)}
-.brand>svg{width:35px;height:35px;color:var(--acid);stroke-width:1.3}.brand h1{font-size:19px;font-weight:650;letter-spacing:-.45px}
-.micro{font:600 10.5px/1.4 var(--mono);letter-spacing:.115em;text-transform:uppercase}.brand p{color:var(--muted);font-size:10px;margin-bottom:2px}.brand p i{font-style:normal;color:var(--acid)}
-#list{padding:5px 11px 18px;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#546057 transparent}
-#list h3{font:600 10.5px/1.4 var(--mono);letter-spacing:.12em;text-transform:uppercase;margin:clamp(12px,2.05vh,22px) 10px 5px;color:#9ba99d}
-#list button{width:100%;text-align:left;justify-content:flex-start;gap:11px;min-height:clamp(31px,calc((var(--viewer-height) - 274px) / 16),46px);padding:6px 10px;line-height:1.24;border-radius:5px;font-size:clamp(12.9px,1.003vw,14.8px);color:#d8e0d9}
-#list button svg{width:17px;height:17px;color:#a5b5a8}
-#list button:hover,.icon:hover,nav button:hover,a:hover{background:#ffffff12;color:white}
-#list button[aria-current=true]{background:var(--wash);color:var(--team);font-weight:600;box-shadow:inset 3px 0 var(--team)}
-#list button[aria-current=true] svg{color:var(--team)}
-main{position:relative;display:grid;grid-template-rows:auto 1fr auto;min-width:0;min-height:0}
-header{display:flex;align-items:center;justify-content:space-between;padding:clamp(17px,3.2vh,36px) var(--g);gap:10px}
-header h2{font-size:clamp(22px,2.27vw,36px);font-weight:625;line-height:1.12;letter-spacing:-.036em}
-#group{color:var(--team);margin-bottom:6px}#pager,nav,.row,.leg,.zoom,.actions{display:flex;align-items:center}
-.actions{gap:clamp(13px,1.55vw,27px);flex-shrink:0}
-#pager{gap:6px}#count{padding-right:9px;color:#c2cdc2;font:13px var(--mono);white-space:nowrap}
-.icon,nav button,a{border:1px solid #48554c;border-radius:6px;min-width:34px;min-height:34px;transition:background-color .12s,color .12s}
-#stage{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));min-height:0;margin:0 var(--g);border:1px solid #48574e;border-radius:10px;overflow:hidden;background:#28332e;isolation:isolate}
-.view{pointer-events:none;position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:0;min-width:0;z-index:1}
-.view+.view{border-left:1px solid #536259}
-.view:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 50% 55%,#56665b00 0%,#222d2c03 61%,#18201d92 100%)}
-.row,.leg{justify-content:space-between;gap:4px;padding:clamp(13px,1.7vw,24px)}
-.row h3{font-size:clamp(16px,1.36vw,21px);font-weight:600;display:flex;gap:10px;align-items:center;letter-spacing:-.02em}
-.row h3 svg{width:20px;height:20px;color:var(--team);stroke-width:2.4}
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-.leg{color:#ccd6cd;font:12px var(--mono);gap:6px;white-space:nowrap}.leg span:last-child{color:#afc0b3}
-canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;z-index:0}
-canvas:active{cursor:grabbing}
-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:clamp(13px,2.7vh,26px) var(--g)}
-nav{gap:4px;padding:3px;border:1px solid var(--line);background:#202823;border-radius:8px}
-nav button{min-height:32px;min-width:52px;padding:5px 13px;border:0;font-size:13px;font-weight:550;color:#c0ccc1;border-radius:5px}
-nav button[aria-pressed=true],nav button[aria-pressed=true]:hover{background:var(--team);color:#1e261e}
-#team button:before{display:block;content:"";width:9px;height:9px;border-radius:2px;background:#c8e699}
-#team button:last-child:before{background:#fa9c80}
-#team button[aria-pressed=true]:before{background:#465836}
-#team button:last-child[aria-pressed=true]:before{background:#883f34}
-.hint{color:#a5b5aa;font-size:12.5px;display:flex;align-items:center;gap:8px}.hint svg{width:16px;height:16px}
-.zoom{gap:6px}.zoom button svg{width:16px;height:16px}.zoom button:last-child{margin-left:6px;padding:0 11px;color:#d7e0d7;font-size:13px}
-#status{pointer-events:none;position:absolute;top:50%;width:100%;text-align:center;transform:translateY(-50%);z-index:3}
-#status span{background:#17201bee;border:1px solid #526453;padding:12px 17px;border-radius:5px;display:inline-block;max-width:90%}
-#pick{display:none;max-width:100%;border:1px solid #516052;border-radius:6px;background:#202a24;padding:8px 5px;color:var(--ink);font-weight:600;font-size:16px}
-.name{min-width:0}
-@media(max-height:800px){#list h3{margin-top:12px}#list button{min-height:31px;padding-block:5px}.brand{padding-block:15px}}
-@media(max-width:1120px){.hint,#count{display:none}.leg{font-size:11px;padding:14px}.row{padding:14px}}
-@media(max-width:975px),(max-height:600px){.name{flex:1}header h2,#group,aside{display:none}body{display:block;min-height:340px}main{height:var(--viewer-height);min-height:340px}#pick{display:block;width:100%;max-width:390px}header{padding:12px var(--g)}footer{padding:13px var(--g)}.row h3{font-size:16px}.micro{font-size:10px}}
-@media(max-width:710px){:root{--g:12px}#count,.zoom span{display:none}nav{gap:2px}nav button{min-width:0;padding:6px 9px}.zoom{gap:4px}.zoom button:last-child{margin-left:0;padding:0}.row,.leg{padding:11px}.leg span:last-child{display:none}}
-@media(max-width:710px) and (orientation:portrait){#stage{grid-template-columns:1fr;grid-template-rows:1fr 1fr}.view+.view{border-left:0;border-top:1px solid #536259}.row,.leg{padding:10px 15px}.leg span:last-child{display:inline}.row h3{font-size:17px}header{padding-block:10px}footer{padding-block:10px}}
-@media(max-width:524px){header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 10px}.actions{display:contents}.name{grid-column:1/-1}#pick{max-width:none}#pager{justify-self:end}#team{justify-self:start}#count{display:inline;font-size:12px;padding-right:4px}.zoom button:not(:last-child){display:none}footer{gap:5px}}
-@media(max-width:390px){.zoom button:not(:last-child){display:none}#pager{gap:4px}#pick{font-size:14px}}
-@media(max-width:355px){#count{display:none}#camera button{font-size:12px;padding-inline:7px}}
-@media(max-height:480px){header{padding-block:7px}footer{padding-block:7px}.row,.leg{padding:6px 10px}}
+    <title>COMP 465 RTS | Building Models</title>
 
-.lighting-tools{display:flex;align-items:center;gap:15px;flex-shrink:0}
-#lighting{padding:0 10px;min-width:87px;font-size:13px;font-weight:550;white-space:nowrap;gap:7px}
-#lighting svg{width:17px;height:17px}
-#lighting[aria-checked=false]{color:#ffe3a3;border-color:#6f6447;background:#3c3828}
-#lighting[aria-checked=true]{color:#c4deff;border-color:#527099;background:#263950}
-#lighting[aria-checked=false] .night-label,#lighting[aria-checked=true] .day-label{display:none}
-#lighting:hover{filter:brightness(1.26)}
-body[data-lighting=night] #stage{background:radial-gradient(ellipse at center,#1e2c40 0%,#111f33 67%,#0c1624 100%);border-color:#3c5064}
-body[data-lighting=night] .view+.view{border-color:#354b63}
-body[data-lighting=night] .view:before{background:radial-gradient(ellipse at 50% 55%,transparent 54%,#0a152460)}
-@media(max-width:1210px){footer .hint{display:none}}
-@media(max-width:710px){#lighting{min-width:34px;padding:0}#lighting span{display:none}.lighting-tools{gap:6px}}
-@media(max-width:487px){.zoom button:not(:last-child){display:none}#camera button{padding-inline:7px;white-space:nowrap}}
-@media(max-width:365px){#camera button{padding-inline:4px;font-size:12px}footer{gap:4px}.lighting-tools{gap:4px}}
-@media(max-width:340px){#camera button{font-size:11.5px;padding-inline:3px}}
-</style>
-<link rel="stylesheet" href="../css/viewer.css">
-</head>
-<body data-collection="buildings">
-<div class="viewer-bar">
-  <a class="library-link" href="../models.html#buildings"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>Model Library</a>
-  <a class="roster-link" href="../game-index.html">Roster</a>
-  <button id="rotate" type="button" aria-pressed="false" title="Toggle automatic rotation">
-    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6C4 7 2 9 2 12c0 4 4 7 10 7s10-3 10-7-4-7-10-7m3-3-3 3 3 3"/></svg>
-    <span>Rotate</span>
-  </button>
-</div>
-<aside><div class="brand">
-  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M2 24V11L16 4l14 7v13L16 31zM2 11l14 7 14-7M16 18v13M9 14.5v-7L16 4l7 3.5v7M9 7.5l7 3.5 7-3.5M16 11v7"/></svg>
-  <div><p class="micro"><i>COMP 465</i> &nbsp; / &nbsp; RTS</p><h1>Field buildings</h1></div>
-</div><div id="list" aria-label="Buildings"></div></aside>
-<main>
- <header><div class="name"><p class="micro" id="group"></p><h2 id="heading" aria-live="polite"></h2><select id="pick" aria-label="Choose a building"></select></div>
- <div class="actions"><nav id="team" aria-label="Faction"><button aria-pressed="true">Player</button><button aria-pressed="false">Enemy</button></nav>
- <div id="pager"><span id="count"></span><button class="icon" id="prev" aria-label="Previous building" title="Previous building" data-icon="prev"></button><button class="icon" id="next" aria-label="Next building" title="Next building" data-icon="next"></button></div></div></header>
- <section id="stage" aria-label="Linked 3D views">
-  <canvas tabindex="0" aria-label="Compare both building levels. Drag to orbit, scroll to zoom, or use arrow keys to rotate."></canvas>
-  <article class="view"><div class="row"><h3><span data-icon="one"></span>Level 1</h3></div><div class="leg"><span></span><span></span></div></article>
-  <article class="view"><div class="row"><h3><span data-icon="two"></span>Level 2</h3></div><div class="leg"><span></span><span></span></div></article>
-  <div id="status" role="status"><span>Loading models…</span></div>
- </section>
- <footer>
- <nav id="camera" aria-label="View angle"><button aria-pressed="true">Angled</button><button aria-pressed="false">Front</button><button aria-pressed="false">RTS</button><button aria-pressed="false">Top</button></nav>
- <div class="hint"><span data-icon="hand"></span>Drag to orbit &nbsp;·&nbsp; Scroll to zoom</div>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 
-<div class="lighting-tools">
-<button type="button" id="lighting" class="icon" role="switch" aria-label="Night lighting" aria-checked="false" title="Switch to night lighting">
-<svg class="day-label" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.1"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
-<svg class="night-label" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14.5A9 9 0 0 1 9.5 3.2a9 9 0 1 0 11.3 11.3Z"/><path d="M17 2v6m-3-3h6"/></svg>
-<span class="day-label">Day</span><span class="night-label">Night</span></button>
-<div class="zoom"><button class="icon" title="Zoom out" aria-label="Zoom out" data-icon="minus"></button><button class="icon" title="Zoom in" aria-label="Zoom in" data-icon="plus"></button><button class="icon" title="Reset view" aria-label="Reset view"><i data-icon="reset"></i><span>Reset</span></button></div>
- </div></footer>
-</main>
-<script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Serif:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="../css/styles.css" />
+    <link rel="stylesheet" href="../css/viewer.css" />
+    <link rel="stylesheet" href="../css/factions.css" />
+  </head>
+
+  <body data-collection="buildings">
+    <div class="site-container">
+      <header>
+        <div class="content-wrap">
+          <h1>Building Models</h1>
+          <p>Compare both levels of each building and switch between player and enemy colors.</p>
+          <p class="as-of-date">
+            <strong>As of:</strong> December 14, 2026
+          </p>
+        </div>
+      </header>
+
+      <nav aria-label="Main">
+        <a href="../index.html">Home</a>
+        <a href="../project.html">Project Overview</a>
+        <a href="../game-index.html">Buildings &amp; Units</a>
+        <a href="../models.html#buildings" class="library-link" aria-current="page">Model Library</a>
+        <a href="../torbia.html">Torbia Map</a>
+        <a href="../roadmap.html">Roadmap</a>
+        <a href="../changelog.html">Changelog</a>
+      </nav>
+
+      <main class="page-content">
+        <div class="viewer" role="region" aria-label="Interactive 3D viewer">
+          <aside aria-label="Buildings">
+            <div id="list"></div>
+          </aside>
+          <div class="preview">
+            <div class="model-heading">
+              <div class="model-name">
+                <p id="group"></p>
+                <h2 id="heading" aria-live="polite"></h2>
+              </div>
+              <select id="pick" aria-label="Choose a building"></select>
+              <div role="group" id="team" aria-label="Faction">
+                <button aria-pressed="true">Player</button>
+                <button aria-pressed="false">Enemy</button>
+              </div>
+              <div id="pager"><span id="count"></span>
+                <button class="icon" id="prev" aria-label="Previous building" title="Previous building" data-icon="prev"></button>
+                <button class="icon" id="next" aria-label="Next building" title="Next building" data-icon="next"></button>
+              </div>
+              <button type="button" id="expand" aria-label="Expand viewer" title="Expand viewer" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/>
+                </svg>
+              </button>
+            </div>
+            <section id="stage" aria-label="Linked 3D views">
+              <canvas tabindex="0" aria-label="Compare both building levels. Drag to orbit, scroll to zoom, or use arrow keys to rotate."></canvas>
+              <article class="view">
+                <div class="row"><h3><span data-icon="one"></span>Level 1</h3></div>
+                <div class="leg"><span></span><span></span></div>
+              </article>
+              <article class="view">
+                <div class="row"><h3><span data-icon="two"></span>Level 2</h3></div>
+                <div class="leg"><span></span><span></span></div>
+              </article>
+              <div id="status" role="status"><span>Loading models…</span></div>
+            </section>
+            <div class="view-controls">
+              <div role="group" id="camera" aria-label="View angle">
+                <button aria-pressed="true">Angled</button>
+                <button aria-pressed="false">Front</button>
+                <button aria-pressed="false">RTS</button>
+                <button aria-pressed="false">Top</button>
+              </div>
+              <button id="rotate" type="button" aria-pressed="false" title="Toggle automatic rotation">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 6C4 7 2 9 2 12c0 4 4 7 10 7s10-3 10-7-4-7-10-7m3-3-3 3 3 3"/></svg>
+                <span>Rotate</span>
+              </button>
+              <div class="lighting-tools">
+                <button type="button" id="lighting" class="icon" role="switch" aria-label="Night lighting" aria-checked="false" title="Switch to night lighting">
+                  <svg class="day-label" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.1"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+                  <svg class="night-label" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14.5A9 9 0 0 1 9.5 3.2a9 9 0 1 0 11.3 11.3Z"/><path d="M17 2v6m-3-3h6"/></svg>
+                  <span class="day-label">Day</span><span class="night-label">Night</span></button>
+                <div class="zoom">
+                  <button class="icon" title="Zoom out" aria-label="Zoom out" data-icon="minus"></button>
+                  <button class="icon" title="Zoom in" aria-label="Zoom in" data-icon="plus"></button>
+                  <button class="icon" title="Reset view" aria-label="Reset view"><i data-icon="reset"></i><span>Reset</span></button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="viewer-caption">
+          <span>Drag to rotate. Scroll or pinch to zoom.</span>
+          <a class="roster-link" href="../game-index.html">View roster entry</a>
+        </div>
+        <section class="factions" aria-label="Enemy colors">
+          <div class="faction-example">
+            <div class="example-copy">
+              <h2>Enemy Buildings</h2>
+              <p>Enemy buildings use the same models as player buildings. Grey and red replace the player’s olive green.</p>
+            </div>
+            <div class="example-pair">
+              <a href="buildings.html#Headquarters" aria-label="View Player Headquarters in 3D">
+                <img src="thumbs/headquarters.webp" width="280" height="190" alt="Player Headquarters" />
+                <span>Player</span>
+              </a>
+              <a href="buildings.html#EnemyHeadquarters" aria-label="View Enemy Headquarters in 3D">
+                <img src="thumbs/enemy-headquarters.webp" width="280" height="190" alt="Enemy Headquarters" />
+                <span>Enemy</span>
+              </a>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <div class="content-wrap">
+          <p>COMP 465 RTS Development Project</p>
+          <p>Copyright 2026 by Tim K.</p>
+        </div>
+      </footer>
+    </div>
+    <script>
 'use strict';
 let nightMode=false;
 const lightingControl=document.getElementById('lighting');
@@ -254,7 +272,7 @@ async function choose(index,foe=enemy,updateLink=true){
  $('#count').textContent=pad(current+1)+' / '+pad(assets.length);$('#pick').value=String(current);
  entries.forEach((el,i)=>el.setAttribute('aria-current',String(i===current)));
  if(current!==last||token===1){
-   entries[current].scrollIntoView({block:'nearest'});
+   revealSelection(entries[current]);
    zoom=1;
    if(activePreset>=0)[yaw,pitch]=angleFor(activePreset)
  }
@@ -332,10 +350,11 @@ void main(){
    vec2 r=abs(P.xz)/footprint;
    float fade=1.-smoothstep(1.05,2.40,length(r));
    float contact=exp(-dot(max(abs(P.xz)-footprint*.91,vec2(0.)),max(abs(P.xz)-footprint*.91,vec2(0.)))/(.25*gridUnit*gridUnit));
-   vec3 base=vec3(.202,.251,.223)+line*.052;
    float sh=1.-shadow(vec3(0.,1.,0.));
-   base*=1.-contact*.30-sh*.27;
-   if(nightLighting)base*=vec3(.365,.428,.621);
+   vec3 base=nightLighting
+     ? (vec3(.202,.251,.223)+line*.052)*vec3(.365,.428,.621)
+     : vec3(.875,.906,.906)-line*.057;
+   base*=1.-contact*(nightLighting?.30:.18)-sh*.24;
    outColor=vec4(base,fade);
    return;
  }

@@ -17,6 +17,7 @@
     <link rel="stylesheet" href="css/styles.css" />
     <link rel="stylesheet" href="css/game-index.css" />
     <script src="js/game-index.js" defer></script>
+    <link rel="stylesheet" href="css/factions.css" />
   </head>
 
   <body>
@@ -52,10 +53,11 @@
           <div class="catalog-categories" role="group" aria-label="Entry type">
             <button type="button" data-category="buildings" aria-pressed="true" aria-controls="buildings">Buildings</button>
             <button type="button" data-category="units" aria-pressed="false" aria-controls="units">Units</button>
+            <button type="button" data-category="enemy" aria-pressed="false" aria-controls="enemy">Enemy</button>
           </div>
           <label class="catalog-search">
             Search the roster
-            <input type="search" aria-controls="buildings units" placeholder="Name, role, resource, or requirement" />
+            <input type="search" aria-controls="buildings units enemy" placeholder="Name, role, resource, or requirement" />
           </label>
         </div>
         <p class="catalog-count" role="status"></p>
@@ -932,141 +934,6 @@
               View in 3D
             </a>
           </div>
-
-          <div class="catalog-row">
-            <details class="catalog-entry" id="enemy-headquarters">
-              <summary>
-                <span class="catalog-entry-name">Enemy Headquarters</span>
-                <span class="catalog-entry-faction">Enemy · AI command and production</span>
-                <span class="catalog-entry-key-stats">
-                  <span><strong>Cost:</strong> Scenario placed</span>
-                  <span><strong>Build time:</strong> Scenario placed</span>
-                  <span><strong>Requires:</strong> Starting map setup</span>
-                </span>
-              </summary>
-              <div class="catalog-entry-details">
-                <p>The scenario starts with this headquarters, which produces the Humvees the AI assigns to patrol, attack, or collect resources.</p>
-                <div class="catalog-entry-fields">
-                <div>
-                  <h3>Durability</h3>
-                  <dl>
-                    <div>
-                      <dt>Health</dt>
-                      <dd>1,000</dd>
-                    </div>
-                  </dl>
-                </div>
-                <div>
-                  <h3>Production</h3>
-                  <dl>
-                    <div>
-                      <dt>Produces</dt>
-                      <dd>Enemy Humvee</dd>
-                    </div>
-                  </dl>
-                </div>
-                </div>
-              </div>
-            </details>
-            <a class="model-link" href="models/buildings.html#EnemyHeadquarters" aria-label="View Enemy Headquarters in 3D">
-              <img loading="lazy" src="models/thumbs/enemy-headquarters.webp" alt="" width="126" height="84" />
-              View in 3D
-            </a>
-          </div>
-
-          <div class="catalog-row">
-            <details class="catalog-entry" id="enemy-warehouse">
-              <summary>
-                <span class="catalog-entry-name">Enemy Warehouse</span>
-                <span class="catalog-entry-faction">Enemy · AI logistics</span>
-                <span class="catalog-entry-key-stats">
-                  <span><strong>Cost:</strong> Scenario placed</span>
-                  <span><strong>Build time:</strong> Scenario placed</span>
-                  <span><strong>Requires:</strong> Starting map setup</span>
-                </span>
-              </summary>
-              <div class="catalog-entry-details">
-                <p>AI collectors drop resources here. Deliveries feed the enemy faction stockpile.</p>
-                <div class="catalog-entry-fields">
-                <div>
-                  <h3>Durability</h3>
-                  <dl>
-                    <div>
-                      <dt>Health</dt>
-                      <dd>450</dd>
-                    </div>
-                  </dl>
-                </div>
-                <div>
-                  <h3>Storage</h3>
-                  <dl>
-                    <div>
-                      <dt>Drop-off role</dt>
-                      <dd>Accepts AI deliveries</dd>
-                    </div>
-                    <div>
-                      <dt>Stockpile limit</dt>
-                      <dd>10,000 per resource across the enemy faction</dd>
-                    </div>
-                  </dl>
-                </div>
-                </div>
-              </div>
-            </details>
-            <a class="model-link" href="models/buildings.html#EnemyWarehouse" aria-label="View Enemy Warehouse in 3D">
-              <img loading="lazy" src="models/thumbs/enemy-warehouse.webp" alt="" width="126" height="84" />
-              View in 3D
-            </a>
-          </div>
-
-          <div class="catalog-row">
-            <details class="catalog-entry" id="enemy-barracks">
-              <summary>
-                <span class="catalog-entry-name">Enemy Barracks</span>
-                <span class="catalog-entry-faction">Enemy · Reserve prefab</span>
-                <span class="catalog-entry-key-stats">
-                  <span><strong>Cost:</strong> 300 Money · 100 Wood · 50 Metal · 10 Electronics</span>
-                  <span><strong>Build time:</strong> 12 s if enabled</span>
-                  <span><strong>Requires:</strong> Scenario support for AI building placement</span>
-                </span>
-              </summary>
-              <div class="catalog-entry-details">
-                <p>A reserve manpower building. This entry defines its targets if a later scenario enables AI construction of it.</p>
-                <div class="catalog-entry-fields">
-                <div>
-                  <h3>Durability</h3>
-                  <dl>
-                    <div>
-                      <dt>Health</dt>
-                      <dd>400</dd>
-                    </div>
-                  </dl>
-                </div>
-                <div>
-                  <h3>Capacity</h3>
-                  <dl>
-                    <div>
-                      <dt>Manpower capacity</dt>
-                      <dd>+10 if enabled</dd>
-                    </div>
-                    <div>
-                      <dt>Produces</dt>
-                      <dd>None</dd>
-                    </div>
-                    <div>
-                      <dt>Match availability</dt>
-                      <dd>Inactive in the current Main scene</dd>
-                    </div>
-                  </dl>
-                </div>
-                </div>
-              </div>
-            </details>
-            <a class="model-link" href="models/buildings.html#EnemyBarracks" aria-label="View Enemy Barracks in 3D">
-              <img loading="lazy" src="models/thumbs/enemy-barracks.webp" alt="" width="126" height="84" />
-              View in 3D
-            </a>
-          </div>
         </section>
 
         <section class="catalog-section" id="units" aria-labelledby="units-title">
@@ -1672,80 +1539,255 @@
               View in 3D
             </a>
           </div>
+        </section>
 
-          <div class="catalog-row">
-            <details class="catalog-entry" id="enemy-humvee">
-              <summary>
-                <span class="catalog-entry-name">Enemy Humvee</span>
-                <span class="catalog-entry-faction">Enemy · AI patrol, combat, and collection</span>
-                <span class="catalog-entry-key-stats">
-                  <span><strong>Cost:</strong> 150 Money · 25 Metal · 10 Electronics</span>
-                  <span><strong>Train time:</strong> 10 s</span>
-                  <span><strong>Requires:</strong> Enemy Headquarters, listed resources, and 2 free manpower</span>
-                </span>
-              </summary>
-              <div class="catalog-entry-details">
-                <p>The AI assigns its Humvees to patrol, attack, or collect Metal and Electronics. It shares the player Humvee’s combat stats.</p>
-                <div class="catalog-entry-fields">
-                <div>
-                  <h3>Production &amp; movement</h3>
-                  <dl>
-                    <div>
-                      <dt>Produced at</dt>
-                      <dd>Enemy Headquarters</dd>
-                    </div>
-                    <div>
-                      <dt>Manpower</dt>
-                      <dd>2</dd>
-                    </div>
-                    <div>
-                      <dt>Health</dt>
-                      <dd>110</dd>
-                    </div>
-                    <div>
-                      <dt>Move speed</dt>
-                      <dd>8 units/s</dd>
-                    </div>
-                  </dl>
-                </div>
-                <div>
-                  <h3>Combat</h3>
-                  <dl>
-                    <div>
-                      <dt>Damage</dt>
-                      <dd>18 per attack</dd>
-                    </div>
-                    <div>
-                      <dt>Attack interval</dt>
-                      <dd>1 s</dd>
-                    </div>
-                    <div>
-                      <dt>Range</dt>
-                      <dd>30 units</dd>
-                    </div>
-                  </dl>
-                </div>
-                <div>
-                  <h3>Abilities &amp; logistics</h3>
-                  <dl>
-                    <div>
-                      <dt>Role or ability</dt>
-                      <dd>AI patrol, attack, or resource collection</dd>
-                    </div>
-                    <div>
-                      <dt>Cargo</dt>
-                      <dd>10 general resources</dd>
-                    </div>
-                  </dl>
-                </div>
-                </div>
+        <section class="catalog-section" id="enemy" aria-labelledby="enemy-title">
+          <div class="factions">
+            <h2 id="enemy-title">Enemy Buildings &amp; Units</h2>
+            <p>Both factions use the same building and unit models. Enemy versions use grey and red in place of the player’s olive green.</p>
+            <div class="faction-example">
+              <div class="example-copy">
+                <h3>Headquarters</h3>
               </div>
-            </details>
-            <a class="model-link" href="models/units.html#EnemyHumvee" aria-label="View Enemy Humvee in 3D">
-              <img loading="lazy" src="models/thumbs/enemy-humvee.webp" alt="" width="126" height="84" />
-              View in 3D
-            </a>
+              <div class="example-pair">
+                <a href="models/buildings.html#Headquarters" aria-label="View Player Headquarters in 3D">
+                  <img src="models/thumbs/headquarters.webp" width="280" height="190" alt="Player Headquarters" />
+                  <span>Player</span>
+                </a>
+                <a href="models/buildings.html#EnemyHeadquarters" aria-label="View Enemy Headquarters in 3D">
+                  <img src="models/thumbs/enemy-headquarters.webp" width="280" height="190" alt="Enemy Headquarters" />
+                  <span>Enemy</span>
+                </a>
+              </div>
+            </div>
+            <div class="faction-example">
+              <div class="example-copy">
+                <h3>Humvee</h3>
+              </div>
+              <div class="example-pair">
+                <a href="models/units.html#Humvee" aria-label="View Player Humvee in 3D">
+                  <img src="models/thumbs/humvee.webp" width="280" height="190" alt="Player Humvee" />
+                  <span>Player</span>
+                </a>
+                <a href="models/units.html#EnemyHumvee" aria-label="View Enemy Humvee in 3D">
+                  <img src="models/thumbs/enemy-humvee.webp" width="280" height="190" alt="Enemy Humvee" />
+                  <span>Enemy</span>
+                </a>
+              </div>
+            </div>
           </div>
+
+          <details class="enemy-rules">
+            <summary>Enemy gameplay details</summary>
+            <div class="catalog-row">
+              <details class="catalog-entry" id="enemy-headquarters">
+                <summary>
+                  <span class="catalog-entry-name">Enemy Headquarters</span>
+                  <span class="catalog-entry-faction">Enemy · AI command and production</span>
+                  <span class="catalog-entry-key-stats">
+                    <span><strong>Cost:</strong> Scenario placed</span>
+                    <span><strong>Build time:</strong> Scenario placed</span>
+                    <span><strong>Requires:</strong> Starting map setup</span>
+                  </span>
+                </summary>
+                <div class="catalog-entry-details">
+                  <p>The scenario starts with this headquarters, which produces the Humvees the AI assigns to patrol, attack, or collect resources.</p>
+                  <div class="catalog-entry-fields">
+                  <div>
+                    <h3>Durability</h3>
+                    <dl>
+                      <div>
+                        <dt>Health</dt>
+                        <dd>1,000</dd>
+                      </div>
+                    </dl>
+                  </div>
+                  <div>
+                    <h3>Production</h3>
+                    <dl>
+                      <div>
+                        <dt>Produces</dt>
+                        <dd>Enemy Humvee</dd>
+                      </div>
+                    </dl>
+                  </div>
+                  </div>
+                </div>
+              </details>
+              <a class="model-link" href="models/buildings.html#EnemyHeadquarters" aria-label="View Enemy Headquarters in 3D">
+                <img loading="lazy" src="models/thumbs/enemy-headquarters.webp" alt="" width="126" height="84" />
+                View in 3D
+              </a>
+            </div>
+
+            <div class="catalog-row">
+              <details class="catalog-entry" id="enemy-warehouse">
+                <summary>
+                  <span class="catalog-entry-name">Enemy Warehouse</span>
+                  <span class="catalog-entry-faction">Enemy · AI logistics</span>
+                  <span class="catalog-entry-key-stats">
+                    <span><strong>Cost:</strong> Scenario placed</span>
+                    <span><strong>Build time:</strong> Scenario placed</span>
+                    <span><strong>Requires:</strong> Starting map setup</span>
+                  </span>
+                </summary>
+                <div class="catalog-entry-details">
+                  <p>AI collectors drop resources here. Deliveries feed the enemy faction stockpile.</p>
+                  <div class="catalog-entry-fields">
+                  <div>
+                    <h3>Durability</h3>
+                    <dl>
+                      <div>
+                        <dt>Health</dt>
+                        <dd>450</dd>
+                      </div>
+                    </dl>
+                  </div>
+                  <div>
+                    <h3>Storage</h3>
+                    <dl>
+                      <div>
+                        <dt>Drop-off role</dt>
+                        <dd>Accepts AI deliveries</dd>
+                      </div>
+                      <div>
+                        <dt>Stockpile limit</dt>
+                        <dd>10,000 per resource across the enemy faction</dd>
+                      </div>
+                    </dl>
+                  </div>
+                  </div>
+                </div>
+              </details>
+              <a class="model-link" href="models/buildings.html#EnemyWarehouse" aria-label="View Enemy Warehouse in 3D">
+                <img loading="lazy" src="models/thumbs/enemy-warehouse.webp" alt="" width="126" height="84" />
+                View in 3D
+              </a>
+            </div>
+
+            <div class="catalog-row">
+              <details class="catalog-entry" id="enemy-barracks">
+                <summary>
+                  <span class="catalog-entry-name">Enemy Barracks</span>
+                  <span class="catalog-entry-faction">Enemy · Reserve prefab</span>
+                  <span class="catalog-entry-key-stats">
+                    <span><strong>Cost:</strong> 300 Money · 100 Wood · 50 Metal · 10 Electronics</span>
+                    <span><strong>Build time:</strong> 12 s if enabled</span>
+                    <span><strong>Requires:</strong> Scenario support for AI building placement</span>
+                  </span>
+                </summary>
+                <div class="catalog-entry-details">
+                  <p>A reserve manpower building. This entry defines its targets if a later scenario enables AI construction of it.</p>
+                  <div class="catalog-entry-fields">
+                  <div>
+                    <h3>Durability</h3>
+                    <dl>
+                      <div>
+                        <dt>Health</dt>
+                        <dd>400</dd>
+                      </div>
+                    </dl>
+                  </div>
+                  <div>
+                    <h3>Capacity</h3>
+                    <dl>
+                      <div>
+                        <dt>Manpower capacity</dt>
+                        <dd>+10 if enabled</dd>
+                      </div>
+                      <div>
+                        <dt>Produces</dt>
+                        <dd>None</dd>
+                      </div>
+                      <div>
+                        <dt>Match availability</dt>
+                        <dd>Inactive in the current Main scene</dd>
+                      </div>
+                    </dl>
+                  </div>
+                  </div>
+                </div>
+              </details>
+              <a class="model-link" href="models/buildings.html#EnemyBarracks" aria-label="View Enemy Barracks in 3D">
+                <img loading="lazy" src="models/thumbs/enemy-barracks.webp" alt="" width="126" height="84" />
+                View in 3D
+              </a>
+            </div>
+
+            <div class="catalog-row">
+              <details class="catalog-entry" id="enemy-humvee">
+                <summary>
+                  <span class="catalog-entry-name">Enemy Humvee</span>
+                  <span class="catalog-entry-faction">Enemy · AI patrol, combat, and collection</span>
+                  <span class="catalog-entry-key-stats">
+                    <span><strong>Cost:</strong> 150 Money · 25 Metal · 10 Electronics</span>
+                    <span><strong>Train time:</strong> 10 s</span>
+                    <span><strong>Requires:</strong> Enemy Headquarters, listed resources, and 2 free manpower</span>
+                  </span>
+                </summary>
+                <div class="catalog-entry-details">
+                  <p>The AI assigns its Humvees to patrol, attack, or collect Metal and Electronics. It shares the player Humvee’s combat stats.</p>
+                  <div class="catalog-entry-fields">
+                  <div>
+                    <h3>Production &amp; movement</h3>
+                    <dl>
+                      <div>
+                        <dt>Produced at</dt>
+                        <dd>Enemy Headquarters</dd>
+                      </div>
+                      <div>
+                        <dt>Manpower</dt>
+                        <dd>2</dd>
+                      </div>
+                      <div>
+                        <dt>Health</dt>
+                        <dd>110</dd>
+                      </div>
+                      <div>
+                        <dt>Move speed</dt>
+                        <dd>8 units/s</dd>
+                      </div>
+                    </dl>
+                  </div>
+                  <div>
+                    <h3>Combat</h3>
+                    <dl>
+                      <div>
+                        <dt>Damage</dt>
+                        <dd>18 per attack</dd>
+                      </div>
+                      <div>
+                        <dt>Attack interval</dt>
+                        <dd>1 s</dd>
+                      </div>
+                      <div>
+                        <dt>Range</dt>
+                        <dd>30 units</dd>
+                      </div>
+                    </dl>
+                  </div>
+                  <div>
+                    <h3>Abilities &amp; logistics</h3>
+                    <dl>
+                      <div>
+                        <dt>Role or ability</dt>
+                        <dd>AI patrol, attack, or resource collection</dd>
+                      </div>
+                      <div>
+                        <dt>Cargo</dt>
+                        <dd>10 general resources</dd>
+                      </div>
+                    </dl>
+                  </div>
+                  </div>
+                </div>
+              </details>
+              <a class="model-link" href="models/units.html#EnemyHumvee" aria-label="View Enemy Humvee in 3D">
+                <img loading="lazy" src="models/thumbs/enemy-humvee.webp" alt="" width="126" height="84" />
+                View in 3D
+              </a>
+            </div>
+          </details>
         </section>
       </main>
 
