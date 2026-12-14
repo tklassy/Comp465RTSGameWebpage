@@ -15,7 +15,7 @@
     />
 
     <link rel="stylesheet" href="../css/styles.css" />
-    <link rel="stylesheet" href="../css/viewer.css" />
+    <link rel="stylesheet" href="../css/viewer.css?v=e77ca35" />
   </head>
 
   <body data-collection="resources">
@@ -474,7 +474,7 @@ function mark(i){angles.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===
 function view(i){stopRotation();[yaw,pitch]=presets[i];zoom=1;mark(i);frame()}
 
 </script>
-<script src="../js/viewer.js"></script>
+<script src="../js/viewer.js?v=66e73ba"></script>
 <script>
 try{if(gl)setup();new ResizeObserver(resize).observe(canvas);resize();openLink().then(thumbnails).catch(error);matchMedia("(max-width:965px)").addEventListener("change",()=>thumbnails().catch(error))}catch(e){error(e)}
 </script></body></html>
