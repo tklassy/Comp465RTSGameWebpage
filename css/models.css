@@ -59,12 +59,13 @@
   overflow: hidden;
   scroll-margin-top: 20px;
 }
-.collection:nth-of-type(-n+2) {
-  background: #c9ddf2;
-}
-.collection.location {
-  background: #e2e8da;
-}
+.collection#buildings { background: #c9ddf2; }
+.collection#units { background: #dbe6cf; }
+.collection#resources { background: #f2dbcc; }
+.collection#props { background: #d6e8e5; }
+.collection#attachments { background: #e5dfed; }
+.collection#torbia { background: #d1e2ec; }
+.collection#atropia { background: #eadcc4; }
 .viewer-link {
   display: grid;
   grid-template-columns: 29% 1fr;
@@ -112,12 +113,10 @@
   outline-offset: -3px;
 }
 .collection details {
-  border-top: 1px solid #b3c1cc;
-  background: #f0f3f5;
+  border-top: 1px solid #3f3a3529;
+  background: #ffffff70;
 }
-.location details {
-  background: #f0f2eb;
-}
+.collection details.references { background: #ffffffa6; }
 .collection summary {
   position: relative;
   cursor: pointer;
@@ -139,9 +138,7 @@
 .collection details[open] > summary::after {
   content: "−";
 }
-.collection summary:hover, .collection li a:hover {
-  background: #dce6ee;
-}
+.collection summary:hover, .collection li a:hover { background: #35473212; }
 .collection details[open] {
   background: #fafaf7;
 }
@@ -210,7 +207,7 @@
     height: auto;
     max-height: 16rem;
     object-fit: contain;
-    background: #f0f3f5;
+    background: #ffffff52;
   }
   .location .viewer-link img {
     object-fit: cover;

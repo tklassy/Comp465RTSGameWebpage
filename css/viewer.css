@@ -1,6 +1,13 @@
 /* Model pages use the shared site header, navigation, type and footer. */
 header .content-wrap { padding-block: 24px; }
 header p { margin-block: 8px 0; }
+body[data-collection="units"] .viewer { background: #dbe6cf; }
+body[data-collection="resources"] .viewer { background: #f2dbcc; }
+body[data-collection="props"] .viewer { background: #d6e8e5; }
+body[data-collection="attachments"] .viewer { background: #e5dfed; }
+body[data-collection] .factions { background: #eadcc4; }
+body[data-collection] .example-pair a:first-child { background: #e6eddb; }
+body[data-collection] .example-pair a:last-child { background: #f4dfd7; }
 
 .viewer {
   --ink: #3f3a35;
@@ -294,8 +301,8 @@ header p { margin-block: 8px 0; }
   grid-template-columns: repeat(5, minmax(0, 1fr));
   padding: 8px;
   gap: 5px;
-  background: #e6eef5;
-  border-bottom: 1px solid #b1bcc3;
+  background: #ffffff75;
+  border-bottom: 1px solid #3f3a3529;
 }
 
 .viewer-links > a, .viewer-links > span, .viewer #browse-models {

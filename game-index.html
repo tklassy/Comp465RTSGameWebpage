@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>COMP 465 RTS | Buildings &amp; Units</title>
+    <title>Sustainment Protocol | Buildings &amp; Units</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -15,8 +15,8 @@
     />
 
     <link rel="stylesheet" href="css/styles.css" />
-    <link rel="stylesheet" href="css/game-index.css" />
-    <script src="js/game-index.js?v=3468f9f" defer></script>
+    <link rel="stylesheet" href="css/game-index.css?v=dec14" />
+    <script src="js/game-index.js?v=dec14" defer></script>
     <link rel="stylesheet" href="css/factions.css" />
   </head>
 
@@ -25,7 +25,7 @@
       <header>
         <div class="content-wrap">
           <h1>Buildings &amp; Units</h1>
-          <p>Expand an entry for costs and requirements. Select its picture to open the model in 3D.</p>
+          <p>Both campaign maps in Sustainment Protocol 1.0 offer 12 buildable structures and 9 vehicles. Expand an entry for costs and controls, or select its picture to open the 3D model.</p>
           <p class="as-of-date"><strong>As of:</strong> December 14, 2026</p>
         </div>
       </header>
@@ -44,70 +44,70 @@
       </nav>
 
       <main class="page-content catalog">
-        <p class="catalog-guide">The roster uses Phase 3 balance targets. <strong>Local build</strong> marks settings from the Unity project. <strong>Model only</strong> marks artwork without gameplay stats.</p>
         <details class="balance-notes">
-          <summary>Phase 3 balance notes</summary>
-          <p>Costs are paid once per item. Times are real seconds at normal speed, and movement and attack distances use Unity units. The model dimensions in the 3D viewer are separate from gameplay footprints.</p>
-          <p>The standard opening target includes 10,000 Money, 12 manpower capacity, one Humvee, and the six starting warehouses. Stock them with 400 Wood, 500 Metal, 150 Electronics, 300 Fuel, 150 Food, and 150 Water. Build the Headquarters and Maintenance from those supplies. The preplaced heavy vehicles are for sandbox testing.</p>
-          <p>Building times are proposed delays that start when the builder gets in range. They need a construction timer in Unity. Training times use the production queue. The original balance targets use health for durability and do not assign separate armor, power, upkeep, unlock, or upgrade values.</p>
+          <summary>Starting base and production rules</summary>
+          <p>Each faction starts with a Headquarters, one Humvee, a Wood Warehouse and a Metal Warehouse. Each side has $5,000, 300 wood and 300 metal. The Humvee uses two of the first 12 manpower slots.</p>
+          <p>Construction starts when the Humvee reaches the site. Hold Shift while placing a series of buildings. If the builder cannot reach a site, the game cancels that order and refunds its cost.</p>
+          <p>Each production queue reserves manpower and charges for the vehicle when the order enters the queue. Select a producer and press <kbd>R</kbd> to set its rally point. The starting Headquarters waives the electronics cost for Humvees.</p>
+          <p>Figures use Normal difficulty before research. Times assume normal game speed. Grid sizes describe placement in the game. The <a href="models.html">Model Library</a> shows the artwork for both factions.</p>
         </details>
-
         <div class="catalog-toolbar" hidden>
           <div class="catalog-categories" role="group" aria-label="Entry type">
             <button type="button" data-category="buildings" aria-pressed="true" aria-controls="buildings">Buildings</button>
             <button type="button" data-category="units" aria-pressed="false" aria-controls="units">Units</button>
+            <button type="button" data-category="airports" aria-pressed="false" aria-controls="airports">Airports</button>
+            <button type="button" data-category="upgrades" aria-pressed="false" aria-controls="upgrades">Upgrades</button>
             <button type="button" data-category="enemy" aria-pressed="false" aria-controls="enemy">Enemy</button>
+            <button type="button" data-category="models-only" aria-pressed="false" aria-controls="models-only">Model only</button>
           </div>
           <label class="catalog-search">
-            Search the roster
-            <input type="search" aria-controls="buildings units enemy" placeholder="Name, role, resource, or requirement" />
+            Search all categories
+            <input type="search" aria-controls="buildings units airports upgrades enemy models-only" placeholder="Name, role or resource" />
           </label>
         </div>
         <p class="catalog-count" role="status"></p>
 
         <section class="catalog-section" id="buildings" aria-labelledby="buildings-title">
-          <h2 id="buildings-title">Buildings</h2>
+          <h2 id="buildings-title">Buildings and roads</h2>
+          <p class="catalog-hint">Select a Humvee and press <kbd>Q</kbd> to build. Press <kbd>F</kbd> on an eligible building to upgrade it. Upgrade a Headquarters first to unlock other Rank 2 improvements.</p>
+
           <div class="catalog-row">
-            <details class="catalog-entry" id="headquarters">
+            <details class="catalog-entry" id="headquarters" data-key="hq">
               <summary>
                 <span class="catalog-entry-name">Headquarters</span>
-                <span class="catalog-entry-faction">Player · Primary command building</span>
+                <span class="catalog-entry-faction">Command and production</span>
                 <span class="catalog-entry-key-stats">
-                  <span><strong>Cost:</strong> 1,000 Money · 150 Wood · 200 Metal · 50 Electronics</span>
-                  <span><strong>Build time:</strong> 25 s</span>
-                  <span><strong>Requires:</strong> Humvee, listed resources, and open grid space</span>
+                  <span><strong>Cost</strong> $1,000, 150 wood, 200 metal, 50 electronics</span>
+                  <span><strong>Build</strong> 25 s</span>
+                  <span><strong>Health</strong> 900 HP</span>
                 </span>
               </summary>
               <div class="catalog-entry-details">
-                <p>The first production building for the player. It trains Humvees for construction, scouting, and early defense.</p>
-                <p class="build-note"><strong>Local build</strong> · A Rank 2 Headquarters unlocks the <a href="#recon-drone">Recon Drone</a>.</p>
+                <p>The starting Headquarters produces Humvees for $150 and 25 metal. A newly built Headquarters charges another 10 electronics per Humvee. An active Rank 2 Headquarters unlocks drones, building upgrades and <a href="#upgrades">vehicle research</a>.</p>
                 <div class="catalog-entry-fields">
-                <div>
-                  <h3>Construction &amp; durability</h3>
-                  <dl>
-                    <div>
-                      <dt>Builder</dt>
-                      <dd>Humvee</dd>
-                    </div>
-                    <div>
-                      <dt>Health</dt>
-                      <dd>1,000</dd>
-                    </div>
-                    <div>
-                      <dt>Footprint</dt>
-                      <dd>1 × 1 grid cells</dd>
-                    </div>
-                  </dl>
-                </div>
-                <div>
-                  <h3>Production &amp; capacity</h3>
-                  <dl>
-                    <div>
-                      <dt>Produces</dt>
-                      <dd>Humvee</dd>
-                    </div>
-                  </dl>
-                </div>
+                  <div>
+                    <h3>Construction</h3>
+                    <dl>
+                      <div><dt>Humvee keys</dt><dd><kbd>Q</kbd> then <kbd>Q</kbd></dd></div>
+                      <div><dt>Footprint</dt><dd>1 cell</dd></div>
+                      <div><dt>Vision</dt><dd>78 units</dd></div>
+                    </dl>
+                  </div>
+                  <div>
+                    <h3>Operation</h3>
+                    <dl>
+                      <div><dt>Q</dt><dd><a href="#humvee">Humvee</a></dd></div>
+                      <div><dt>W</dt><dd><a href="#recon-drone">Recon Drone</a> at HQ II</dd></div>
+                    </dl>
+                  </div>
+                  <div>
+                    <h3>Rank 2</h3>
+                    <dl>
+                      <div><dt>Requires</dt><dd>Rank 1 HQ</dd></div>
+                      <div><dt>Upgrade</dt><dd>$600, 75 wood, 75 metal</dd></div>
+                      <div><dt>Time</dt><dd>12 s</dd></div>
+                    </dl>
+                  </div>
                 </div>
               </div>
             </details>
@@ -121,46 +121,40 @@
             <details class="catalog-entry" id="barracks">
               <summary>
                 <span class="catalog-entry-name">Barracks</span>
-                <span class="catalog-entry-faction">Player · Manpower support</span>
+                <span class="catalog-entry-faction">Manpower capacity</span>
                 <span class="catalog-entry-key-stats">
-                  <span><strong>Cost:</strong> 300 Money · 100 Wood · 50 Metal · 10 Electronics</span>
-                  <span><strong>Build time:</strong> 12 s</span>
-                  <span><strong>Requires:</strong> Humvee, listed resources, and open grid space</span>
+                  <span><strong>Cost</strong> $300, 100 wood, 50 metal, 10 electronics</span>
+                  <span><strong>Build</strong> 12 s</span>
+                  <span><strong>Health</strong> 400 HP</span>
                 </span>
               </summary>
               <div class="catalog-entry-details">
-                <p>Increases the number of vehicles the player can field.</p>
+                <p>Each Barracks adds manpower slots. Upgrading it adds ten more. Existing vehicles and those in production both count toward the limit.</p>
                 <div class="catalog-entry-fields">
-                <div>
-                  <h3>Construction &amp; durability</h3>
-                  <dl>
-                    <div>
-                      <dt>Builder</dt>
-                      <dd>Humvee</dd>
-                    </div>
-                    <div>
-                      <dt>Health</dt>
-                      <dd>400</dd>
-                    </div>
-                    <div>
-                      <dt>Footprint</dt>
-                      <dd>1 × 1 grid cells</dd>
-                    </div>
-                  </dl>
-                </div>
-                <div>
-                  <h3>Production &amp; capacity</h3>
-                  <dl>
-                    <div>
-                      <dt>Produces</dt>
-                      <dd>None</dd>
-                    </div>
-                    <div>
-                      <dt>Manpower capacity</dt>
-                      <dd>+10</dd>
-                    </div>
-                  </dl>
-                </div>
+                  <div>
+                    <h3>Construction</h3>
+                    <dl>
+                      <div><dt>Humvee keys</dt><dd><kbd>Q</kbd> then <kbd>F</kbd></dd></div>
+                      <div><dt>Footprint</dt><dd>1 cell</dd></div>
+                      <div><dt>Vision</dt><dd>39 units</dd></div>
+                    </dl>
+                  </div>
+                  <div>
+                    <h3>Operation</h3>
+                    <dl>
+                      <div><dt>Rank 1</dt><dd>+10 slots</dd></div>
+                      <div><dt>Rank 2</dt><dd>+20 slots total</dd></div>
+                      <div><dt>Faction limit</dt><dd>100 slots</dd></div>
+                    </dl>
+                  </div>
+                  <div>
+                    <h3>Rank 2</h3>
+                    <dl>
+                      <div><dt>Requires</dt><dd><a href="#headquarters">Rank 2 HQ</a></dd></div>
+                      <div><dt>Upgrade</dt><dd>$250, 50 wood, 25 metal</dd></div>
+                      <div><dt>Time</dt><dd>8 s</dd></div>
+                    </dl>
+                  </div>
                 </div>
               </div>
             </details>
@@ -174,43 +168,32 @@
             <details class="catalog-entry" id="maintenance">
               <summary>
                 <span class="catalog-entry-name">Maintenance</span>
-                <span class="catalog-entry-faction">Player · Logistics vehicle production</span>
+                <span class="catalog-entry-faction">Transport and repairs</span>
                 <span class="catalog-entry-key-stats">
-                  <span><strong>Cost:</strong> 400 Money · 75 Wood · 125 Metal · 30 Electronics</span>
-                  <span><strong>Build time:</strong> 18 s</span>
-                  <span><strong>Requires:</strong> Humvee, listed resources, and open grid space</span>
+                  <span><strong>Cost</strong> $400, 75 wood, 125 metal, 30 electronics</span>
+                  <span><strong>Build</strong> 18 s</span>
+                  <span><strong>Health</strong> 500 HP</span>
                 </span>
               </summary>
               <div class="catalog-entry-details">
-                <p>Produces the Heavy Duty Truck for material transport and road construction.</p>
-                <p class="build-note"><strong>Local build</strong> · Maintenance also produces the <a href="#wrecker">Wrecker</a>.</p>
+                <p>Both vehicles are available as soon as construction finishes. The HDT hauls materials and builds roads. The Wrecker repairs nearby vehicles and buildings.</p>
                 <div class="catalog-entry-fields">
-                <div>
-                  <h3>Construction &amp; durability</h3>
-                  <dl>
-                    <div>
-                      <dt>Builder</dt>
-                      <dd>Humvee</dd>
-                    </div>
-                    <div>
-                      <dt>Health</dt>
-                      <dd>550</dd>
-                    </div>
-                    <div>
-                      <dt>Footprint</dt>
-                      <dd>2 × 1 grid cells</dd>
-                    </div>
-                  </dl>
-                </div>
-                <div>
-                  <h3>Production &amp; capacity</h3>
-                  <dl>
-                    <div>
-                      <dt>Produces</dt>
-                      <dd>Heavy Duty Truck (HDT)</dd>
-                    </div>
-                  </dl>
-                </div>
+                  <div>
+                    <h3>Construction</h3>
+                    <dl>
+                      <div><dt>Humvee keys</dt><dd><kbd>Q</kbd> then <kbd>D</kbd></dd></div>
+                      <div><dt>Footprint</dt><dd>2 × 1 cells</dd></div>
+                      <div><dt>Vision</dt><dd>39 units</dd></div>
+                    </dl>
+                  </div>
+                  <div>
+                    <h3>Operation</h3>
+                    <dl>
+                      <div><dt>Q</dt><dd><a href="#heavy-duty-truck">Heavy Dump Truck</a></dd></div>
+                      <div><dt>W</dt><dd><a href="#wrecker">Wrecker</a></dd></div>
+                      <div><dt>Upgrades</dt><dd>None</dd></div>
+                    </dl>
+                  </div>
                 </div>
               </div>
             </details>
@@ -221,46 +204,43 @@
           </div>
 
           <div class="catalog-row">
-            <details class="catalog-entry" id="heavy-truck-production-depot">
+            <details class="catalog-entry" id="heavy-truck-production-depot" data-key="heavy depot">
               <summary>
                 <span class="catalog-entry-name">Heavy Truck Production Depot</span>
-                <span class="catalog-entry-faction">Player · Heavy wheeled vehicle production</span>
+                <span class="catalog-entry-faction">Heavy wheeled vehicles</span>
                 <span class="catalog-entry-key-stats">
-                  <span><strong>Cost:</strong> 600 Money · 75 Wood · 200 Metal · 40 Electronics</span>
-                  <span><strong>Build time:</strong> 22 s</span>
-                  <span><strong>Requires:</strong> Humvee, listed resources, and open grid space</span>
+                  <span><strong>Cost</strong> $600, 75 wood, 200 metal, 40 electronics</span>
+                  <span><strong>Build</strong> 22 s</span>
+                  <span><strong>Health</strong> 600 HP</span>
                 </span>
               </summary>
               <div class="catalog-entry-details">
-                <p>Produces the specialist fuel carrier and wheeled rocket artillery.</p>
-                <p class="build-note"><strong>Local build</strong> · Upgrade both the Headquarters and the depot to Rank 2 for the <a href="#pls-container-truck">PLS Container Truck</a>.</p>
+                <p>The Fuel Truck and HIMARS are available at Rank 1. A PLS order requires this depot and a Headquarters at Rank 2.</p>
                 <div class="catalog-entry-fields">
-                <div>
-                  <h3>Construction &amp; durability</h3>
-                  <dl>
-                    <div>
-                      <dt>Builder</dt>
-                      <dd>Humvee</dd>
-                    </div>
-                    <div>
-                      <dt>Health</dt>
-                      <dd>700</dd>
-                    </div>
-                    <div>
-                      <dt>Footprint</dt>
-                      <dd>2 × 1 grid cells</dd>
-                    </div>
-                  </dl>
-                </div>
-                <div>
-                  <h3>Production &amp; capacity</h3>
-                  <dl>
-                    <div>
-                      <dt>Produces</dt>
-                      <dd>Fuel Truck and HIMARS</dd>
-                    </div>
-                  </dl>
-                </div>
+                  <div>
+                    <h3>Construction</h3>
+                    <dl>
+                      <div><dt>Humvee keys</dt><dd><kbd>Q</kbd> then <kbd>W</kbd></dd></div>
+                      <div><dt>Footprint</dt><dd>2 × 1 cells</dd></div>
+                      <div><dt>Vision</dt><dd>39 units</dd></div>
+                    </dl>
+                  </div>
+                  <div>
+                    <h3>Operation</h3>
+                    <dl>
+                      <div><dt>Q</dt><dd><a href="#fuel-truck">Fuel Truck</a></dd></div>
+                      <div><dt>W</dt><dd><a href="#himars">HIMARS</a></dd></div>
+                      <div><dt>E</dt><dd><a href="#pls-container-truck">PLS Container Truck</a> at Rank 2</dd></div>
+                    </dl>
+                  </div>
+                  <div>
+                    <h3>Rank 2</h3>
+                    <dl>
+                      <div><dt>Requires</dt><dd><a href="#headquarters">Rank 2 HQ</a></dd></div>
+                      <div><dt>Upgrade</dt><dd>$350, 40 wood, 80 metal, 10 electronics</dd></div>
+                      <div><dt>Time</dt><dd>10 s</dd></div>
+                    </dl>
+                  </div>
                 </div>
               </div>
             </details>
@@ -271,45 +251,42 @@
           </div>
 
           <div class="catalog-row">
-            <details class="catalog-entry" id="tracked-vehicle-production">
+            <details class="catalog-entry" id="tracked-vehicle-production" data-key="tracked plant">
               <summary>
                 <span class="catalog-entry-name">Tracked Vehicle Production</span>
-                <span class="catalog-entry-faction">Player · Tracked vehicle production</span>
+                <span class="catalog-entry-faction">Tracked vehicles</span>
                 <span class="catalog-entry-key-stats">
-                  <span><strong>Cost:</strong> 800 Money · 50 Wood · 300 Metal · 75 Electronics</span>
-                  <span><strong>Build time:</strong> 25 s</span>
-                  <span><strong>Requires:</strong> Humvee, listed resources, and open grid space</span>
+                  <span><strong>Cost</strong> $800, 50 wood, 300 metal, 75 electronics</span>
+                  <span><strong>Build</strong> 25 s</span>
+                  <span><strong>Health</strong> 600 HP</span>
                 </span>
               </summary>
               <div class="catalog-entry-details">
-                <p>Produces the Battle Tank for direct combat and Tracked Artillery for indirect fire.</p>
+                <p>Battle Tanks remain available after the upgrade. Tracked Artillery requires both a Rank 2 plant and an active Rank 2 Headquarters.</p>
                 <div class="catalog-entry-fields">
-                <div>
-                  <h3>Construction &amp; durability</h3>
-                  <dl>
-                    <div>
-                      <dt>Builder</dt>
-                      <dd>Humvee</dd>
-                    </div>
-                    <div>
-                      <dt>Health</dt>
-                      <dd>850</dd>
-                    </div>
-                    <div>
-                      <dt>Footprint</dt>
-                      <dd>2 × 1 grid cells</dd>
-                    </div>
-                  </dl>
-                </div>
-                <div>
-                  <h3>Production &amp; capacity</h3>
-                  <dl>
-                    <div>
-                      <dt>Produces</dt>
-                      <dd>Battle Tank and Tracked Artillery</dd>
-                    </div>
-                  </dl>
-                </div>
+                  <div>
+                    <h3>Construction</h3>
+                    <dl>
+                      <div><dt>Humvee keys</dt><dd><kbd>Q</kbd> then <kbd>E</kbd></dd></div>
+                      <div><dt>Footprint</dt><dd>2 × 1 cells</dd></div>
+                      <div><dt>Vision</dt><dd>39 units</dd></div>
+                    </dl>
+                  </div>
+                  <div>
+                    <h3>Operation</h3>
+                    <dl>
+                      <div><dt>Q</dt><dd><a href="#battle-tank">Battle Tank</a></dd></div>
+                      <div><dt>W</dt><dd><a href="#tracked-artillery">Tracked Artillery</a> at Rank 2</dd></div>
+                    </dl>
+                  </div>
+                  <div>
+                    <h3>Rank 2</h3>
+                    <dl>
+                      <div><dt>Requires</dt><dd><a href="#headquarters">Rank 2 HQ</a></dd></div>
+                      <div><dt>Upgrade</dt><dd>$500, 60 wood, 125 metal, 25 electronics</dd></div>
+                      <div><dt>Time</dt><dd>12 s</dd></div>
+                    </dl>
+                  </div>
                 </div>
               </div>
             </details>
@@ -323,35 +300,47 @@
             <details class="catalog-entry" id="factory">
               <summary>
                 <span class="catalog-entry-name">Factory</span>
-                <span class="catalog-entry-faction"><strong>Local build</strong> · Player · Manufacturing</span>
+                <span class="catalog-entry-faction">Manufacturing and export</span>
                 <span class="catalog-entry-key-stats">
-                  <span><strong>Cost:</strong> 500 Money · 100 Wood · 75 Metal</span>
-                  <span><strong>Builder:</strong> Humvee</span>
+                  <span><strong>Cost</strong> $500, 100 wood, 75 metal</span>
+                  <span><strong>Build</strong> 15 s</span>
+                  <span><strong>Health</strong> 500 HP</span>
                 </span>
               </summary>
               <div class="catalog-entry-details">
-                <p>Deliver raw materials to the factory, then send an empty truck to collect finished crates for export.</p>
+                <p>Deliver raw materials with a loaded truck. Send an empty, compatible vehicle to collect finished crates for an <a href="#airports">airport</a>. The Factory holds its own inventory. Only delivery to an airport earns cash.</p>
                 <div class="catalog-entry-fields">
                   <div>
                     <h3>Construction</h3>
                     <dl>
-                      <div><dt>Health</dt><dd>100</dd></div>
-                      <div><dt>Footprint</dt><dd>3 × 2 grid cells</dd></div>
+                      <div><dt>Humvee keys</dt><dd><kbd>Q</kbd> then <kbd>A</kbd></dd></div>
+                      <div><dt>Footprint</dt><dd>3 × 2 cells</dd></div>
+                      <div><dt>Vision</dt><dd>39 units</dd></div>
                     </dl>
                   </div>
                   <div>
-                    <h3>Storage</h3>
+                    <h3>Operation</h3>
                     <dl>
-                      <div><dt>Inputs</dt><dd>100 of each raw material</dd></div>
-                      <div><dt>Output</dt><dd>30 crates</dd></div>
+                      <div><dt>Inputs</dt><dd>100 of each material</dd></div>
+                      <div><dt>Output</dt><dd>30 crates in total</dd></div>
+                      <div><dt>F / Z</dt><dd>Auto / Hold or resume</dd></div>
                     </dl>
                   </div>
-                  <div>
-                    <h3>Production</h3>
-                    <dl>
-                      <div><dt>Products</dt><dd>Lumber, processed steel, purified water, packaged food, components, construction materials, and refined fuel</dd></div>
-                    </dl>
-                  </div>
+                </div>
+                <div class="price-table" role="region" tabindex="0" aria-label="Factory recipes and sale price per crate">
+                  <table>
+                    <caption>Factory recipes and sale price per crate</caption>
+                    <thead><tr><th scope="col">Product</th><th scope="col">Key</th><th scope="col">Materials</th><th scope="col">Time</th><th scope="col">Local</th><th scope="col">Contested</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">Lumber</th><td>Q</td><td>10 wood</td><td>5 s</td><td>$40</td><td>$80</td></tr>
+                      <tr><th scope="row">Processed steel</th><td>W</td><td>10 metal</td><td>5 s</td><td>$65</td><td>$130</td></tr>
+                      <tr><th scope="row">Purified water</th><td>E</td><td>10 water</td><td>5 s</td><td>$18</td><td>$36</td></tr>
+                      <tr><th scope="row">Packaged food</th><td>R</td><td>10 food</td><td>5 s</td><td>$25</td><td>$50</td></tr>
+                      <tr><th scope="row">Manufactured components</th><td>A</td><td>5 metal and 5 electronics</td><td>8 s</td><td>$95</td><td>$190</td></tr>
+                      <tr><th scope="row">Construction materials</th><td>S</td><td>10 wood and 10 metal</td><td>8 s</td><td>$110</td><td>$220</td></tr>
+                      <tr><th scope="row">Refined fuel</th><td>D</td><td>10 fuel</td><td>5 s</td><td>$70</td><td>$140</td></tr>
+                    </tbody>
+                  </table>
                 </div>
               </div>
             </details>
@@ -362,284 +351,43 @@
           </div>
 
           <div class="catalog-row">
-            <details class="catalog-entry" id="drone-signal">
-              <summary>
-                <span class="catalog-entry-name">Drone / Signal</span>
-                <span class="catalog-entry-faction"><strong>Model only</strong> · Air support and communications</span>
-                <span class="catalog-entry-key-stats">
-                  <span><strong>Model lot:</strong> 2 × 2 cells</span>
-                  <span><strong>Levels:</strong> 1 and 2</span>
-                </span>
-              </summary>
-              <div class="catalog-entry-details">
-                <p>A circular roof pad fits the <a href="#recon-drone">Recon Drone</a>. The local build assigns drone production to Headquarters.</p>
-                <div class="catalog-entry-fields">
-                  <div>
-                    <h3>Model details</h3>
-                    <dl>
-                      <div><dt>Factions</dt><dd>Player and Enemy</dd></div>
-                      <div><dt>Foundation</dt><dd>14 × 12.6 m</dd></div>
-                      <div><dt>Grid size</dt><dd>10 m per cell</dd></div>
-                    </dl>
-                  </div>
-                </div>
-              </div>
-            </details>
-            <a class="model-link" href="models/buildings.html#DroneSignal" aria-label="View Drone / Signal in 3D">
-              <img loading="lazy" src="models/thumbs/drone-signal.webp" alt="" width="126" height="84" />
-              View in 3D
-            </a>
-          </div>
-
-          <div class="catalog-row">
-            <details class="catalog-entry" id="general-warehouse">
-              <summary>
-                <span class="catalog-entry-name">General Warehouse</span>
-                <span class="catalog-entry-faction"><strong>Model only</strong> · Storage</span>
-                <span class="catalog-entry-key-stats">
-                  <span><strong>Model lot:</strong> 3 × 2 cells</span>
-                  <span><strong>Levels:</strong> 1 and 2</span>
-                </span>
-              </summary>
-              <div class="catalog-entry-details">
-                <p>The general-purpose design shares the footprint of the specialized warehouses. The <a href="#enemy-warehouse">Enemy Warehouse</a> has its own delivery rules.</p>
-                <div class="catalog-entry-fields">
-                  <div>
-                    <h3>Model details</h3>
-                    <dl>
-                      <div><dt>Factions</dt><dd>Player and Enemy</dd></div>
-                      <div><dt>Foundation</dt><dd>24.6 × 12.8 m</dd></div>
-                      <div><dt>Grid size</dt><dd>10 m per cell</dd></div>
-                    </dl>
-                  </div>
-                </div>
-              </div>
-            </details>
-            <a class="model-link" href="models/buildings.html#Warehouse" aria-label="View General Warehouse in 3D">
-              <img loading="lazy" src="models/thumbs/general-warehouse.webp" alt="" width="126" height="84" />
-              View in 3D
-            </a>
-          </div>
-
-          <div class="catalog-row">
-            <details class="catalog-entry" id="food-warehouse">
-              <summary>
-                <span class="catalog-entry-name">Food Warehouse</span>
-                <span class="catalog-entry-faction">Player · Resource storage</span>
-                <span class="catalog-entry-key-stats">
-                  <span><strong>Cost:</strong> 150 Money · 75 Wood · 25 Metal</span>
-                  <span><strong>Build time:</strong> 8 s</span>
-                  <span><strong>Requires:</strong> Humvee, listed resources, and open grid space</span>
-                </span>
-              </summary>
-              <div class="catalog-entry-details">
-                <p>Accepts food deliveries and makes the stored resource available to the player.</p>
-                <div class="catalog-entry-fields">
-                <div>
-                  <h3>Construction &amp; durability</h3>
-                  <dl>
-                    <div>
-                      <dt>Builder</dt>
-                      <dd>Humvee</dd>
-                    </div>
-                    <div>
-                      <dt>Health</dt>
-                      <dd>300</dd>
-                    </div>
-                    <div>
-                      <dt>Footprint</dt>
-                      <dd>3 × 1 grid cells</dd>
-                    </div>
-                  </dl>
-                </div>
-                <div>
-                  <h3>Production &amp; capacity</h3>
-                  <dl>
-                    <div>
-                      <dt>Produces</dt>
-                      <dd>None</dd>
-                    </div>
-                    <div>
-                      <dt>Stores</dt>
-                      <dd>Food</dd>
-                    </div>
-                    <div>
-                      <dt>Capacity</dt>
-                      <dd>1,000 Food</dd>
-                    </div>
-                  </dl>
-                </div>
-                </div>
-              </div>
-            </details>
-            <a class="model-link" href="models/buildings.html#WarehouseFood" aria-label="View Food Warehouse in 3D">
-              <img loading="lazy" src="models/thumbs/food-warehouse.webp" alt="" width="126" height="84" />
-              View in 3D
-            </a>
-          </div>
-
-          <div class="catalog-row">
-            <details class="catalog-entry" id="water-warehouse">
-              <summary>
-                <span class="catalog-entry-name">Water Warehouse</span>
-                <span class="catalog-entry-faction">Player · Resource storage</span>
-                <span class="catalog-entry-key-stats">
-                  <span><strong>Cost:</strong> 150 Money · 75 Wood · 25 Metal</span>
-                  <span><strong>Build time:</strong> 8 s</span>
-                  <span><strong>Requires:</strong> Humvee, listed resources, and open grid space</span>
-                </span>
-              </summary>
-              <div class="catalog-entry-details">
-                <p>Accepts water deliveries and makes the stored resource available to the player.</p>
-                <div class="catalog-entry-fields">
-                <div>
-                  <h3>Construction &amp; durability</h3>
-                  <dl>
-                    <div>
-                      <dt>Builder</dt>
-                      <dd>Humvee</dd>
-                    </div>
-                    <div>
-                      <dt>Health</dt>
-                      <dd>300</dd>
-                    </div>
-                    <div>
-                      <dt>Footprint</dt>
-                      <dd>3 × 1 grid cells</dd>
-                    </div>
-                  </dl>
-                </div>
-                <div>
-                  <h3>Production &amp; capacity</h3>
-                  <dl>
-                    <div>
-                      <dt>Produces</dt>
-                      <dd>None</dd>
-                    </div>
-                    <div>
-                      <dt>Stores</dt>
-                      <dd>Water</dd>
-                    </div>
-                    <div>
-                      <dt>Capacity</dt>
-                      <dd>1,000 Water</dd>
-                    </div>
-                  </dl>
-                </div>
-                </div>
-              </div>
-            </details>
-            <a class="model-link" href="models/buildings.html#WarehouseWater" aria-label="View Water Warehouse in 3D">
-              <img loading="lazy" src="models/thumbs/water-warehouse.webp" alt="" width="126" height="84" />
-              View in 3D
-            </a>
-          </div>
-
-          <div class="catalog-row">
-            <details class="catalog-entry" id="fuel-warehouse">
-              <summary>
-                <span class="catalog-entry-name">Fuel Warehouse</span>
-                <span class="catalog-entry-faction">Player · Resource storage</span>
-                <span class="catalog-entry-key-stats">
-                  <span><strong>Cost:</strong> 150 Money · 75 Wood · 25 Metal</span>
-                  <span><strong>Build time:</strong> 8 s</span>
-                  <span><strong>Requires:</strong> Humvee, listed resources, and open grid space</span>
-                </span>
-              </summary>
-              <div class="catalog-entry-details">
-                <p>Accepts fuel deliveries and makes the stored resource available to the player.</p>
-                <div class="catalog-entry-fields">
-                <div>
-                  <h3>Construction &amp; durability</h3>
-                  <dl>
-                    <div>
-                      <dt>Builder</dt>
-                      <dd>Humvee</dd>
-                    </div>
-                    <div>
-                      <dt>Health</dt>
-                      <dd>300</dd>
-                    </div>
-                    <div>
-                      <dt>Footprint</dt>
-                      <dd>3 × 1 grid cells</dd>
-                    </div>
-                  </dl>
-                </div>
-                <div>
-                  <h3>Production &amp; capacity</h3>
-                  <dl>
-                    <div>
-                      <dt>Produces</dt>
-                      <dd>None</dd>
-                    </div>
-                    <div>
-                      <dt>Stores</dt>
-                      <dd>Fuel</dd>
-                    </div>
-                    <div>
-                      <dt>Capacity</dt>
-                      <dd>3,000 Fuel</dd>
-                    </div>
-                  </dl>
-                </div>
-                </div>
-              </div>
-            </details>
-            <a class="model-link" href="models/buildings.html#WarehouseFuel" aria-label="View Fuel Warehouse in 3D">
-              <img loading="lazy" src="models/thumbs/fuel-warehouse.webp" alt="" width="126" height="84" />
-              View in 3D
-            </a>
-          </div>
-
-          <div class="catalog-row">
             <details class="catalog-entry" id="wood-warehouse">
               <summary>
                 <span class="catalog-entry-name">Wood Warehouse</span>
-                <span class="catalog-entry-faction">Player · Resource storage</span>
+                <span class="catalog-entry-faction">Resource storage</span>
                 <span class="catalog-entry-key-stats">
-                  <span><strong>Cost:</strong> 150 Money · 75 Wood · 25 Metal</span>
-                  <span><strong>Build time:</strong> 8 s</span>
-                  <span><strong>Requires:</strong> Humvee, listed resources, and open grid space</span>
+                  <span><strong>Cost</strong> $150, 75 wood, 25 metal</span>
+                  <span><strong>Build</strong> 8 s</span>
+                  <span><strong>Health</strong> 300 HP</span>
                 </span>
               </summary>
               <div class="catalog-entry-details">
-                <p>Accepts wood deliveries and makes the stored resource available to the player.</p>
+                <p>One of the two starting warehouses. Wood pays for construction and upgrades. The Factory also uses it for lumber and construction materials. Empty trucks load at the dock. Loaded trucks unload only matching cargo.</p>
                 <div class="catalog-entry-fields">
-                <div>
-                  <h3>Construction &amp; durability</h3>
-                  <dl>
-                    <div>
-                      <dt>Builder</dt>
-                      <dd>Humvee</dd>
-                    </div>
-                    <div>
-                      <dt>Health</dt>
-                      <dd>300</dd>
-                    </div>
-                    <div>
-                      <dt>Footprint</dt>
-                      <dd>3 × 1 grid cells</dd>
-                    </div>
-                  </dl>
-                </div>
-                <div>
-                  <h3>Production &amp; capacity</h3>
-                  <dl>
-                    <div>
-                      <dt>Produces</dt>
-                      <dd>None</dd>
-                    </div>
-                    <div>
-                      <dt>Stores</dt>
-                      <dd>Wood</dd>
-                    </div>
-                    <div>
-                      <dt>Capacity</dt>
-                      <dd>1,000 Wood</dd>
-                    </div>
-                  </dl>
-                </div>
+                  <div>
+                    <h3>Construction</h3>
+                    <dl>
+                      <div><dt>Humvee keys</dt><dd><kbd>Q</kbd> then <kbd>R</kbd> then <kbd>Q</kbd></dd></div>
+                      <div><dt>Footprint</dt><dd>3 × 1 cells</dd></div>
+                      <div><dt>Vision</dt><dd>39 units</dd></div>
+                    </dl>
+                  </div>
+                  <div>
+                    <h3>Operation</h3>
+                    <dl>
+                      <div><dt>Rank 1</dt><dd>1,000 units</dd></div>
+                      <div><dt>Rank 2</dt><dd>2,000 units</dd></div>
+                      <div><dt>Sale per unit</dt><dd>$3 local, $6 contested</dd></div>
+                    </dl>
+                  </div>
+                  <div>
+                    <h3>Rank 2</h3>
+                    <dl>
+                      <div><dt>Requires</dt><dd><a href="#headquarters">Rank 2 HQ</a></dd></div>
+                      <div><dt>Upgrade</dt><dd>$200, 40 wood, 30 metal</dd></div>
+                      <div><dt>Time</dt><dd>6 s</dd></div>
+                    </dl>
+                  </div>
                 </div>
               </div>
             </details>
@@ -653,50 +401,40 @@
             <details class="catalog-entry" id="metal-warehouse">
               <summary>
                 <span class="catalog-entry-name">Metal Warehouse</span>
-                <span class="catalog-entry-faction">Player · Resource storage</span>
+                <span class="catalog-entry-faction">Resource storage</span>
                 <span class="catalog-entry-key-stats">
-                  <span><strong>Cost:</strong> 150 Money · 75 Wood · 25 Metal</span>
-                  <span><strong>Build time:</strong> 8 s</span>
-                  <span><strong>Requires:</strong> Humvee, listed resources, and open grid space</span>
+                  <span><strong>Cost</strong> $150, 75 wood, 25 metal</span>
+                  <span><strong>Build</strong> 8 s</span>
+                  <span><strong>Health</strong> 300 HP</span>
                 </span>
               </summary>
               <div class="catalog-entry-details">
-                <p>Accepts metal deliveries and makes the stored resource available to the player.</p>
+                <p>One of the two starting warehouses. Every vehicle requires metal. The Factory uses metal for steel, components and construction materials. Empty trucks load at the dock. Loaded trucks unload only matching cargo.</p>
                 <div class="catalog-entry-fields">
-                <div>
-                  <h3>Construction &amp; durability</h3>
-                  <dl>
-                    <div>
-                      <dt>Builder</dt>
-                      <dd>Humvee</dd>
-                    </div>
-                    <div>
-                      <dt>Health</dt>
-                      <dd>300</dd>
-                    </div>
-                    <div>
-                      <dt>Footprint</dt>
-                      <dd>3 × 1 grid cells</dd>
-                    </div>
-                  </dl>
-                </div>
-                <div>
-                  <h3>Production &amp; capacity</h3>
-                  <dl>
-                    <div>
-                      <dt>Produces</dt>
-                      <dd>None</dd>
-                    </div>
-                    <div>
-                      <dt>Stores</dt>
-                      <dd>Metal</dd>
-                    </div>
-                    <div>
-                      <dt>Capacity</dt>
-                      <dd>1,000 Metal</dd>
-                    </div>
-                  </dl>
-                </div>
+                  <div>
+                    <h3>Construction</h3>
+                    <dl>
+                      <div><dt>Humvee keys</dt><dd><kbd>Q</kbd> then <kbd>R</kbd> then <kbd>W</kbd></dd></div>
+                      <div><dt>Footprint</dt><dd>3 × 1 cells</dd></div>
+                      <div><dt>Vision</dt><dd>39 units</dd></div>
+                    </dl>
+                  </div>
+                  <div>
+                    <h3>Operation</h3>
+                    <dl>
+                      <div><dt>Rank 1</dt><dd>1,000 units</dd></div>
+                      <div><dt>Rank 2</dt><dd>2,000 units</dd></div>
+                      <div><dt>Sale per unit</dt><dd>$4 local, $8 contested</dd></div>
+                    </dl>
+                  </div>
+                  <div>
+                    <h3>Rank 2</h3>
+                    <dl>
+                      <div><dt>Requires</dt><dd><a href="#headquarters">Rank 2 HQ</a></dd></div>
+                      <div><dt>Upgrade</dt><dd>$200, 40 wood, 30 metal</dd></div>
+                      <div><dt>Time</dt><dd>6 s</dd></div>
+                    </dl>
+                  </div>
                 </div>
               </div>
             </details>
@@ -710,50 +448,40 @@
             <details class="catalog-entry" id="electronics-warehouse">
               <summary>
                 <span class="catalog-entry-name">Electronics Warehouse</span>
-                <span class="catalog-entry-faction">Player · Resource storage</span>
+                <span class="catalog-entry-faction">Resource storage</span>
                 <span class="catalog-entry-key-stats">
-                  <span><strong>Cost:</strong> 150 Money · 75 Wood · 25 Metal</span>
-                  <span><strong>Build time:</strong> 8 s</span>
-                  <span><strong>Requires:</strong> Humvee, listed resources, and open grid space</span>
+                  <span><strong>Cost</strong> $150, 75 wood, 25 metal</span>
+                  <span><strong>Build</strong> 8 s</span>
+                  <span><strong>Health</strong> 300 HP</span>
                 </span>
               </summary>
               <div class="catalog-entry-details">
-                <p>Accepts electronics deliveries and makes the stored resource available to the player.</p>
+                <p>Electronics pay for most vehicles, both research ranks and some building upgrades. Combine electronics with metal at the Factory to make components. Empty trucks load at the dock. Loaded trucks unload only matching cargo.</p>
                 <div class="catalog-entry-fields">
-                <div>
-                  <h3>Construction &amp; durability</h3>
-                  <dl>
-                    <div>
-                      <dt>Builder</dt>
-                      <dd>Humvee</dd>
-                    </div>
-                    <div>
-                      <dt>Health</dt>
-                      <dd>300</dd>
-                    </div>
-                    <div>
-                      <dt>Footprint</dt>
-                      <dd>3 × 1 grid cells</dd>
-                    </div>
-                  </dl>
-                </div>
-                <div>
-                  <h3>Production &amp; capacity</h3>
-                  <dl>
-                    <div>
-                      <dt>Produces</dt>
-                      <dd>None</dd>
-                    </div>
-                    <div>
-                      <dt>Stores</dt>
-                      <dd>Electronics</dd>
-                    </div>
-                    <div>
-                      <dt>Capacity</dt>
-                      <dd>1,000 Electronics</dd>
-                    </div>
-                  </dl>
-                </div>
+                  <div>
+                    <h3>Construction</h3>
+                    <dl>
+                      <div><dt>Humvee keys</dt><dd><kbd>Q</kbd> then <kbd>R</kbd> then <kbd>E</kbd></dd></div>
+                      <div><dt>Footprint</dt><dd>3 × 1 cells</dd></div>
+                      <div><dt>Vision</dt><dd>39 units</dd></div>
+                    </dl>
+                  </div>
+                  <div>
+                    <h3>Operation</h3>
+                    <dl>
+                      <div><dt>Rank 1</dt><dd>1,000 units</dd></div>
+                      <div><dt>Rank 2</dt><dd>2,000 units</dd></div>
+                      <div><dt>Sale per unit</dt><dd>$8 local, $16 contested</dd></div>
+                    </dl>
+                  </div>
+                  <div>
+                    <h3>Rank 2</h3>
+                    <dl>
+                      <div><dt>Requires</dt><dd><a href="#headquarters">Rank 2 HQ</a></dd></div>
+                      <div><dt>Upgrade</dt><dd>$200, 40 wood, 30 metal</dd></div>
+                      <div><dt>Time</dt><dd>6 s</dd></div>
+                    </dl>
+                  </div>
                 </div>
               </div>
             </details>
@@ -764,248 +492,230 @@
           </div>
 
           <div class="catalog-row">
-            <details class="catalog-entry" id="coal-warehouse">
+            <details class="catalog-entry" id="fuel-warehouse">
               <summary>
-                <span class="catalog-entry-name">Coal Warehouse</span>
-                <span class="catalog-entry-faction"><strong>Model only</strong> · Mineral storage</span>
+                <span class="catalog-entry-name">Fuel Warehouse</span>
+                <span class="catalog-entry-faction">Resource storage</span>
                 <span class="catalog-entry-key-stats">
-                  <span><strong>Model lot:</strong> 3 × 2 cells</span>
-                  <span><strong>Levels:</strong> 1 and 2</span>
+                  <span><strong>Cost</strong> $150, 75 wood, 25 metal</span>
+                  <span><strong>Build</strong> 8 s</span>
+                  <span><strong>Health</strong> 300 HP</span>
                 </span>
               </summary>
               <div class="catalog-entry-details">
-                <p>The two marked loading bays use the same resource sign as the <a href="models/resources.html#Coal">Coal site</a>. The site model shows the mine conveyor and stockpile.</p>
+                <p>Fuel can go directly to an airport or to the Factory for refining. Driving does not consume fuel. An empty Fuel Truck can load raw fuel here. Empty trucks load at the dock. Loaded trucks unload only matching cargo.</p>
                 <div class="catalog-entry-fields">
                   <div>
-                    <h3>Model details</h3>
+                    <h3>Construction</h3>
                     <dl>
-                      <div><dt>Factions</dt><dd>Player and Enemy</dd></div>
-                      <div><dt>Foundation</dt><dd>24.6 × 12.8 m</dd></div>
-                      <div><dt>Grid size</dt><dd>10 m per cell</dd></div>
+                      <div><dt>Humvee keys</dt><dd><kbd>Q</kbd> then <kbd>R</kbd> then <kbd>R</kbd></dd></div>
+                      <div><dt>Footprint</dt><dd>3 × 1 cells</dd></div>
+                      <div><dt>Vision</dt><dd>39 units</dd></div>
+                    </dl>
+                  </div>
+                  <div>
+                    <h3>Operation</h3>
+                    <dl>
+                      <div><dt>Rank 1</dt><dd>1,000 units</dd></div>
+                      <div><dt>Rank 2</dt><dd>2,000 units</dd></div>
+                      <div><dt>Sale per unit</dt><dd>$5 local, $10 contested</dd></div>
+                    </dl>
+                  </div>
+                  <div>
+                    <h3>Rank 2</h3>
+                    <dl>
+                      <div><dt>Requires</dt><dd><a href="#headquarters">Rank 2 HQ</a></dd></div>
+                      <div><dt>Upgrade</dt><dd>$200, 40 wood, 30 metal</dd></div>
+                      <div><dt>Time</dt><dd>6 s</dd></div>
                     </dl>
                   </div>
                 </div>
               </div>
             </details>
-            <a class="model-link" href="models/buildings.html#WarehouseCoal" aria-label="View Coal Warehouse in 3D">
-              <img loading="lazy" src="models/thumbs/coal-warehouse.webp" alt="" width="126" height="84" />
+            <a class="model-link" href="models/buildings.html#WarehouseFuel" aria-label="View Fuel Warehouse in 3D">
+              <img loading="lazy" src="models/thumbs/fuel-warehouse.webp" alt="" width="126" height="84" />
               View in 3D
             </a>
           </div>
 
           <div class="catalog-row">
-            <details class="catalog-entry" id="sulfur-warehouse">
+            <details class="catalog-entry" id="water-warehouse">
               <summary>
-                <span class="catalog-entry-name">Sulfur Warehouse</span>
-                <span class="catalog-entry-faction"><strong>Model only</strong> · Mineral storage</span>
+                <span class="catalog-entry-name">Water Warehouse</span>
+                <span class="catalog-entry-faction">Resource storage</span>
                 <span class="catalog-entry-key-stats">
-                  <span><strong>Model lot:</strong> 3 × 2 cells</span>
-                  <span><strong>Levels:</strong> 1 and 2</span>
+                  <span><strong>Cost</strong> $150, 75 wood, 25 metal</span>
+                  <span><strong>Build</strong> 8 s</span>
+                  <span><strong>Health</strong> 300 HP</span>
                 </span>
               </summary>
               <div class="catalog-entry-details">
-                <p>The two marked loading bays use the same resource sign as the <a href="models/resources.html#Sulfur">Sulfur site</a>. The site model shows the yellow deposits and collection bins.</p>
+                <p>Water can be sold directly or sent to the Factory for purification. Ten units of water make one crate of purified water. Empty trucks load at the dock. Loaded trucks unload only matching cargo.</p>
                 <div class="catalog-entry-fields">
                   <div>
-                    <h3>Model details</h3>
+                    <h3>Construction</h3>
                     <dl>
-                      <div><dt>Factions</dt><dd>Player and Enemy</dd></div>
-                      <div><dt>Foundation</dt><dd>24.6 × 12.8 m</dd></div>
-                      <div><dt>Grid size</dt><dd>10 m per cell</dd></div>
+                      <div><dt>Humvee keys</dt><dd><kbd>Q</kbd> then <kbd>R</kbd> then <kbd>A</kbd></dd></div>
+                      <div><dt>Footprint</dt><dd>3 × 1 cells</dd></div>
+                      <div><dt>Vision</dt><dd>39 units</dd></div>
+                    </dl>
+                  </div>
+                  <div>
+                    <h3>Operation</h3>
+                    <dl>
+                      <div><dt>Rank 1</dt><dd>1,000 units</dd></div>
+                      <div><dt>Rank 2</dt><dd>2,000 units</dd></div>
+                      <div><dt>Sale per unit</dt><dd>$1 local, $2 contested</dd></div>
+                    </dl>
+                  </div>
+                  <div>
+                    <h3>Rank 2</h3>
+                    <dl>
+                      <div><dt>Requires</dt><dd><a href="#headquarters">Rank 2 HQ</a></dd></div>
+                      <div><dt>Upgrade</dt><dd>$200, 40 wood, 30 metal</dd></div>
+                      <div><dt>Time</dt><dd>6 s</dd></div>
                     </dl>
                   </div>
                 </div>
               </div>
             </details>
-            <a class="model-link" href="models/buildings.html#WarehouseSulfur" aria-label="View Sulfur Warehouse in 3D">
-              <img loading="lazy" src="models/thumbs/sulfur-warehouse.webp" alt="" width="126" height="84" />
-              View in 3D
-            </a>
-          </div>
-
-          <details class="catalog-entry" id="road-segments">
-            <summary>
-              <span class="catalog-entry-name">Road Segments</span>
-              <span class="catalog-entry-faction">Player · Infrastructure</span>
-              <span class="catalog-entry-key-stats">
-                <span><strong>Cost:</strong> Free</span>
-                <span><strong>Build time:</strong> Instant when the builder is in range</span>
-                <span><strong>Requires:</strong> Heavy Duty Truck and open road grid space</span>
-              </span>
-            </summary>
-            <div class="catalog-entry-details">
-              <p>Place connected road pieces to lay out a route. The set includes two straight pieces, four curves, four T-junctions, and one crossing.</p>
-              <div class="catalog-entry-fields">
-              <div>
-                <h3>Placement</h3>
-                <dl>
-                  <div>
-                    <dt>Builder</dt>
-                    <dd>Heavy Duty Truck (HDT)</dd>
-                  </div>
-                  <div>
-                    <dt>Footprint</dt>
-                    <dd>1 road grid cell per piece</dd>
-                  </div>
-                </dl>
-              </div>
-              <div>
-                <h3>Gameplay</h3>
-                <dl>
-                  <div>
-                    <dt>Health</dt>
-                    <dd>Not applicable</dd>
-                  </div>
-                  <div>
-                    <dt>Production and storage</dt>
-                    <dd>None</dd>
-                  </div>
-                </dl>
-              </div>
-              </div>
-            </div>
-          </details>
-
-          <div class="catalog-row">
-            <details class="catalog-entry" id="small-airstrip">
-              <summary>
-                <span class="catalog-entry-name">Small Airstrip</span>
-                <span class="catalog-entry-faction"><strong>Local build</strong> · Local Airport · Neutral export site</span>
-                <span class="catalog-entry-key-stats">
-                  <span><strong>Payout:</strong> 50% of listed prices</span>
-                  <span><strong>Access:</strong> Both factions</span>
-                </span>
-              </summary>
-              <div class="catalog-entry-details">
-                <p>Trucks deliver raw materials or finished crates to the local airport. The two model levels show the airfield expanding from one hangar to two while the runway and helipad stay in place.</p>
-                <div class="catalog-entry-fields">
-                  <div>
-                    <h3>Trade</h3>
-                    <dl>
-                      <div><dt>Payment</dt><dd>Money goes to the faction that delivers the cargo.</dd></div>
-                      <div><dt>Placement</dt><dd>Map location</dd></div>
-                    </dl>
-                  </div>
-                  <div>
-                    <h3>Model details</h3>
-                    <dl>
-                      <div><dt>Lot</dt><dd>58 × 29 m</dd></div>
-                      <div><dt>Variants</dt><dd>Two levels per faction</dd></div>
-                    </dl>
-                  </div>
-                </div>
-              </div>
-            </details>
-            <a class="model-link" href="models/buildings.html#SmallAirstrip" aria-label="View Small Airstrip in 3D">
-              <img loading="lazy" src="models/thumbs/small-airstrip.webp" alt="" width="126" height="84" />
+            <a class="model-link" href="models/buildings.html#WarehouseWater" aria-label="View Water Warehouse in 3D">
+              <img loading="lazy" src="models/thumbs/water-warehouse.webp" alt="" width="126" height="84" />
               View in 3D
             </a>
           </div>
 
           <div class="catalog-row">
-            <details class="catalog-entry" id="large-airstrip">
+            <details class="catalog-entry" id="food-warehouse">
               <summary>
-                <span class="catalog-entry-name">Large Airstrip</span>
-                <span class="catalog-entry-faction"><strong>Local build</strong> · Contested Airport · Neutral export site</span>
+                <span class="catalog-entry-name">Food Warehouse</span>
+                <span class="catalog-entry-faction">Resource storage</span>
                 <span class="catalog-entry-key-stats">
-                  <span><strong>Payout:</strong> 100% of listed prices</span>
-                  <span><strong>Access:</strong> Both factions</span>
+                  <span><strong>Cost</strong> $150, 75 wood, 25 metal</span>
+                  <span><strong>Build</strong> 8 s</span>
+                  <span><strong>Health</strong> 300 HP</span>
                 </span>
               </summary>
               <div class="catalog-entry-details">
-                <p>Trucks deliver raw materials or finished crates to the contested airport. The two model levels show the airfield expanding from two hangars to three while the runway and helipad stay in place.</p>
+                <p>Food can be exported directly or sent to the Factory for packaging. Ten units of food make one crate of packaged food. Empty trucks load at the dock. Loaded trucks unload only matching cargo.</p>
                 <div class="catalog-entry-fields">
                   <div>
-                    <h3>Trade</h3>
+                    <h3>Construction</h3>
                     <dl>
-                      <div><dt>Payment</dt><dd>Money goes to the faction that delivers the cargo.</dd></div>
-                      <div><dt>Placement</dt><dd>Map location</dd></div>
+                      <div><dt>Humvee keys</dt><dd><kbd>Q</kbd> then <kbd>R</kbd> then <kbd>S</kbd></dd></div>
+                      <div><dt>Footprint</dt><dd>3 × 1 cells</dd></div>
+                      <div><dt>Vision</dt><dd>39 units</dd></div>
                     </dl>
                   </div>
                   <div>
-                    <h3>Model details</h3>
+                    <h3>Operation</h3>
                     <dl>
-                      <div><dt>Lot</dt><dd>108 × 48 m</dd></div>
-                      <div><dt>Variants</dt><dd>Two levels per faction</dd></div>
+                      <div><dt>Rank 1</dt><dd>1,000 units</dd></div>
+                      <div><dt>Rank 2</dt><dd>2,000 units</dd></div>
+                      <div><dt>Sale per unit</dt><dd>$2 local, $4 contested</dd></div>
+                    </dl>
+                  </div>
+                  <div>
+                    <h3>Rank 2</h3>
+                    <dl>
+                      <div><dt>Requires</dt><dd><a href="#headquarters">Rank 2 HQ</a></dd></div>
+                      <div><dt>Upgrade</dt><dd>$200, 40 wood, 30 metal</dd></div>
+                      <div><dt>Time</dt><dd>6 s</dd></div>
                     </dl>
                   </div>
                 </div>
               </div>
             </details>
-            <a class="model-link" href="models/buildings.html#LargeAirstrip" aria-label="View Large Airstrip in 3D">
-              <img loading="lazy" src="models/thumbs/large-airstrip.webp" alt="" width="126" height="84" />
+            <a class="model-link" href="models/buildings.html#WarehouseFood" aria-label="View Food Warehouse in 3D">
+              <img loading="lazy" src="models/thumbs/food-warehouse.webp" alt="" width="126" height="84" />
               View in 3D
             </a>
+          </div>
+
+          <div class="catalog-row text-row">
+            <details class="catalog-entry" id="road-segments">
+              <summary>
+                <span class="catalog-entry-name">Road Segments</span>
+                <span class="catalog-entry-faction">Infrastructure built by a Heavy Dump Truck</span>
+                <span class="catalog-entry-key-stats">
+                  <span><strong>Cost</strong> Free</span>
+                  <span><strong>Build</strong> Immediate on arrival</span>
+                  <span><strong>Shapes</strong> 11</span>
+                </span>
+              </summary>
+              <div class="catalog-entry-details">
+                <p>Select an <a href="#heavy-duty-truck">HDT</a> and choose a shape. Left-click to place a road or hold Shift to queue multiple sections. Roads do not increase movement speed or count as surviving buildings.</p>
+                <div class="catalog-entry-fields">
+                  <div>
+                    <h3>Straights and crossings</h3>
+                    <dl>
+                      <div><dt>F / V</dt><dd>North–south / east–west</dd></div>
+                      <div><dt>S</dt><dd>Four-way crossing</dd></div>
+                    </dl>
+                  </div>
+                  <div>
+                    <h3>Bends</h3>
+                    <dl>
+                      <div><dt>Q / E</dt><dd>Southeast / southwest</dd></div>
+                      <div><dt>Z / C</dt><dd>Northeast / northwest</dd></div>
+                    </dl>
+                  </div>
+                  <div>
+                    <h3>Three-way junctions</h3>
+                    <dl>
+                      <div><dt>W / X</dt><dd>Branch south / north</dd></div>
+                      <div><dt>A / D</dt><dd>Branch east / west</dd></div>
+                    </dl>
+                  </div>
+                </div>
+              </div>
+            </details>
           </div>
         </section>
 
         <section class="catalog-section" id="units" aria-labelledby="units-title">
           <h2 id="units-title">Units</h2>
+          <p class="catalog-hint">Use <kbd>R</kbd> to edit a route or patrol and Shift + right-click to add stops. Right-click a resource node to start a collection loop. Armed vehicles need a visible target within range. Press <kbd>S</kbd> to switch fire modes.</p>
+
           <div class="catalog-row">
             <details class="catalog-entry" id="humvee">
               <summary>
                 <span class="catalog-entry-name">Humvee</span>
-                <span class="catalog-entry-faction">Player · Light scout and builder</span>
+                <span class="catalog-entry-faction">Construction, scouting and light transport</span>
                 <span class="catalog-entry-key-stats">
-                  <span><strong>Cost:</strong> 150 Money · 25 Metal · 10 Electronics</span>
-                  <span><strong>Train time:</strong> 10 s</span>
-                  <span><strong>Requires:</strong> Headquarters, listed resources, and 2 free manpower</span>
+                  <span><strong>Cost</strong> $150, 25 metal at starting HQ</span>
+                  <span><strong>Time</strong> 2 s</span>
+                  <span><strong>Manpower</strong> 2</span>
                 </span>
               </summary>
               <div class="catalog-entry-details">
-                <p>The starter vehicle builds structures and scouts or defends the opening base.</p>
+                <p>Each faction starts with one Humvee. Humvees produced at a new HQ also cost 10 electronics. A Humvee can build all 12 structures, collect materials and defend the base.</p>
                 <div class="catalog-entry-fields">
-                <div>
-                  <h3>Production &amp; movement</h3>
-                  <dl>
-                    <div>
-                      <dt>Produced at</dt>
-                      <dd>Headquarters</dd>
-                    </div>
-                    <div>
-                      <dt>Manpower</dt>
-                      <dd>2</dd>
-                    </div>
-                    <div>
-                      <dt>Health</dt>
-                      <dd>110</dd>
-                    </div>
-                    <div>
-                      <dt>Move speed</dt>
-                      <dd>8 units/s</dd>
-                    </div>
-                  </dl>
-                </div>
-                <div>
-                  <h3>Combat</h3>
-                  <dl>
-                    <div>
-                      <dt>Damage</dt>
-                      <dd>18 per attack</dd>
-                    </div>
-                    <div>
-                      <dt>Attack interval</dt>
-                      <dd>1 s</dd>
-                    </div>
-                    <div>
-                      <dt>Range</dt>
-                      <dd>30 units</dd>
-                    </div>
-                  </dl>
-                </div>
-                <div>
-                  <h3>Abilities &amp; logistics</h3>
-                  <dl>
-                    <div>
-                      <dt>Role or ability</dt>
-                      <dd>Builds player structures within 7 units</dd>
-                    </div>
-                    <div>
-                      <dt>Cargo</dt>
-                      <dd>10 general resources</dd>
-                    </div>
-                  </dl>
-                </div>
+                  <div>
+                    <h3>Production</h3>
+                    <dl>
+                      <div><dt>Building</dt><dd><a href="#headquarters">Headquarters</a></dd></div>
+                      <div><dt>Queue key</dt><dd><kbd>Q</kbd></dd></div>
+                      <div><dt>Requires</dt><dd>Rank 1</dd></div>
+                    </dl>
+                  </div>
+                  <div>
+                    <h3>Vehicle</h3>
+                    <dl>
+                      <div><dt>Health</dt><dd>100 HP</dd></div>
+                      <div><dt>Speed</dt><dd>8 units/s</dd></div>
+                      <div><dt>Vision</dt><dd>60 units</dd></div>
+                    </dl>
+                  </div>
+                  <div>
+                    <h3>Field duties</h3>
+                    <dl>
+                      <div><dt>Build</dt><dd>Q, within 7 units</dd></div>
+                      <div><dt>Mixed cargo</dt><dd>10 / 13 / 15 units</dd></div>
+                      <div><dt>Damage</dt><dd>20 every 1 s</dd></div>
+                      <div><dt>Range</dt><dd>30 units</dd></div>
+                    </dl>
+                  </div>
                 </div>
               </div>
             </details>
@@ -1016,97 +726,95 @@
           </div>
 
           <div class="catalog-row">
-            <details class="catalog-entry" id="heavy-duty-truck">
+            <details class="catalog-entry" id="heavy-duty-truck" data-key="heavy duty truck">
               <summary>
-                <span class="catalog-entry-name">Heavy Duty Truck (HDT)</span>
-                <span class="catalog-entry-faction">Player · General logistics and roads</span>
+                <span class="catalog-entry-name">Heavy Dump Truck (HDT)</span>
+                <span class="catalog-entry-faction">Mixed cargo and road construction</span>
                 <span class="catalog-entry-key-stats">
-                  <span><strong>Cost:</strong> 225 Money · 55 Metal · 10 Electronics</span>
-                  <span><strong>Train time:</strong> 14 s</span>
-                  <span><strong>Requires:</strong> Maintenance, listed resources, and 3 free manpower</span>
+                  <span><strong>Cost</strong> $250, 60 metal, 10 electronics</span>
+                  <span><strong>Time</strong> 4 s</span>
+                  <span><strong>Manpower</strong> 3</span>
                 </span>
               </summary>
               <div class="catalog-entry-details">
-                <p>Transports general resources and places road pieces.</p>
+                <p>The HDT carries five times the base load of a Humvee. Select one HDT to build <a href="#road-segments">road sections</a>. Hold Shift while placing roads to queue consecutive sections.</p>
                 <div class="catalog-entry-fields">
-                <div>
-                  <h3>Production &amp; movement</h3>
-                  <dl>
-                    <div>
-                      <dt>Produced at</dt>
-                      <dd>Maintenance</dd>
-                    </div>
-                    <div>
-                      <dt>Manpower</dt>
-                      <dd>3</dd>
-                    </div>
-                    <div>
-                      <dt>Health</dt>
-                      <dd>150</dd>
-                    </div>
-                    <div>
-                      <dt>Move speed</dt>
-                      <dd>6.5 units/s</dd>
-                    </div>
-                  </dl>
-                </div>
-                <div>
-                  <h3>Combat</h3>
-                  <dl>
-                    <div>
-                      <dt>Attack</dt>
-                      <dd>None</dd>
-                    </div>
-                  </dl>
-                </div>
-                <div>
-                  <h3>Abilities &amp; logistics</h3>
-                  <dl>
-                    <div>
-                      <dt>Role or ability</dt>
-                      <dd>Resource transport and road placement</dd>
-                    </div>
-                    <div>
-                      <dt>Cargo</dt>
-                      <dd>50 general resources</dd>
-                    </div>
-                  </dl>
-                </div>
+                  <div>
+                    <h3>Production</h3>
+                    <dl>
+                      <div><dt>Building</dt><dd><a href="#maintenance">Maintenance</a></dd></div>
+                      <div><dt>Queue key</dt><dd><kbd>Q</kbd></dd></div>
+                      <div><dt>Requires</dt><dd>Rank 1</dd></div>
+                    </dl>
+                  </div>
+                  <div>
+                    <h3>Vehicle</h3>
+                    <dl>
+                      <div><dt>Health</dt><dd>100 HP</dd></div>
+                      <div><dt>Speed</dt><dd>8 units/s</dd></div>
+                      <div><dt>Vision</dt><dd>40 units</dd></div>
+                    </dl>
+                  </div>
+                  <div>
+                    <h3>Cargo and roads</h3>
+                    <dl>
+                      <div><dt>Base load</dt><dd>50 units</dd></div>
+                      <div><dt>Logistics I / II</dt><dd>63 / 75 units</dd></div>
+                      <div><dt>Road pieces</dt><dd>2 straights, 4 bends, 4 T-junctions and 1 intersection</dd></div>
+                    </dl>
+                  </div>
                 </div>
               </div>
             </details>
-            <a class="model-link" href="models/units.html#HDT" aria-label="View Heavy Duty Truck (HDT) in 3D">
+            <a class="model-link" href="models/units.html#HDT" aria-label="View Heavy Dump Truck (HDT) in 3D">
               <img loading="lazy" src="models/thumbs/heavy-duty-truck.webp" alt="" width="126" height="84" />
               View in 3D
             </a>
           </div>
 
           <div class="catalog-row">
-            <details class="catalog-entry" id="cargo-truck">
+            <details class="catalog-entry" id="fuel-truck">
               <summary>
-                <span class="catalog-entry-name">Cargo Truck</span>
-                <span class="catalog-entry-faction"><strong>Model only</strong> · Heavy Truck · Covered transport</span>
+                <span class="catalog-entry-name">Fuel Truck</span>
+                <span class="catalog-entry-faction">Raw fuel transport</span>
                 <span class="catalog-entry-key-stats">
-                  <span><strong>Body:</strong> Canvas-covered cargo bed</span>
-                  <span><strong>Versions:</strong> RTS and close-up</span>
+                  <span><strong>Cost</strong> $200, 40 metal</span>
+                  <span><strong>Time</strong> 4 s</span>
+                  <span><strong>Manpower</strong> 3</span>
                 </span>
               </summary>
               <div class="catalog-entry-details">
-                <p>The covered Cargo Truck and the open-bed <a href="#heavy-duty-truck">Heavy Duty Truck</a> are separate models.</p>
+                <p>The Fuel Truck carries raw fuel between collection sites, warehouses, factories and airports. Use a mixed-cargo vehicle to collect refined fuel crates.</p>
                 <div class="catalog-entry-fields">
                   <div>
-                    <h3>Model dimensions</h3>
+                    <h3>Production</h3>
                     <dl>
-                      <div><dt>Width</dt><dd>3.13 m</dd></div>
-                      <div><dt>Length</dt><dd>8.24 m</dd></div>
-                      <div><dt>Height</dt><dd>3.39 m</dd></div>
+                      <div><dt>Building</dt><dd><a href="#heavy-truck-production-depot">Heavy Truck Depot</a></dd></div>
+                      <div><dt>Queue key</dt><dd><kbd>Q</kbd></dd></div>
+                      <div><dt>Requires</dt><dd>Rank 1</dd></div>
+                    </dl>
+                  </div>
+                  <div>
+                    <h3>Vehicle</h3>
+                    <dl>
+                      <div><dt>Health</dt><dd>100 HP</dd></div>
+                      <div><dt>Speed</dt><dd>8 units/s</dd></div>
+                      <div><dt>Vision</dt><dd>40 units</dd></div>
+                    </dl>
+                  </div>
+                  <div>
+                    <h3>Fuel capacity</h3>
+                    <dl>
+                      <div><dt>Base</dt><dd>100 units</dd></div>
+                      <div><dt>Logistics I</dt><dd>125 units</dd></div>
+                      <div><dt>Logistics II</dt><dd>150 units</dd></div>
                     </dl>
                   </div>
                 </div>
               </div>
             </details>
-            <a class="model-link" href="models/units.html#HeavyTruck" aria-label="View Cargo Truck in 3D">
-              <img loading="lazy" src="models/thumbs/cargo-truck.webp" alt="" width="126" height="84" />
+            <a class="model-link" href="models/units.html#FuelTruck" aria-label="View Fuel Truck in 3D">
+              <img loading="lazy" src="models/thumbs/fuel-truck.webp" alt="" width="126" height="84" />
               View in 3D
             </a>
           </div>
@@ -1115,35 +823,38 @@
             <details class="catalog-entry" id="pls-container-truck">
               <summary>
                 <span class="catalog-entry-name">PLS Container Truck</span>
-                <span class="catalog-entry-faction"><strong>Local build</strong> · Player · Container transport</span>
+                <span class="catalog-entry-faction">High-capacity mixed cargo</span>
                 <span class="catalog-entry-key-stats">
-                  <span><strong>Cost:</strong> 350 Money · 65 Metal · 10 Electronics</span>
-                  <span><strong>Train time:</strong> 6 s</span>
-                  <span><strong>Requires:</strong> Rank 2 Headquarters, Rank 2 Heavy Truck Production Depot, and 3 free manpower</span>
+                  <span><strong>Cost</strong> $350, 65 metal, 10 electronics</span>
+                  <span><strong>Time</strong> 6 s</span>
+                  <span><strong>Manpower</strong> 3</span>
                 </span>
               </summary>
               <div class="catalog-entry-details">
-                <p>Moves mixed cargo between collection sites, warehouses, factories, and airports. The 3D viewer shows the truck with or without its container.</p>
+                <p>The PLS carries mixed loads and finished goods. A stop at a Wood Warehouse unloads wood and leaves metal on board. A blocked exit can delay the truck after production finishes.</p>
                 <div class="catalog-entry-fields">
                   <div>
                     <h3>Production</h3>
                     <dl>
-                      <div><dt>Produced at</dt><dd>Rank 2 Heavy Truck Production Depot</dd></div>
-                      <div><dt>Manpower</dt><dd>3</dd></div>
+                      <div><dt>Building</dt><dd><a href="#heavy-truck-production-depot">Heavy Truck Depot</a></dd></div>
+                      <div><dt>Queue key</dt><dd><kbd>E</kbd></dd></div>
+                      <div><dt>Requires</dt><dd>HQ II and Depot II</dd></div>
                     </dl>
                   </div>
                   <div>
                     <h3>Vehicle</h3>
                     <dl>
-                      <div><dt>Health</dt><dd>160</dd></div>
-                      <div><dt>Move speed</dt><dd>8 units/s</dd></div>
+                      <div><dt>Health</dt><dd>160 HP</dd></div>
+                      <div><dt>Speed</dt><dd>8 units/s</dd></div>
+                      <div><dt>Vision</dt><dd>40 units</dd></div>
                     </dl>
                   </div>
                   <div>
-                    <h3>Container transport</h3>
+                    <h3>Cargo capacity</h3>
                     <dl>
-                      <div><dt>Cargo</dt><dd>100 units of mixed cargo</dd></div>
-                      <div><dt>Also requires</dt><dd>Rank 2 Headquarters</dd></div>
+                      <div><dt>Base</dt><dd>100 units</dd></div>
+                      <div><dt>Logistics I</dt><dd>125 units</dd></div>
+                      <div><dt>Logistics II</dt><dd>150 units</dd></div>
                     </dl>
                   </div>
                 </div>
@@ -1156,104 +867,41 @@
           </div>
 
           <div class="catalog-row">
-            <details class="catalog-entry" id="fuel-truck">
-              <summary>
-                <span class="catalog-entry-name">Fuel Truck</span>
-                <span class="catalog-entry-faction">Player · Specialist fuel logistics</span>
-                <span class="catalog-entry-key-stats">
-                  <span><strong>Cost:</strong> 200 Money · 40 Metal · 10 Electronics</span>
-                  <span><strong>Train time:</strong> 12 s</span>
-                  <span><strong>Requires:</strong> Heavy Truck Production Depot, listed resources, and 3 free manpower</span>
-                </span>
-              </summary>
-              <div class="catalog-entry-details">
-                <p>Moves fuel from resource nodes to storage.</p>
-                <div class="catalog-entry-fields">
-                <div>
-                  <h3>Production &amp; movement</h3>
-                  <dl>
-                    <div>
-                      <dt>Produced at</dt>
-                      <dd>Heavy Truck Production Depot</dd>
-                    </div>
-                    <div>
-                      <dt>Manpower</dt>
-                      <dd>3</dd>
-                    </div>
-                    <div>
-                      <dt>Health</dt>
-                      <dd>125</dd>
-                    </div>
-                    <div>
-                      <dt>Move speed</dt>
-                      <dd>7 units/s</dd>
-                    </div>
-                  </dl>
-                </div>
-                <div>
-                  <h3>Combat</h3>
-                  <dl>
-                    <div>
-                      <dt>Attack</dt>
-                      <dd>None</dd>
-                    </div>
-                  </dl>
-                </div>
-                <div>
-                  <h3>Abilities &amp; logistics</h3>
-                  <dl>
-                    <div>
-                      <dt>Role or ability</dt>
-                      <dd>Transfers fuel only</dd>
-                    </div>
-                    <div>
-                      <dt>Cargo</dt>
-                      <dd>100 fuel</dd>
-                    </div>
-                  </dl>
-                </div>
-                </div>
-              </div>
-            </details>
-            <a class="model-link" href="models/units.html#FuelTruck" aria-label="View Fuel Truck in 3D">
-              <img loading="lazy" src="models/thumbs/fuel-truck.webp" alt="" width="126" height="84" />
-              View in 3D
-            </a>
-          </div>
-
-          <div class="catalog-row">
             <details class="catalog-entry" id="wrecker">
               <summary>
                 <span class="catalog-entry-name">Wrecker</span>
-                <span class="catalog-entry-faction"><strong>Local build</strong> · Player · Field repairs</span>
+                <span class="catalog-entry-faction">Mobile repair vehicle</span>
                 <span class="catalog-entry-key-stats">
-                  <span><strong>Cost:</strong> 350 Money · 70 Metal · 10 Electronics</span>
-                  <span><strong>Train time:</strong> 6 s</span>
-                  <span><strong>Requires:</strong> Maintenance and 2 free manpower</span>
+                  <span><strong>Cost</strong> $350, 70 metal, 10 electronics</span>
+                  <span><strong>Time</strong> 6 s</span>
+                  <span><strong>Manpower</strong> 2</span>
                 </span>
               </summary>
               <div class="catalog-entry-details">
-                <p>Park near a damaged friendly vehicle or building for automatic repairs. Repairs pause while the Wrecker moves.</p>
+                <p>Park near a damaged friendly vehicle or building. The Wrecker repairs one other object at a time, starting with the lowest percentage of health remaining. Repairs stop when the Wrecker moves and cost no supplies.</p>
                 <div class="catalog-entry-fields">
                   <div>
                     <h3>Production</h3>
                     <dl>
-                      <div><dt>Produced at</dt><dd>Maintenance</dd></div>
-                      <div><dt>Manpower</dt><dd>2</dd></div>
+                      <div><dt>Building</dt><dd><a href="#maintenance">Maintenance</a></dd></div>
+                      <div><dt>Queue key</dt><dd><kbd>W</kbd></dd></div>
+                      <div><dt>Requires</dt><dd>Rank 1</dd></div>
                     </dl>
                   </div>
                   <div>
                     <h3>Vehicle</h3>
                     <dl>
-                      <div><dt>Health</dt><dd>180</dd></div>
-                      <div><dt>Move speed</dt><dd>8 units/s</dd></div>
+                      <div><dt>Health</dt><dd>180 HP</dd></div>
+                      <div><dt>Speed</dt><dd>8 units/s</dd></div>
+                      <div><dt>Vision</dt><dd>40 units</dd></div>
                     </dl>
                   </div>
                   <div>
-                    <h3>Field repairs</h3>
+                    <h3>Repairs</h3>
                     <dl>
                       <div><dt>Radius</dt><dd>18 units</dd></div>
-                      <div><dt>Repair rate</dt><dd>8 health/s</dd></div>
+                      <div><dt>Rate</dt><dd>8 HP/s</dd></div>
+                      <div><dt>Toggle</dt><dd>D</dd></div>
                     </dl>
                   </div>
                 </div>
@@ -1269,35 +917,38 @@
             <details class="catalog-entry" id="recon-drone">
               <summary>
                 <span class="catalog-entry-name">Recon Drone</span>
-                <span class="catalog-entry-faction"><strong>Local build</strong> · Player · Aerial scouting</span>
+                <span class="catalog-entry-faction">Aerial reconnaissance</span>
                 <span class="catalog-entry-key-stats">
-                  <span><strong>Cost:</strong> 175 Money · 15 Metal · 10 Electronics</span>
-                  <span><strong>Train time:</strong> 4 s</span>
-                  <span><strong>Requires:</strong> Rank 2 Headquarters and 1 free manpower</span>
+                  <span><strong>Cost</strong> $175, 15 metal, 10 electronics</span>
+                  <span><strong>Time</strong> 4 s</span>
+                  <span><strong>Manpower</strong> 1</span>
                 </span>
               </summary>
               <div class="catalog-entry-details">
-                <p>An unarmed quadcopter follows waypoints and can repeat a patrol route. Its landing skids fit the pad on the <a href="#drone-signal">Drone / Signal</a> model.</p>
+                <p>The unarmed drone can cross rivers and ridges without using roads or bridges. It reveals contacts to the entire faction. A contact disappears when it leaves the vision of every friendly unit and building.</p>
                 <div class="catalog-entry-fields">
                   <div>
                     <h3>Production</h3>
                     <dl>
-                      <div><dt>Produced at</dt><dd>Rank 2 Headquarters</dd></div>
-                      <div><dt>Manpower</dt><dd>1</dd></div>
+                      <div><dt>Building</dt><dd><a href="#headquarters">Headquarters</a></dd></div>
+                      <div><dt>Queue key</dt><dd><kbd>W</kbd></dd></div>
+                      <div><dt>Requires</dt><dd>HQ II</dd></div>
                     </dl>
                   </div>
                   <div>
                     <h3>Vehicle</h3>
                     <dl>
-                      <div><dt>Health</dt><dd>45</dd></div>
-                      <div><dt>Move speed</dt><dd>18 units/s</dd></div>
+                      <div><dt>Health</dt><dd>45 HP</dd></div>
+                      <div><dt>Speed</dt><dd>18 units/s</dd></div>
+                      <div><dt>Vision</dt><dd>100 units</dd></div>
                     </dl>
                   </div>
                   <div>
-                    <h3>Aerial scouting</h3>
+                    <h3>Reconnaissance</h3>
                     <dl>
-                      <div><dt>Movement</dt><dd>Flight</dd></div>
-                      <div><dt>Orders</dt><dd>Waypoints and repeat patrols</dd></div>
+                      <div><dt>Travel</dt><dd>Flight</dd></div>
+                      <div><dt>Route</dt><dd>R for patrol</dd></div>
+                      <div><dt>OP Drone</dt><dd>Dev Commands only</dd></div>
                     </dl>
                   </div>
                 </div>
@@ -1313,67 +964,40 @@
             <details class="catalog-entry" id="battle-tank">
               <summary>
                 <span class="catalog-entry-name">Battle Tank</span>
-                <span class="catalog-entry-faction">Player · Direct combat</span>
+                <span class="catalog-entry-faction">Direct combat</span>
                 <span class="catalog-entry-key-stats">
-                  <span><strong>Cost:</strong> 600 Money · 180 Metal · 40 Electronics</span>
-                  <span><strong>Train time:</strong> 25 s</span>
-                  <span><strong>Requires:</strong> Tracked Vehicle Production, listed resources, and 4 free manpower</span>
+                  <span><strong>Cost</strong> $600, 180 metal, 40 electronics</span>
+                  <span><strong>Time</strong> 8 s</span>
+                  <span><strong>Manpower</strong> 4</span>
                 </span>
               </summary>
               <div class="catalog-entry-details">
-                <p>The most durable frontline vehicle. It uses direct fire to fight at close to medium range.</p>
+                <p>Tracked Vehicle Production can field Battle Tanks at Rank 1. The tank can see beyond its own attack range and shares those contacts with friendly vehicles.</p>
                 <div class="catalog-entry-fields">
-                <div>
-                  <h3>Production &amp; movement</h3>
-                  <dl>
-                    <div>
-                      <dt>Produced at</dt>
-                      <dd>Tracked Vehicle Production</dd>
-                    </div>
-                    <div>
-                      <dt>Manpower</dt>
-                      <dd>4</dd>
-                    </div>
-                    <div>
-                      <dt>Health</dt>
-                      <dd>320</dd>
-                    </div>
-                    <div>
-                      <dt>Move speed</dt>
-                      <dd>5 units/s</dd>
-                    </div>
-                  </dl>
-                </div>
-                <div>
-                  <h3>Combat</h3>
-                  <dl>
-                    <div>
-                      <dt>Damage</dt>
-                      <dd>75 per attack</dd>
-                    </div>
-                    <div>
-                      <dt>Attack interval</dt>
-                      <dd>2.5 s</dd>
-                    </div>
-                    <div>
-                      <dt>Range</dt>
-                      <dd>35 units</dd>
-                    </div>
-                  </dl>
-                </div>
-                <div>
-                  <h3>Abilities &amp; logistics</h3>
-                  <dl>
-                    <div>
-                      <dt>Role or ability</dt>
-                      <dd>Direct fire</dd>
-                    </div>
-                    <div>
-                      <dt>Cargo</dt>
-                      <dd>None</dd>
-                    </div>
-                  </dl>
-                </div>
+                  <div>
+                    <h3>Production</h3>
+                    <dl>
+                      <div><dt>Building</dt><dd><a href="#tracked-vehicle-production">Tracked plant</a></dd></div>
+                      <div><dt>Queue key</dt><dd><kbd>Q</kbd></dd></div>
+                      <div><dt>Requires</dt><dd>Rank 1</dd></div>
+                    </dl>
+                  </div>
+                  <div>
+                    <h3>Vehicle</h3>
+                    <dl>
+                      <div><dt>Health</dt><dd>300 HP</dd></div>
+                      <div><dt>Speed</dt><dd>5 units/s</dd></div>
+                      <div><dt>Vision</dt><dd>56 units</dd></div>
+                    </dl>
+                  </div>
+                  <div>
+                    <h3>Combat</h3>
+                    <dl>
+                      <div><dt>Damage</dt><dd>75 per hit</dd></div>
+                      <div><dt>Interval</dt><dd>2.5 s</dd></div>
+                      <div><dt>Range</dt><dd>35 units</dd></div>
+                    </dl>
+                  </div>
                 </div>
               </div>
             </details>
@@ -1387,75 +1011,42 @@
             <details class="catalog-entry" id="himars">
               <summary>
                 <span class="catalog-entry-name">HIMARS</span>
-                <span class="catalog-entry-faction">Player · Wheeled rocket artillery</span>
+                <span class="catalog-entry-faction">Wheeled artillery</span>
                 <span class="catalog-entry-key-stats">
-                  <span><strong>Cost:</strong> 650 Money · 150 Metal · 75 Electronics</span>
-                  <span><strong>Train time:</strong> 30 s</span>
-                  <span><strong>Requires:</strong> Heavy Truck Production Depot, listed resources, and 4 free manpower</span>
+                  <span><strong>Cost</strong> $650, 140 metal, 75 electronics</span>
+                  <span><strong>Time</strong> 8 s</span>
+                  <span><strong>Manpower</strong> 3</span>
                 </span>
               </summary>
               <div class="catalog-entry-details">
-                <p>Fires a volley of six rockets at targets outside its minimum range.</p>
+                <p>The depot produces HIMARS at Rank 1. Friendly scouts can reveal targets beyond the vehicle’s own sight radius.</p>
                 <div class="catalog-entry-fields">
-                <div>
-                  <h3>Production &amp; movement</h3>
-                  <dl>
-                    <div>
-                      <dt>Produced at</dt>
-                      <dd>Heavy Truck Production Depot</dd>
-                    </div>
-                    <div>
-                      <dt>Manpower</dt>
-                      <dd>4</dd>
-                    </div>
-                    <div>
-                      <dt>Health</dt>
-                      <dd>155</dd>
-                    </div>
-                    <div>
-                      <dt>Move speed</dt>
-                      <dd>5.5 units/s</dd>
-                    </div>
-                  </dl>
-                </div>
-                <div>
-                  <h3>Combat</h3>
-                  <dl>
-                    <div>
-                      <dt>Damage</dt>
-                      <dd>28 per rocket</dd>
-                    </div>
-                    <div>
-                      <dt>Salvo</dt>
-                      <dd>6 rockets, 0.25 s apart</dd>
-                    </div>
-                    <div>
-                      <dt>Salvo interval</dt>
-                      <dd>12 s</dd>
-                    </div>
-                    <div>
-                      <dt>Range</dt>
-                      <dd>30–100 units</dd>
-                    </div>
-                    <div>
-                      <dt>Splash radius</dt>
-                      <dd>5 units</dd>
-                    </div>
-                  </dl>
-                </div>
-                <div>
-                  <h3>Abilities &amp; logistics</h3>
-                  <dl>
-                    <div>
-                      <dt>Role or ability</dt>
-                      <dd>Area damage from an indirect fire salvo</dd>
-                    </div>
-                    <div>
-                      <dt>Cargo</dt>
-                      <dd>None</dd>
-                    </div>
-                  </dl>
-                </div>
+                  <div>
+                    <h3>Production</h3>
+                    <dl>
+                      <div><dt>Building</dt><dd><a href="#heavy-truck-production-depot">Heavy Truck Depot</a></dd></div>
+                      <div><dt>Queue key</dt><dd><kbd>W</kbd></dd></div>
+                      <div><dt>Requires</dt><dd>Rank 1</dd></div>
+                    </dl>
+                  </div>
+                  <div>
+                    <h3>Vehicle</h3>
+                    <dl>
+                      <div><dt>Health</dt><dd>300 HP</dd></div>
+                      <div><dt>Speed</dt><dd>5 units/s</dd></div>
+                      <div><dt>Vision</dt><dd>44 units</dd></div>
+                    </dl>
+                  </div>
+                  <div>
+                    <h3>Combat</h3>
+                    <dl>
+                      <div><dt>Range</dt><dd>30–100 units</dd></div>
+                      <div><dt>Damage</dt><dd>100 per impact</dd></div>
+                      <div><dt>Salvo</dt><dd>6 shots, 0.25 s apart</dd></div>
+                      <div><dt>Interval</dt><dd>8 s</dd></div>
+                      <div><dt>Area radius</dt><dd>5 units</dd></div>
+                    </dl>
+                  </div>
                 </div>
               </div>
             </details>
@@ -1469,71 +1060,41 @@
             <details class="catalog-entry" id="tracked-artillery">
               <summary>
                 <span class="catalog-entry-name">Tracked Artillery</span>
-                <span class="catalog-entry-faction">Player · Long-range indirect fire</span>
+                <span class="catalog-entry-faction">Long-range support</span>
                 <span class="catalog-entry-key-stats">
-                  <span><strong>Cost:</strong> 1,000 Money · 300 Metal · 175 Electronics</span>
-                  <span><strong>Train time:</strong> 40 s</span>
-                  <span><strong>Requires:</strong> Tracked Vehicle Production, listed resources, and 5 free manpower</span>
+                  <span><strong>Cost</strong> $900, 220 metal, 100 electronics</span>
+                  <span><strong>Time</strong> 10 s</span>
+                  <span><strong>Manpower</strong> 4</span>
                 </span>
               </summary>
               <div class="catalog-entry-details">
-                <p>Fires a single heavy projectile with a wide area of effect.</p>
+                <p>The vehicle’s minimum range exceeds its sight radius. A friendly scout, vehicle or building must keep the target visible for a new attack.</p>
                 <div class="catalog-entry-fields">
-                <div>
-                  <h3>Production &amp; movement</h3>
-                  <dl>
-                    <div>
-                      <dt>Produced at</dt>
-                      <dd>Tracked Vehicle Production</dd>
-                    </div>
-                    <div>
-                      <dt>Manpower</dt>
-                      <dd>5</dd>
-                    </div>
-                    <div>
-                      <dt>Health</dt>
-                      <dd>175</dd>
-                    </div>
-                    <div>
-                      <dt>Move speed</dt>
-                      <dd>4 units/s</dd>
-                    </div>
-                  </dl>
-                </div>
-                <div>
-                  <h3>Combat</h3>
-                  <dl>
-                    <div>
-                      <dt>Damage</dt>
-                      <dd>150 per shot</dd>
-                    </div>
-                    <div>
-                      <dt>Attack interval</dt>
-                      <dd>12 s</dd>
-                    </div>
-                    <div>
-                      <dt>Range</dt>
-                      <dd>65–150 units</dd>
-                    </div>
-                    <div>
-                      <dt>Splash radius</dt>
-                      <dd>10 units</dd>
-                    </div>
-                  </dl>
-                </div>
-                <div>
-                  <h3>Abilities &amp; logistics</h3>
-                  <dl>
-                    <div>
-                      <dt>Role or ability</dt>
-                      <dd>Long-range area damage</dd>
-                    </div>
-                    <div>
-                      <dt>Cargo</dt>
-                      <dd>None</dd>
-                    </div>
-                  </dl>
-                </div>
+                  <div>
+                    <h3>Production</h3>
+                    <dl>
+                      <div><dt>Building</dt><dd><a href="#tracked-vehicle-production">Tracked plant</a></dd></div>
+                      <div><dt>Queue key</dt><dd><kbd>W</kbd></dd></div>
+                      <div><dt>Requires</dt><dd>HQ II and plant II</dd></div>
+                    </dl>
+                  </div>
+                  <div>
+                    <h3>Vehicle</h3>
+                    <dl>
+                      <div><dt>Health</dt><dd>300 HP</dd></div>
+                      <div><dt>Speed</dt><dd>5 units/s</dd></div>
+                      <div><dt>Vision</dt><dd>44 units</dd></div>
+                    </dl>
+                  </div>
+                  <div>
+                    <h3>Combat</h3>
+                    <dl>
+                      <div><dt>Range</dt><dd>100–200 units</dd></div>
+                      <div><dt>Damage</dt><dd>150 per impact</dd></div>
+                      <div><dt>Interval</dt><dd>10 s</dd></div>
+                      <div><dt>Area radius</dt><dd>10 units</dd></div>
+                    </dl>
+                  </div>
                 </div>
               </div>
             </details>
@@ -1542,12 +1103,241 @@
               View in 3D
             </a>
           </div>
+
+        </section>
+
+        <section class="catalog-section" id="airports" aria-labelledby="airports-title">
+          <h2 id="airports-title">Airports</h2>
+          <p class="catalog-hint">Both factions can use all three airports on each map. Right-click the building or dock with a loaded vehicle. The airport removes the cargo and pays the vehicle’s owner. These neutral sites do not count toward victory.</p>
+
+          <div class="catalog-row">
+            <details class="catalog-entry" id="small-airstrip">
+              <summary>
+                <span class="catalog-entry-name">Small Airstrip</span>
+                <span class="catalog-entry-faction">Neutral local airport</span>
+                <span class="catalog-entry-key-stats">
+                  <span><strong>Payment</strong> 50% of full value</span>
+                  <span><strong>Sites</strong> 2 per map</span>
+                </span>
+              </summary>
+              <div class="catalog-entry-details">
+                <p>The local strips offer a shorter trip for nearby producers. Ten metal sell for $40. A crate of steel made from the same load sells for $65.</p>
+                <div class="catalog-entry-fields">
+                  <div>
+                    <h3>Local strips</h3>
+                    <dl>
+                      <div><dt>Torbia</dt><dd>North and south</dd></div>
+                      <div><dt>Atropia</dt><dd>West and east</dd></div>
+                    </dl>
+                  </div>
+                  <div>
+                    <h3>Export prices</h3>
+                    <dl>
+                      <div><dt>Raw goods</dt><dd>Per unit</dd></div>
+                      <div><dt>Factory goods</dt><dd>Per crate</dd></div>
+                    </dl>
+                  </div>
+                </div>
+              </div>
+            </details>
+            <a class="model-link" href="models/buildings.html#SmallAirstrip" aria-label="View Small Airstrip in 3D">
+              <img loading="lazy" src="models/thumbs/small-airstrip.webp" alt="" width="126" height="84" />
+              View in 3D
+            </a>
+          </div>
+
+          <div class="catalog-row">
+            <details class="catalog-entry" id="large-airstrip">
+              <summary>
+                <span class="catalog-entry-name">Large Airstrip</span>
+                <span class="catalog-entry-faction">Neutral contested airport</span>
+                <span class="catalog-entry-key-stats">
+                  <span><strong>Payment</strong> 100% of full value</span>
+                  <span><strong>Sites</strong> 1 per map</span>
+                </span>
+              </summary>
+              <div class="catalog-entry-details">
+                <p>Both factions share the central airport. Ten metal sell for $80. A crate of processed steel sells for $130. See the <a href="#factory">Factory</a> for all finished product prices.</p>
+                <div class="catalog-entry-fields">
+                  <div>
+                    <h3>Contested sites</h3>
+                    <dl>
+                      <div><dt>Torbia</dt><dd><a href="torbia.html">Isla Verde Airport</a></dd></div>
+                      <div><dt>Atropia</dt><dd><a href="atropia.html">Qaya Airport</a></dd></div>
+                    </dl>
+                  </div>
+                </div>
+                <div class="price-table" role="region" tabindex="0" aria-label="Raw materials by sale price per unit">
+                  <table>
+                    <caption>Raw materials by sale price per unit</caption>
+                    <thead><tr><th scope="col">Material</th><th scope="col">Local strip</th><th scope="col">Contested airport</th></tr></thead>
+                    <tbody>
+                      <tr><th scope="row">Wood</th><td>$3</td><td>$6</td></tr>
+                      <tr><th scope="row">Metal</th><td>$4</td><td>$8</td></tr>
+                      <tr><th scope="row">Electronics</th><td>$8</td><td>$16</td></tr>
+                      <tr><th scope="row">Fuel</th><td>$5</td><td>$10</td></tr>
+                      <tr><th scope="row">Water</th><td>$1</td><td>$2</td></tr>
+                      <tr><th scope="row">Food</th><td>$2</td><td>$4</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </details>
+            <a class="model-link" href="models/buildings.html#LargeAirstrip" aria-label="View Large Airstrip in 3D">
+              <img loading="lazy" src="models/thumbs/large-airstrip.webp" alt="" width="126" height="84" />
+              View in 3D
+            </a>
+          </div>
+
+        </section>
+
+        <section class="catalog-section" id="upgrades" aria-labelledby="upgrades-title">
+          <h2 id="upgrades-title">Upgrades</h2>
+          <p class="catalog-hint">Building ranks apply to individual structures. See the <a href="#buildings">building entries</a> for Rank 2 costs. Vehicle research in Upgrades.exe applies to every eligible vehicle in the faction, including future production.</p>
+
+          <div class="catalog-info">
+            <h3>Research at Headquarters II</h3>
+            <p>Research one project at a time. A faction that loses its last Rank 2 HQ keeps completed research. Active research and other building upgrades resume when a Rank 2 HQ returns. New advanced vehicle orders must wait.</p>
+            <p>Completing all eight projects takes 80 seconds of research and costs $3,600, 600 metal and 180 electronics, excluding the HQ upgrade.</p>
+          </div>
+
+          <div class="catalog-row text-row">
+            <details class="catalog-entry" id="armor" data-key="tablet Upgrades.exe research headquarters hq ii">
+              <summary>
+                <span class="catalog-entry-name">Armor</span>
+                <span class="catalog-entry-faction">Maximum vehicle health</span>
+                <span class="catalog-entry-key-stats">
+                  <span><strong>Rank 1</strong> +10%</span>
+                  <span><strong>Rank 2</strong> +20% total</span>
+                </span>
+              </summary>
+              <div class="catalog-entry-details">
+                <p>A Battle Tank starts with 300 HP. Armor I increases its maximum to 330 HP and Armor II to 360 HP. A damaged vehicle keeps the same percentage of health.</p>
+                <div class="catalog-entry-fields">
+                  <div>
+                    <h3>First purchase</h3>
+                    <dl>
+                      <div><dt>Cost</dt><dd>$300, 50 metal, 15 electronics</dd></div>
+                      <div><dt>Time</dt><dd>8 s</dd></div>
+                    </dl>
+                  </div>
+                  <div>
+                    <h3>Second purchase</h3>
+                    <dl>
+                      <div><dt>Cost</dt><dd>$600, 100 metal, 30 electronics</dd></div>
+                      <div><dt>Time</dt><dd>12 s</dd></div>
+                    </dl>
+                  </div>
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <div class="catalog-row text-row">
+            <details class="catalog-entry" id="mobility" data-key="tablet Upgrades.exe research headquarters hq ii">
+              <summary>
+                <span class="catalog-entry-name">Mobility</span>
+                <span class="catalog-entry-faction">Movement speed</span>
+                <span class="catalog-entry-key-stats">
+                  <span><strong>Rank 1</strong> +10%</span>
+                  <span><strong>Rank 2</strong> +20% total</span>
+                </span>
+              </summary>
+              <div class="catalog-entry-details">
+                <p>A Humvee moves at 8 units per second before research, 8.8 at Rank 1 and 9.6 at Rank 2. A group order can temporarily slow it down to keep pace with other vehicles.</p>
+                <div class="catalog-entry-fields">
+                  <div>
+                    <h3>First purchase</h3>
+                    <dl>
+                      <div><dt>Cost</dt><dd>$300, 50 metal, 15 electronics</dd></div>
+                      <div><dt>Time</dt><dd>8 s</dd></div>
+                    </dl>
+                  </div>
+                  <div>
+                    <h3>Second purchase</h3>
+                    <dl>
+                      <div><dt>Cost</dt><dd>$600, 100 metal, 30 electronics</dd></div>
+                      <div><dt>Time</dt><dd>12 s</dd></div>
+                    </dl>
+                  </div>
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <div class="catalog-row text-row">
+            <details class="catalog-entry" id="firepower" data-key="tablet Upgrades.exe research headquarters hq ii">
+              <summary>
+                <span class="catalog-entry-name">Firepower</span>
+                <span class="catalog-entry-faction">Vehicle damage</span>
+                <span class="catalog-entry-key-stats">
+                  <span><strong>Rank 1</strong> +10%</span>
+                  <span><strong>Rank 2</strong> +20% total</span>
+                </span>
+              </summary>
+              <div class="catalog-entry-details">
+                <p>A Humvee deals 20 damage before research, 22 at Rank 1 and 24 at Rank 2. Firepower affects damage per hit. Range and sight radius stay the same.</p>
+                <div class="catalog-entry-fields">
+                  <div>
+                    <h3>First purchase</h3>
+                    <dl>
+                      <div><dt>Cost</dt><dd>$300, 50 metal, 15 electronics</dd></div>
+                      <div><dt>Time</dt><dd>8 s</dd></div>
+                    </dl>
+                  </div>
+                  <div>
+                    <h3>Second purchase</h3>
+                    <dl>
+                      <div><dt>Cost</dt><dd>$600, 100 metal, 30 electronics</dd></div>
+                      <div><dt>Time</dt><dd>12 s</dd></div>
+                    </dl>
+                  </div>
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <div class="catalog-row text-row">
+            <details class="catalog-entry" id="logistics" data-key="tablet Upgrades.exe research headquarters hq ii">
+              <summary>
+                <span class="catalog-entry-name">Logistics</span>
+                <span class="catalog-entry-faction">Cargo capacity</span>
+                <span class="catalog-entry-key-stats">
+                  <span><strong>Rank 1</strong> +25%</span>
+                  <span><strong>Rank 2</strong> +50% total</span>
+                </span>
+              </summary>
+              <div class="catalog-entry-details">
+                <p>A Humvee carries 10 units before research, 13 at Rank 1 and 15 at Rank 2. The HDT carries 50, 63 and 75. The PLS and Fuel Truck each carry 100, 125 and 150. The Fuel Truck still accepts only raw fuel.</p>
+                <div class="catalog-entry-fields">
+                  <div>
+                    <h3>First purchase</h3>
+                    <dl>
+                      <div><dt>Cost</dt><dd>$300, 50 metal, 15 electronics</dd></div>
+                      <div><dt>Time</dt><dd>8 s</dd></div>
+                    </dl>
+                  </div>
+                  <div>
+                    <h3>Second purchase</h3>
+                    <dl>
+                      <div><dt>Cost</dt><dd>$600, 100 metal, 30 electronics</dd></div>
+                      <div><dt>Time</dt><dd>12 s</dd></div>
+                    </dl>
+                  </div>
+                </div>
+              </div>
+            </details>
+          </div>
+
         </section>
 
         <section class="catalog-section" id="enemy" aria-labelledby="enemy-title">
+          <h2 id="enemy-title">Enemy Buildings &amp; Units</h2>
+
           <div class="factions">
-            <h2 id="enemy-title">Enemy Buildings &amp; Units</h2>
-            <p>Both factions use the same building and unit models. Enemy versions use grey and red in place of the player’s olive green.</p>
+            <h3>Faction identification</h3>
+            <p>The player uses olive green and the enemy uses gray and red. Both sides have the same production options and pay the listed costs. The enemy chooses which vehicles and buildings to produce, based on its stock and losses.</p>
+            <p>Easy applies 90% of base health and damage to the enemy. Normal uses 100% and Hard uses 110%. Difficulty changes preserve the percentage of health remaining.</p>
             <div class="faction-example">
               <div class="example-copy">
                 <h3>Headquarters</h3>
@@ -1580,218 +1370,311 @@
             </div>
           </div>
 
-          <details class="enemy-rules">
-            <summary>Enemy gameplay details</summary>
-            <div class="catalog-row">
-              <details class="catalog-entry" id="enemy-headquarters">
-                <summary>
-                  <span class="catalog-entry-name">Enemy Headquarters</span>
-                  <span class="catalog-entry-faction">Enemy · AI command and production</span>
-                  <span class="catalog-entry-key-stats">
-                    <span><strong>Cost:</strong> Scenario placed</span>
-                    <span><strong>Build time:</strong> Scenario placed</span>
-                    <span><strong>Requires:</strong> Starting map setup</span>
-                  </span>
-                </summary>
-                <div class="catalog-entry-details">
-                  <p>The scenario starts with this headquarters, which produces the Humvees the AI assigns to patrol, attack, or collect resources.</p>
-                  <div class="catalog-entry-fields">
+        <details class="enemy-rules" open>
+          <summary>Enemy gameplay details</summary>
+
+          <div class="catalog-row">
+            <details class="catalog-entry" id="enemy-headquarters">
+              <summary>
+                <span class="catalog-entry-name">Enemy Headquarters</span>
+                <span class="catalog-entry-faction">Command and research</span>
+                <span class="catalog-entry-key-stats">
+                  <span><strong>Health</strong> 900 HP</span>
+                  <span><strong>Rebuild</strong> 25 s</span>
+                </span>
+              </summary>
+              <div class="catalog-entry-details">
+                <p>The enemy starts with an HQ. A replacement requires a builder and materials. The enemy upgrades its HQ and researches Logistics, Armor, Firepower and Mobility in that order for each rank.</p>
+                <div class="catalog-entry-fields">
                   <div>
-                    <h3>Durability</h3>
+                    <h3>Replacement</h3>
                     <dl>
-                      <div>
-                        <dt>Health</dt>
-                        <dd>1,000</dd>
-                      </div>
+                      <div><dt>Cost</dt><dd>$1,000, 150 wood, 200 metal, 50 electronics</dd></div>
+                      <div><dt>Producer</dt><dd><a href="#enemy-humvee">Enemy Humvee</a></dd></div>
                     </dl>
                   </div>
                   <div>
                     <h3>Production</h3>
                     <dl>
-                      <div>
-                        <dt>Produces</dt>
-                        <dd>Enemy Humvee</dd>
-                      </div>
+                      <div><dt>Rank 1</dt><dd><a href="#humvee">Humvee</a></dd></div>
+                      <div><dt>Rank 2</dt><dd><a href="#recon-drone">Recon Drone</a></dd></div>
                     </dl>
                   </div>
-                  </div>
                 </div>
-              </details>
-              <a class="model-link" href="models/buildings.html#EnemyHeadquarters" aria-label="View Enemy Headquarters in 3D">
-                <img loading="lazy" src="models/thumbs/enemy-headquarters.webp" alt="" width="126" height="84" />
-                View in 3D
-              </a>
-            </div>
+              </div>
+            </details>
+            <a class="model-link" href="models/buildings.html#EnemyHeadquarters" aria-label="View Enemy Headquarters in 3D">
+              <img loading="lazy" src="models/thumbs/enemy-headquarters.webp" alt="" width="126" height="84" />
+              View in 3D
+            </a>
+          </div>
 
-            <div class="catalog-row">
-              <details class="catalog-entry" id="enemy-warehouse">
-                <summary>
-                  <span class="catalog-entry-name">Enemy Warehouse</span>
-                  <span class="catalog-entry-faction">Enemy · AI logistics</span>
-                  <span class="catalog-entry-key-stats">
-                    <span><strong>Cost:</strong> Scenario placed</span>
-                    <span><strong>Build time:</strong> Scenario placed</span>
-                    <span><strong>Requires:</strong> Starting map setup</span>
-                  </span>
-                </summary>
-                <div class="catalog-entry-details">
-                  <p>AI collectors drop resources here. Deliveries feed the enemy faction stockpile.</p>
-                  <div class="catalog-entry-fields">
+          <div class="catalog-row">
+            <details class="catalog-entry" id="enemy-warehouse">
+              <summary>
+                <span class="catalog-entry-name">Enemy Warehouse</span>
+                <span class="catalog-entry-faction">Resource storage and transport</span>
+                <span class="catalog-entry-key-stats">
+                  <span><strong>Health</strong> 300 HP</span>
+                  <span><strong>Build</strong> 8 s</span>
+                </span>
+              </summary>
+              <div class="catalog-entry-details">
+                <p>The enemy starts with Wood and Metal Warehouses and builds an Electronics Warehouse. Its specialized warehouses draw from a shared starting limit of 10,000 units across all materials. Upgraded warehouses add space to the pool.</p>
+                <div class="catalog-entry-fields">
                   <div>
-                    <h3>Durability</h3>
+                    <h3>Construction</h3>
                     <dl>
-                      <div>
-                        <dt>Health</dt>
-                        <dd>450</dd>
-                      </div>
+                      <div><dt>Cost</dt><dd>$150, 75 wood, 25 metal</dd></div>
+                      <div><dt>Builder</dt><dd><a href="#enemy-humvee">Enemy Humvee</a></dd></div>
                     </dl>
                   </div>
                   <div>
-                    <h3>Storage</h3>
+                    <h3>Deliveries</h3>
                     <dl>
-                      <div>
-                        <dt>Drop-off role</dt>
-                        <dd>Accepts AI deliveries</dd>
-                      </div>
-                      <div>
-                        <dt>Stockpile limit</dt>
-                        <dd>10,000 per resource across the enemy faction</dd>
-                      </div>
+                      <div><dt>Raw materials</dt><dd>Supply the base or Factory</dd></div>
+                      <div><dt>Exports</dt><dd>Truck deliveries to neutral airports</dd></div>
                     </dl>
-                  </div>
                   </div>
                 </div>
-              </details>
-              <a class="model-link" href="models/buildings.html#EnemyWarehouse" aria-label="View Enemy Warehouse in 3D">
-                <img loading="lazy" src="models/thumbs/enemy-warehouse.webp" alt="" width="126" height="84" />
-                View in 3D
-              </a>
-            </div>
+              </div>
+            </details>
+            <a class="model-link" href="models/buildings.html#EnemyWarehouse" aria-label="View Enemy Warehouse in 3D">
+              <img loading="lazy" src="models/thumbs/enemy-warehouse.webp" alt="" width="126" height="84" />
+              View in 3D
+            </a>
+          </div>
 
-            <div class="catalog-row">
-              <details class="catalog-entry" id="enemy-barracks">
-                <summary>
-                  <span class="catalog-entry-name">Enemy Barracks</span>
-                  <span class="catalog-entry-faction">Enemy · Reserve prefab</span>
-                  <span class="catalog-entry-key-stats">
-                    <span><strong>Cost:</strong> 300 Money · 100 Wood · 50 Metal · 10 Electronics</span>
-                    <span><strong>Build time:</strong> 12 s if enabled</span>
-                    <span><strong>Requires:</strong> Scenario support for AI building placement</span>
-                  </span>
-                </summary>
-                <div class="catalog-entry-details">
-                  <p>A reserve manpower building. This entry defines its targets if a later scenario enables AI construction of it.</p>
-                  <div class="catalog-entry-fields">
+          <div class="catalog-row">
+            <details class="catalog-entry" id="enemy-barracks">
+              <summary>
+                <span class="catalog-entry-name">Enemy Barracks</span>
+                <span class="catalog-entry-faction">Manpower capacity</span>
+                <span class="catalog-entry-key-stats">
+                  <span><strong>Health</strong> 400 HP</span>
+                  <span><strong>Build</strong> 12 s</span>
+                </span>
+              </summary>
+              <div class="catalog-entry-details">
+                <p>The enemy can build and upgrade Barracks when additional vehicles would exceed its manpower limit. It reserves slots when it queues vehicles.</p>
+                <div class="catalog-entry-fields">
                   <div>
-                    <h3>Durability</h3>
+                    <h3>Construction</h3>
                     <dl>
-                      <div>
-                        <dt>Health</dt>
-                        <dd>400</dd>
-                      </div>
+                      <div><dt>Cost</dt><dd>$300, 100 wood, 50 metal, 10 electronics</dd></div>
+                      <div><dt>Builder</dt><dd><a href="#enemy-humvee">Enemy Humvee</a></dd></div>
                     </dl>
                   </div>
                   <div>
-                    <h3>Capacity</h3>
+                    <h3>Manpower</h3>
                     <dl>
-                      <div>
-                        <dt>Manpower capacity</dt>
-                        <dd>+10 if enabled</dd>
-                      </div>
-                      <div>
-                        <dt>Produces</dt>
-                        <dd>None</dd>
-                      </div>
-                      <div>
-                        <dt>Match availability</dt>
-                        <dd>Inactive in the current Main scene</dd>
-                      </div>
+                      <div><dt>Rank 1</dt><dd>+10 slots</dd></div>
+                      <div><dt>Rank 2</dt><dd>+20 slots total</dd></div>
                     </dl>
-                  </div>
                   </div>
                 </div>
-              </details>
-              <a class="model-link" href="models/buildings.html#EnemyBarracks" aria-label="View Enemy Barracks in 3D">
-                <img loading="lazy" src="models/thumbs/enemy-barracks.webp" alt="" width="126" height="84" />
-                View in 3D
-              </a>
-            </div>
+              </div>
+            </details>
+            <a class="model-link" href="models/buildings.html#EnemyBarracks" aria-label="View Enemy Barracks in 3D">
+              <img loading="lazy" src="models/thumbs/enemy-barracks.webp" alt="" width="126" height="84" />
+              View in 3D
+            </a>
+          </div>
 
-            <div class="catalog-row">
-              <details class="catalog-entry" id="enemy-humvee">
-                <summary>
-                  <span class="catalog-entry-name">Enemy Humvee</span>
-                  <span class="catalog-entry-faction">Enemy · AI patrol, combat, and collection</span>
-                  <span class="catalog-entry-key-stats">
-                    <span><strong>Cost:</strong> 150 Money · 25 Metal · 10 Electronics</span>
-                    <span><strong>Train time:</strong> 10 s</span>
-                    <span><strong>Requires:</strong> Enemy Headquarters, listed resources, and 2 free manpower</span>
-                  </span>
-                </summary>
-                <div class="catalog-entry-details">
-                  <p>The AI assigns its Humvees to patrol, attack, or collect Metal and Electronics. It shares the player Humvee’s combat stats.</p>
-                  <div class="catalog-entry-fields">
+          <div class="catalog-row">
+            <details class="catalog-entry" id="enemy-humvee">
+              <summary>
+                <span class="catalog-entry-name">Enemy Humvee</span>
+                <span class="catalog-entry-faction">Construction, transport and patrols</span>
+                <span class="catalog-entry-key-stats">
+                  <span><strong>Health</strong> 100 HP</span>
+                  <span><strong>Time</strong> 2 s</span>
+                  <span><strong>Manpower</strong> 2</span>
+                </span>
+              </summary>
+              <div class="catalog-entry-details">
+                <p>The enemy assigns a Humvee to construction and up to three more to collection before assigning surplus vehicles to patrols and attack groups. When the latest wave is lost, the next group requires one additional vehicle, up to six. A shortage can delay departure.</p>
+                <div class="catalog-entry-fields">
                   <div>
-                    <h3>Production &amp; movement</h3>
+                    <h3>Production</h3>
                     <dl>
-                      <div>
-                        <dt>Produced at</dt>
-                        <dd>Enemy Headquarters</dd>
-                      </div>
-                      <div>
-                        <dt>Manpower</dt>
-                        <dd>2</dd>
-                      </div>
-                      <div>
-                        <dt>Health</dt>
-                        <dd>110</dd>
-                      </div>
-                      <div>
-                        <dt>Move speed</dt>
-                        <dd>8 units/s</dd>
-                      </div>
+                      <div><dt>Starting HQ</dt><dd>$150, 25 metal</dd></div>
+                      <div><dt>Rebuilt HQ</dt><dd>Also requires 10 electronics</dd></div>
                     </dl>
                   </div>
                   <div>
-                    <h3>Combat</h3>
+                    <h3>Base stats</h3>
                     <dl>
-                      <div>
-                        <dt>Damage</dt>
-                        <dd>18 per attack</dd>
-                      </div>
-                      <div>
-                        <dt>Attack interval</dt>
-                        <dd>1 s</dd>
-                      </div>
-                      <div>
-                        <dt>Range</dt>
-                        <dd>30 units</dd>
-                      </div>
+                      <div><dt>Capacity</dt><dd>10 units</dd></div>
+                      <div><dt>Speed</dt><dd>8 units/s</dd></div>
+                      <div><dt>Vision</dt><dd>60 units</dd></div>
                     </dl>
-                  </div>
-                  <div>
-                    <h3>Abilities &amp; logistics</h3>
-                    <dl>
-                      <div>
-                        <dt>Role or ability</dt>
-                        <dd>AI patrol, attack, or resource collection</dd>
-                      </div>
-                      <div>
-                        <dt>Cargo</dt>
-                        <dd>10 general resources</dd>
-                      </div>
-                    </dl>
-                  </div>
                   </div>
                 </div>
-              </details>
-              <a class="model-link" href="models/units.html#EnemyHumvee" aria-label="View Enemy Humvee in 3D">
-                <img loading="lazy" src="models/thumbs/enemy-humvee.webp" alt="" width="126" height="84" />
-                View in 3D
-              </a>
-            </div>
-          </details>
+              </div>
+            </details>
+            <a class="model-link" href="models/units.html#EnemyHumvee" aria-label="View Enemy Humvee in 3D">
+              <img loading="lazy" src="models/thumbs/enemy-humvee.webp" alt="" width="126" height="84" />
+              View in 3D
+            </a>
+          </div>
+
+        </details>
+
         </section>
+
+        <section class="catalog-section" id="models-only" aria-labelledby="models-only-title">
+          <h2 id="models-only-title">Model only</h2>
+          <p class="catalog-hint">The following artwork is available in the 3D viewers. These entries have no separate construction or production order in the campaign.</p>
+
+          <div class="catalog-row">
+            <details class="catalog-entry" id="cargo-truck">
+              <summary>
+                <span class="catalog-entry-name">Cargo Truck</span>
+                <span class="catalog-entry-faction">Model only · Covered transport</span>
+                <span class="catalog-entry-key-stats">
+                  <span><strong>Versions</strong> RTS and close-up</span>
+                  <span><strong>Colors</strong> Player and enemy</span>
+                </span>
+              </summary>
+              <div class="catalog-entry-details">
+                <p>The covered Heavy Truck is a separate model. For mixed loads, select the <a href="#heavy-duty-truck">HDT</a> or <a href="#pls-container-truck">PLS Container Truck</a>.</p>
+                <div class="catalog-entry-fields">
+                  <div>
+                    <h3>Model dimensions</h3>
+                    <dl>
+                      <div><dt>Width</dt><dd>3.13 m</dd></div>
+                      <div><dt>Length</dt><dd>8.24 m</dd></div>
+                      <div><dt>Height</dt><dd>3.39 m</dd></div>
+                    </dl>
+                  </div>
+                </div>
+              </div>
+            </details>
+            <a class="model-link" href="models/units.html#HeavyTruck" aria-label="View Cargo Truck in 3D">
+              <img loading="lazy" src="models/thumbs/cargo-truck.webp" alt="" width="126" height="84" />
+              View in 3D
+            </a>
+          </div>
+
+          <div class="catalog-row">
+            <details class="catalog-entry" id="drone-signal">
+              <summary>
+                <span class="catalog-entry-name">Drone / Signal</span>
+                <span class="catalog-entry-faction">Model only · Communications</span>
+                <span class="catalog-entry-key-stats">
+                  <span><strong>Versions</strong> Levels 1 and 2</span>
+                  <span><strong>Colors</strong> Player and enemy</span>
+                </span>
+              </summary>
+              <div class="catalog-entry-details">
+                <p>The roof pad fits a Recon Drone. The campaign produces drones at <a href="#headquarters">Headquarters</a>.</p>
+                <div class="catalog-entry-fields">
+                  <div>
+                    <h3>Model dimensions</h3>
+                    <dl>
+                      <div><dt>Model lot</dt><dd>2 × 2 cells</dd></div>
+                      <div><dt>Foundation</dt><dd>14 × 12.6 m</dd></div>
+                    </dl>
+                  </div>
+                </div>
+              </div>
+            </details>
+            <a class="model-link" href="models/buildings.html#DroneSignal" aria-label="View Drone / Signal in 3D">
+              <img loading="lazy" src="models/thumbs/drone-signal.webp" alt="" width="126" height="84" />
+              View in 3D
+            </a>
+          </div>
+
+          <div class="catalog-row">
+            <details class="catalog-entry" id="general-warehouse">
+              <summary>
+                <span class="catalog-entry-name">General Warehouse</span>
+                <span class="catalog-entry-faction">Model only · Storage</span>
+                <span class="catalog-entry-key-stats">
+                  <span><strong>Versions</strong> Levels 1 and 2</span>
+                  <span><strong>Colors</strong> Player and enemy</span>
+                </span>
+              </summary>
+              <div class="catalog-entry-details">
+                <p>The player builds specialized warehouses for six materials. The generic model also appears in the <a href="#enemy-warehouse">enemy storage reference</a>.</p>
+                <div class="catalog-entry-fields">
+                  <div>
+                    <h3>Model dimensions</h3>
+                    <dl>
+                      <div><dt>Model lot</dt><dd>3 × 2 cells</dd></div>
+                      <div><dt>Foundation</dt><dd>24.6 × 12.8 m</dd></div>
+                    </dl>
+                  </div>
+                </div>
+              </div>
+            </details>
+            <a class="model-link" href="models/buildings.html#Warehouse" aria-label="View General Warehouse in 3D">
+              <img loading="lazy" src="models/thumbs/general-warehouse.webp" alt="" width="126" height="84" />
+              View in 3D
+            </a>
+          </div>
+
+          <div class="catalog-row">
+            <details class="catalog-entry" id="coal-warehouse">
+              <summary>
+                <span class="catalog-entry-name">Coal Warehouse</span>
+                <span class="catalog-entry-faction">Model only · Mineral storage</span>
+                <span class="catalog-entry-key-stats">
+                  <span><strong>Versions</strong> Levels 1 and 2</span>
+                  <span><strong>Colors</strong> Player and enemy</span>
+                </span>
+              </summary>
+              <div class="catalog-entry-details">
+                <p>The loading bays carry the same sign as the coal site. Coal has no active collection route, storage balance or export price.</p>
+                <div class="catalog-entry-fields">
+                  <div>
+                    <h3>Model dimensions</h3>
+                    <dl>
+                      <div><dt>Model lot</dt><dd>3 × 2 cells</dd></div>
+                      <div><dt>Foundation</dt><dd>24.6 × 12.8 m</dd></div>
+                    </dl>
+                  </div>
+                </div>
+              </div>
+            </details>
+            <a class="model-link" href="models/buildings.html#WarehouseCoal" aria-label="View Coal Warehouse in 3D">
+              <img loading="lazy" src="models/thumbs/coal-warehouse.webp" alt="" width="126" height="84" />
+              View in 3D
+            </a>
+          </div>
+
+          <div class="catalog-row">
+            <details class="catalog-entry" id="sulfur-warehouse">
+              <summary>
+                <span class="catalog-entry-name">Sulfur Warehouse</span>
+                <span class="catalog-entry-faction">Model only · Mineral storage</span>
+                <span class="catalog-entry-key-stats">
+                  <span><strong>Versions</strong> Levels 1 and 2</span>
+                  <span><strong>Colors</strong> Player and enemy</span>
+                </span>
+              </summary>
+              <div class="catalog-entry-details">
+                <p>The artwork matches the yellow deposit at the sulfur site. Sulfur has no active collection route, storage balance or export price.</p>
+                <div class="catalog-entry-fields">
+                  <div>
+                    <h3>Model dimensions</h3>
+                    <dl>
+                      <div><dt>Model lot</dt><dd>3 × 2 cells</dd></div>
+                      <div><dt>Foundation</dt><dd>24.6 × 12.8 m</dd></div>
+                    </dl>
+                  </div>
+                </div>
+              </div>
+            </details>
+            <a class="model-link" href="models/buildings.html#WarehouseSulfur" aria-label="View Sulfur Warehouse in 3D">
+              <img loading="lazy" src="models/thumbs/sulfur-warehouse.webp" alt="" width="126" height="84" />
+              View in 3D
+            </a>
+          </div>
+
+        </section>
+
       </main>
 
       <footer>

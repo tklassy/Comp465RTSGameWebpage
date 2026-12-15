@@ -1,6 +1,11 @@
 header .content-wrap { padding-block: 24px; }
 header p { margin: 7px 0 0; }
-.basin { color: #3f3a35; --paper: #f7f5f0; --sage: #b8c4a9; --sky: #c9ddf2; --sand: #d9cbb8; }
+.basin {
+  color:#3f3a35; --paper:#f7f5f0; --sage:#b8c4a9; --sky:#c9ddf2; --sand:#d9cbb8;
+  --brief:#f1e1cb; --plots:#dae8df; --premium:#286055;
+  --town:#f1ded4; --train:#e2e3f0; --port:#d9e8f2;
+  --ridge:#e1e8d6; --airport:#f1e7cc; --river:#d4e8e7;
+}
 .basin [hidden] { display: none !important; }
 .basin button, .basin select {
   font: 600 .93rem/1.25 "IBM Plex Sans", Arial, sans-serif;
@@ -17,15 +22,15 @@ header p { margin: 7px 0 0; }
 #map { padding: 15px; margin: 0; background: var(--sky); scroll-margin-block: 12px; }
 .map-bar, .map-title, #tools, .pair, .readout, .location { display: flex; align-items: center; gap: 10px; }
 .map-bar { margin-bottom: 13px; }
-.map-title { flex: 1; gap: 15px; flex-wrap: wrap; }
+.map-title { flex: 1; gap: 0; flex-wrap: wrap; }
 .map-title h2 { font-size: 1.6rem; }
-.map-title span { font-size:.92rem; color:#47596a; white-space:nowrap; }
+.map-title span { margin-left:15px; font-size:.92rem; color:#47596a; white-space:nowrap; }
 .location { position: relative; min-width: 0; }
 .location svg { position: absolute; pointer-events: none; left: 11px; }
 #place { padding: 8px 28px 8px 36px; width: 256px; text-overflow: ellipsis; }
 #expand { padding-inline: 10px; }
 #stage {
-  position: relative; height: clamp(452px,62dvh,660px); overflow: hidden; isolation: isolate;
+  position: relative; height: 480px; height: clamp(452px,62dvh,660px); overflow: hidden; isolation: isolate;
   background: radial-gradient(ellipse at 50% 42%,#445d63,#2c464e 65%,#213941);
   border-radius: 11px; touch-action: none; user-select: none; -webkit-user-select:none;
 }
@@ -79,25 +84,42 @@ header p { margin: 7px 0 0; }
 #rail { white-space:nowrap; }
 #gestures { margin:12px 4px 24px; font-size:.92rem; color:#5b554e; }
 .map-open { overflow:hidden; }
-#map.expanded { position:fixed; inset:0; height:100dvh; z-index:20; border-radius:0; display:flex; flex-direction:column; overflow:auto; }
+#map.expanded { position:fixed; inset:0; height:100vh; height:100dvh; z-index:20; border-radius:0; display:flex; flex-direction:column; overflow:auto; }
 #map.expanded #stage { flex:1 0 220px; }
 .brief, .placements { padding:30px 36px; }
-.brief { display:grid; grid-template-columns:1.65fr 1fr; align-items:center; gap:36px; background:var(--sand); }
+.brief { display:grid; grid-template-columns:minmax(0,1.65fr) minmax(0,1fr); align-items:center; gap:22px 36px; background:var(--brief); }
 .brief p:last-child, .placements p:last-child { margin-bottom:0; }
 .brief dl { margin:0; padding:10px 18px; background:var(--paper); border-radius:12px; }
 .brief dl div { display:flex; justify-content:space-between; gap:12px; padding:10px 0; }
 .brief dl div+div { border-top:1px solid var(--sand); }
 .brief dd { font-weight:600; margin:0; white-space:nowrap; }
+.airfields { grid-column:1/-1; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.airfields button { justify-content:space-between; gap:6px; text-align:left; padding:12px 15px; border-color:#a8a899; }
+.airfields strong { margin-left:auto; font-size:1rem; }
+.airfields button:nth-child(2) { background:var(--premium); border-color:var(--premium); color:white; }
+.airfields button:nth-child(2):hover { background:#383631; border-color:#383631; }
+.airfields button:hover { text-decoration:underline; }
 .guide { padding:12px 0; }
 .places { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin-top:16px; }
-.places .landmark { flex-direction:column; align-items:stretch; justify-content:start; background:#e6eef4; text-align:left; border:0; padding:0; border-radius:13px; overflow:hidden; font-size:1rem; gap:0; font-weight:400; }
+.places .landmark { flex-direction:column; align-items:stretch; justify-content:start; background:var(--card); text-align:left; border:0; padding:0; border-radius:13px; overflow:hidden; font-size:1rem; gap:0; font-weight:400; }
+.landmark:nth-child(1) { --card:var(--town); }
+.landmark:nth-child(2) { --card:var(--train); }
+.landmark:nth-child(3) { --card:var(--port); }
+.landmark:nth-child(4) { --card:var(--ridge); }
+.landmark:nth-child(5) { --card:var(--airport); }
+.landmark:nth-child(6) { --card:var(--river); }
 .landmark img { width:100%; aspect-ratio:1.74; object-fit:cover; }
 .landmark .caption { display:flex; flex:1; flex-direction:column; padding:16px 18px; line-height:1.5; }
 .landmark strong { font:600 1.22rem/1.2 "IBM Plex Serif",Georgia,serif; margin-bottom:8px; }
 .landmark .go { margin-top:auto; padding-top:12px; font-weight:600; color:#364f64; }
-.places button:hover { background:var(--sky); }
-.placements { background:var(--sky); }
-.placements details { margin:10px 0; background:var(--paper); border-radius:10px; }
+.places .landmark:hover { box-shadow:inset 0 0 0 2px #526559; }
+.places .landmark:hover .go { text-decoration:underline; }
+.placements { background:var(--plots); }
+.placements details { margin:10px 0; background:var(--paper); border-radius:10px; border-left:5px solid #637c60; }
+.placements details:nth-child(2) { border-color:#36727e; }
+.placements details:nth-child(3) { border-color:#a67835; }
+.placements details:nth-child(4) { border-color:#a06651; }
+.placements details:nth-child(5) { border-color:#686c93; }
 .placements summary { font-weight:600; padding:14px 16px; cursor:pointer; }
 .placements details[open] summary { border-bottom:1px solid #ded9cf; }
 .sites { padding:0 16px 8px; }
@@ -120,18 +142,19 @@ header p { margin: 7px 0 0; }
   #tools {gap:5px}
   #tools button {font-size:.82rem; padding-inline:8px}
   #tools svg {display:none}
-  .brief {grid-template-columns:1fr}
+  .brief {grid-template-columns:minmax(0,1fr)}
+  .airfields {gap:8px; grid-template-columns:1fr 1.2fr 1fr}
+  .airfields button {padding:10px; font-size:.88rem}
   .sites button {grid-template-columns:1fr 1.2fr auto}
   .sites button span:nth-child(3) {grid-row:2; grid-column:1 / 3}
 }
 @media(max-width:640px){
   #map {padding:8px}
-  .map-bar {flex-wrap:wrap; gap:8px; margin-bottom:9px}
-  .map-title {flex:1 0 100%; padding:5px; justify-content:space-between; gap:5px}
-  .map-title span {display:inline; font-size:.8rem}
-  .location {flex:1}
-  #place {width:100%; font-size:1rem}
-  #stage {height:clamp(355px,54dvh,500px)}
+  .map-bar {display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px; margin-bottom:9px}
+  .map-title {grid-column:1/-1; padding:5px; justify-content:space-between; gap:5px}
+  .map-title span {display:inline; margin-left:0; font-size:.8rem}
+  #place {min-width:0; width:100%; font-size:1rem}
+  #stage {height:385px; height:clamp(355px,54dvh,500px)}
   .map-switch {top:8px; left:8px}
   .map-switch button {padding-inline:9px; font-size:.8rem}
   #north {top:8px; right:8px}
@@ -146,6 +169,8 @@ header p { margin: 7px 0 0; }
   .readout {align-items:start; flex-direction:column; padding:12px; gap:8px}
   #gestures {font-size:.85rem}
   .brief, .placements {padding:20px}
+  .airfields {grid-template-columns:1fr}
+  .airfields button {font-size:.95rem; padding:11px 14px}
   .places {grid-template-columns:1fr}
   .sites {padding-inline:8px}
   .sites button {display:flex; align-items:start; flex-wrap:wrap; justify-content:space-between; gap:5px}
@@ -156,6 +181,9 @@ header p { margin: 7px 0 0; }
   #tools button {font-size:.74rem}
   .map-title span {display:none}
   .pair {gap:0}
+  .brief dl {padding:6px 10px}
+  .brief dl div {font-size:.9rem}
+  .brief, .placements {padding:16px}
 }
 @media(max-height:560px){
   #map.expanded {padding:6px}

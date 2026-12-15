@@ -1,4 +1,11 @@
 /* Qaya Pass layout additions. The viewer shares its base styles with Torbia. */
+.basin { --sky:#ead9c4; --brief:#dce8f1; --plots:#e6dfed; --premium:#764c3b; }
+#district .landmark:nth-child(1) { --card:var(--ridge); }
+#district .landmark:nth-child(2) { --card:var(--airport); }
+#district .landmark:nth-child(3) { --card:var(--town); }
+#district .landmark:nth-child(4) { --card:var(--train); }
+#district .landmark:nth-child(5) { --card:var(--river); }
+#district .landmark:nth-child(6) { --card:#eadfd5; }
 #gestures { line-height:1.45; }
 .guide, .placements, .brief { scroll-margin-top:14px; }
 @media (max-width:720px) {
@@ -20,6 +27,6 @@
  #stage::before{display:none} .basin #plan[hidden],#stage #plan{position:static!important;display:block!important;background:white!important}
  #plan img{position:static;display:block!important;width:96%!important;height:auto!important;transform:none!important;margin:8px auto!important}
  #target{display:none} .brief{display:block;padding:10px 0;background:white}.brief p,.placements p,.landmark span{font-size:10pt;line-height:1.35}
- .brief dl{display:none}.guide{break-before:page}.places{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.places .landmark{background:white}
+ .brief dl,.airfields{display:none}.guide{break-before:page}.places{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.places .landmark{background:white}
  .landmark img{height:36mm} .places .landmark .caption{padding:6px!important}.landmark strong{font-size:12pt;margin-bottom:3px}.placements{padding:6px 0;background:white}
 }

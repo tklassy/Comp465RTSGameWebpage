@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>COMP 465 RTS | Project Overview</title>
+    <title>Sustainment Protocol | Project Overview | COMP 465 RTS</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -15,19 +15,105 @@
     />
 
     <link rel="stylesheet" href="css/styles.css" />
+    <meta name="description" content="How the two Sustainment Protocol campaign levels work, from collecting supplies and selling cargo to research, enemy waves and match results." />
+    <style>
+      .overview { color: #3f3a35; }
+      .overview .page-content { line-height: 1.56; }
+      .overview h2 { font-size: 1.65rem; line-height: 1.3; font-weight: 600; margin: 0 0 12px; }
+      .overview h3 { font-size: 1.22rem; line-height: 1.3; margin: 0 0 10px; }
+      .overview main p { margin: 0; }
+      .overview main p + p { margin-top: 12px; }
+      .overview main a { color: #233f54; font-weight: 600; text-underline-offset: 3px; }
+      .overview main a:hover { color: #101b18; }
+      .overview a:focus-visible { outline: 3px solid #385e7a; outline-offset: 3px; }
+      .overview .panel { padding: 24px 28px; }
+      .overview .pair {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+        margin: 20px 0;
+      }
+      .overview .pair section { margin: 0; }
+      .overview .level {
+        display: flex;
+        flex-direction: column;
+        border-radius: 15px;
+        overflow: hidden;
+        color: inherit;
+        text-decoration: none;
+        font-weight: 400;
+      }
+      .overview .level img { display: block; width: 100%; height: auto; }
+      .overview .level .brief { display: flex; flex: 1; flex-direction: column; padding: 19px 24px; }
+      .overview .level p { margin-bottom: 12px; }
+      .overview .level .map-link { margin-top: auto; color: #233f54; font-weight: 600; text-decoration: underline; }
+      .overview .level:hover .map-link { text-decoration-thickness: 2px; }
+      .overview .campaign { margin-top: 28px; }
+      .overview .torbia { background: #cfdfed; }
+      .overview .atropia { background: #efd6bf; }
+      .overview .opening { background: #dfe8cd; }
+      .overview .routes { background: #d6e8e6; }
+      .overview .facilities { background: #ebdfce; }
+      .overview .exports { background: #f4e7c6; }
+      .overview .production { background: #e6deef; }
+      .overview .technology { background: #d7e6f0; }
+      .overview .opponent { background: #f0d9d2; }
+      .overview .sight { background: #d6e5d9; }
+      .overview .interface { background: #dfe1f1; }
+      .overview .environment { background: #e9e1d6; }
+      .overview .scope { background: #e0e8de; }
+      .overview table { width: 100%; border-collapse: collapse; margin: 16px 0; font-variant-numeric: tabular-nums; }
+      .overview th, .overview td { padding: 10px 12px; text-align: right; border-bottom: 1px solid #c3b48f; }
+      .overview th:first-child { text-align: left; }
+      .overview thead { background: #ead8aa; }
+      .overview caption { font-weight: 600; text-align: left; margin-bottom: 8px; }
+      .overview .interfaces { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 26px; }
+      .overview code { font-size: 0.94em; overflow-wrap: anywhere; }
+      .overview kbd { font: 600 0.95em "IBM Plex Sans", sans-serif; }
+      .overview details { margin-top: 16px; padding-top: 13px; border-top: 1px solid #b2ab9d; }
+      .overview summary { cursor: pointer; font-weight: 600; }
+      .overview details[open] summary { margin-bottom: 10px; }
+      @media (max-width: 820px) {
+        .overview .pair, .overview .interfaces { grid-template-columns: 1fr; gap: 16px; }
+        .overview .panel, .overview .level .brief { padding: 20px; }
+      }
+      @media (max-width: 520px) {
+        .overview .panel, .overview .level .brief { padding: 17px; }
+        .overview h1 { font-size: 2rem; }
+        .overview h2 { font-size: 1.4rem; }
+        .overview th, .overview td { padding: 8px 4px; }
+        .overview table { font-size: 0.94rem; }
+      }
+
+      .overview #diagrams { background: #f0e1cd; scroll-margin-top: 1rem; }
+      .overview .diagram-tools { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; margin-bottom: 1rem; }
+      .diagram-tools select, .diagram-tools button { border: 1px solid #7a7667; font: inherit; color: #303f35; border-radius: 7px; background: #fffdf8; min-height: 44px; padding: 6px 11px; }
+      .diagram-tools select { flex: 1; width: 100%; min-width: 0; }
+      .diagram-tools button { min-width: 46px; cursor: pointer; font-weight: 600; }
+      .diagram-tools button:hover { background: #d3e6d3; }
+      .diagram-tools button:focus-visible, .diagram-tools select:focus-visible { outline: 3px solid #275d70; }
+      .overview #diagrams figure { margin: 0; }
+      .overview #diagrams img { display: block; background:white; padding: 10px; width: 100%; max-height: 550px; object-fit: contain; border-radius: 10px; }
+      .overview #diagram-caption { display: block; margin: .8rem 0 .3rem; }
+      .overview .diagram-footer { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-top:12px; }
+      @media (max-width: 620px) {
+        .diagram-tools select { order: -1; flex-basis: 100%; }
+        .diagram-tools button { flex: 1; }
+        .overview #diagrams img { padding: 3px; }
+      }
+    </style>
   </head>
 
-  <body>
+  <body class="overview">
     <div class="site-container">
       <header>
         <div class="content-wrap">
           <h1>Project Overview</h1>
-
           <p>
-            An overview of the design and major systems of the COMP 465
-            real-time strategy game.
+            <strong>Sustainment Protocol</strong> is a single-player real-time strategy game built in Unity for COMP 465.
+            The player and a computer opponent compete for the same resource sites and airports.
+            A match ends when a faction loses its last completed building.
           </p>
-
           <p class="as-of-date">
             <strong>As of:</strong> December 14, 2026
           </p>
@@ -47,216 +133,315 @@
         <a href="changelog.html">Changelog</a>
       </nav>
 
-      <main>
-        <section class="project-section">
-          <div class="content-wrap">
-            <h2>Game Concept</h2>
-
-            <p>
-              The project is a modern military real-time strategy game developed
-              in Unity. The game combines traditional RTS base building and unit
-              control with a larger emphasis on logistics, transportation,
-              resource movement, and supporting military operations.
-            </p>
+      <main class="page-content">
+        <section class="campaign" aria-labelledby="maps">
+          <h2 id="maps">Campaign maps</h2>
+          <p><a href="#diagrams">View system diagrams</a></p>
+          <p>
+            In version 1.0, select <strong>Start</strong>, then <strong>Campaign</strong> to choose either level.
+            Both maps use the same nine vehicle types and twelve buildable structures. Each side has six nearby resource sites,
+            with six more across the map. Both factions can sell cargo at any of the three neutral airports.
+          </p>
+          <div class="pair">
+            <a class="level torbia" href="torbia.html">
+              <img src="images/branding/torbia.webp" width="1680" height="945" alt="Level 1, Torbia, San Isidro Basin" />
+              <div class="brief">
+                <p>The player starts northwest of the river and the enemy starts southeast.
+                  Two bridges cross directly. Two more connect the banks through Isla Verde,
+                  where the airport pays full price for cargo.</p>
+                <span class="map-link">View Torbia in 3D <span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+            <a class="level atropia" href="atropia.html">
+              <img src="images/branding/atropia.webp" width="1680" height="945" alt="Level 2, Atropia, Qaya Pass" />
+              <div class="brief">
+                <p>The player starts southwest of the dry gorge and the enemy starts northeast.
+                  Ground vehicles cross at four bridges. Qaya Airport pays twice as much as the west
+                  and east airstrips.</p>
+                <span class="map-link">View Atropia in 3D <span aria-hidden="true">→</span></span>
+              </div>
+            </a>
           </div>
         </section>
 
-        <section class="project-section alternate">
-          <div class="content-wrap">
-            <h2>Vehicle Control</h2>
+        <section class="panel opening">
+          <h2>Starting a match</h2>
+          <p>
+            Each faction starts with a Headquarters, one Humvee, a Wood Warehouse and a Metal Warehouse.
+            Each has <strong>$5,000, 300 wood and 300 metal</strong>. The Humvee uses two of the
+            first twelve manpower slots.
+          </p>
+          <p>
+            The starting Headquarters can produce a second Humvee for $150 and 25 metal.
+            That lets one Humvee collect supplies while the other builds an Electronics Warehouse.
+            A newly built Headquarters also requires 10 electronics per Humvee.
+          </p>
+        </section>
 
+        <div class="pair">
+          <section class="panel routes">
+            <h2>Collection routes</h2>
             <p>
-              Vehicles are the primary controllable units. The Player can select
-              individual vehicles or groups, issue movement commands, establish
-              logistics routes, and construct buildings.
+              Right-click a resource site with a compatible truck to start a repeating route.
+              The truck looks for a matching warehouse with room and favors a short route it can travel both ways.
+              Without a matching warehouse, the order becomes a single pickup.
             </p>
+            <p>
+              An empty truck loads at a warehouse. A loaded truck drops off the matching material
+              and keeps the rest. A full warehouse sends automatic haulers looking for another dock.
+            </p>
+            <p>Wood, metal, electronics, fuel, food and water sites hold 1,000 units each and recover 40 units per minute.</p>
+          </section>
 
+          <section class="panel facilities">
+            <h2>Construction</h2>
             <p>
-              Selectable objects use Player, Enemy, and Neutral factions. Enemy
-              and Neutral objects can be selected and inspected, while Player
-              command systems only allow Player-owned units to receive orders.
+              Select one Humvee and press <kbd>Q</kbd> to build on a grid of 10-meter cells.
+              A valid order reserves the site and deducts the cost from cash and warehouse stock.
+              Materials in transit are unavailable for construction.
             </p>
+            <p>
+              Work begins when the builder arrives and pauses if it moves out of range.
+              An unreachable site triggers a warning and a refund. Hold <kbd>Shift</kbd> while
+              placing buildings to queue several orders.
+            </p>
+            <p>The Heavy Dump Truck (HDT) lays road segments, including bends and junctions.</p>
+          </section>
+        </div>
+
+        <section class="panel exports">
+          <h2>Factory production and exports</h2>
+          <p>
+            Trucks can sell raw materials directly or deliver them to a Factory.
+            A loaded truck drops off ingredients. An empty truck collects finished crates.
+            The Factory stores up to 100 units of each input and 30 completed crates in total.
+          </p>
+          <table>
+            <caption>Sale proceeds from one Humvee load of metal</caption>
+            <thead>
+              <tr><th scope="col">Shipment</th><th scope="col">Local</th><th scope="col">Contested</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">10 metal</th><td>$40</td><td>$80</td></tr>
+              <tr><th scope="row">1 crate of steel</th><td>$65</td><td>$130</td></tr>
+            </tbody>
+          </table>
+          <p>
+            Turning 10 metal into a crate of steel takes five seconds. At the contested airport,
+            that extra trip through the Factory earns $50 more. The faction receives cash when the truck
+            reaches the airport. The tablet lists prices for all six raw materials and seven finished goods.
+          </p>
+        </section>
+
+        <div class="pair">
+          <section class="panel production">
+            <h2>Vehicle production</h2>
+            <p>
+              Each production building has its own queue. An accepted order spends resources and reserves manpower.
+              When the vehicle appears, it takes those slots and moves to the building’s rally point if one is set.
+              Destroyed vehicles release their slots.
+            </p>
+            <p>
+              A Barracks adds 10 slots at Rank 1 or 20 at Rank 2, up to a faction maximum of 100.
+              Losing a Barracks can put a faction over capacity. Existing vehicles stay active,
+              but new orders require enough free slots.
+            </p>
+            <p><a href="game-index.html">Compare buildings, vehicles and production costs</a></p>
+          </section>
+
+          <section class="panel technology">
+            <h2>Ranks and research</h2>
+            <p>
+              Press <kbd>F</kbd> on the Headquarters to reach Rank 2. This unlocks Recon Drones,
+              vehicle research and upgrades for individual buildings. An upgraded warehouse doubles its storage.
+              The Rank 2 Heavy Truck Depot adds the PLS Container Truck, and the Rank 2 tracked plant adds Tracked Artillery.
+            </p>
+            <p>
+              <strong>Upgrades.exe</strong> runs one research project per faction at a time.
+              Each of two ranks adds 10% to vehicle health, speed or damage, or 25% to cargo capacity.
+              Losing the last Rank 2 Headquarters pauses research. Completed bonuses still apply to existing and new vehicles.
+            </p>
+          </section>
+        </div>
+
+        <div class="pair">
+          <section class="panel sight">
+            <h2>Visibility and repairs</h2>
+            <p>
+              A Recon Drone can patrol across a river or ridge and share its view with friendly vehicles.
+              Once the last observer leaves, explored ground stays dim and enemy contacts disappear.
+              Resource sites and airports stay marked.
+            </p>
+            <p>
+              Armed vehicles can engage only visible targets within range. Press <kbd>S</kbd> to switch
+              between <strong>Hold Fire</strong> and <strong>Fire at Will</strong>.
+            </p>
+            <p>
+              A parked Wrecker repairs one nearby friendly vehicle or building at 8 HP per second.
+              It starts with the lowest remaining health percentage. Press <kbd>D</kbd> to toggle repairs.
+            </p>
+          </section>
+
+          <section class="panel opponent">
+            <h2>Enemy behavior</h2>
+            <p>
+              The computer opponent builds its base, assigns collectors, processes goods and pays for production
+              and research. It shares stock across its warehouses. The player’s available stock comes from individual warehouses.
+            </p>
+            <p>
+              The first wave check occurs two minutes into the match. If too few vehicles are ready,
+              the enemy skips that departure. If its latest group is wiped out, the next group needs
+              one more vehicle, up to six.
+            </p>
+            <p>
+              Easy reduces enemy health and damage by 10%. Normal uses the base values.
+              Hard raises both by 10%. Changing difficulty preserves the percentage of health remaining.
+            </p>
+          </section>
+        </div>
+
+        <section class="panel interface">
+          <h2>Controls and field tablet</h2>
+          <div class="interfaces">
+            <div>
+              <h3>Vehicle orders</h3>
+              <p>
+                Select a vehicle or drag a box around a group. Right-click the ground or minimap to move.
+                Faster vehicles slow down for the group. Hold <kbd>Shift</kbd> to queue destinations.
+                Press <kbd>R</kbd> on a vehicle to edit a route or on a producer to set its rally point.
+              </p>
+              <p>
+                Save a selection with <kbd>Ctrl + 0–9</kbd>. Press the number once to recall the group
+                or twice to center the camera on it. Left-click or drag on the minimap to move the camera.
+              </p>
+            </div>
+            <div>
+              <h3>Seven applications</h3>
+              <p>
+                <strong>Buildings</strong> and <strong>Units</strong> locate friendly assets.
+                <strong>Logistics</strong> tracks deliveries and factory batches.
+                <strong>Resources</strong> shows inventory and sale prices.
+                <strong>Enemy</strong> lists visible contacts. <strong>Help</strong> explains controls,
+                and <strong>Upgrades</strong> manages research.
+              </p>
+              <p>
+                <kbd>Esc</kbd> closes the tablet without clearing the selection. With no selection or placement
+                in progress, <kbd>Esc</kbd> opens the pause menu. Controls and Settings are also available on the title screen.
+              </p>
+            </div>
           </div>
         </section>
 
-        <section class="project-section">
-          <div class="content-wrap">
-            <h2>Base Building</h2>
-
+        <section class="panel environment">
+          <h2>Models, lighting and audio</h2>
+          <p>
+            A day lasts ten minutes at normal speed. Windows and headlights light up at 18:00 and switch off at 06:00.
+            The nearest visible vehicles get priority for the 30 available pairs of headlights.
+            Pausing stops the clock.
+          </p>
+          <p>
+            The title scene runs its own truck, tank and drone convoy. The menu plays music at one quarter of the saved
+            music volume. <strong>Background Music</strong> and <strong>Vehicle Sounds</strong> have separate sliders.
+          </p>
+          <details>
+            <summary>Unity implementation</summary>
             <p>
-              Buildings are placed on a 10×10 world grid using vehicle-based
-              construction. Current structures include the Headquarters,
-              Barracks, Heavy Truck Production Depot, Tracked Vehicle
-              Production, maintenance facilities, and specialized resource
-              warehouses.
+              Gameplay components stay on the prefab root when a building changes rank.
+              Unity swaps the visual model, leaving the loading points and production queue intact.
+              The <a href="models.html">Model Library</a> includes additional artwork outside the playable roster.
             </p>
-
             <p>
-              Building prefabs use configurable construction costs. Placement
-              checks affordability before accepting an order, and canceled
-              unfinished construction orders refund their paid resources.
+              Ground vehicles navigate on a NavMesh. Recon Drones use their own flight controller.
+              <code>BattlefieldVision</code> supplies the same contact checks to the world, minimap and Enemy application.
+              <code>IAttackController</code> gives the command panel a common way to change fire mode across vehicle types.
             </p>
-
-            <p>
-              Buildings can have health, selection information, faction
-              ownership, and NavMesh obstacles without requiring combat
-              capabilities.
-            </p>
-          </div>
+          </details>
         </section>
 
-        <section class="project-section alternate">
-          <div class="content-wrap">
-            <h2>Resources and Logistics</h2>
-
-            <p>
-              The economy currently includes Money, Food, Water, Fuel, Wood,
-              Metal, and Electronics. Physical resources are stored in
-              specialized warehouses and transported by cargo vehicles.
-            </p>
-
-            <p>
-              The resource interface tracks both warehouse storage and resources
-              currently in transit. Destroyed cargo vehicles and warehouses
-              automatically remove their contents from the displayed totals.
-            </p>
-
-            <p>
-              The long-term goal is for logistics to directly support
-              construction, production, and combat operations.
-            </p>
-          </div>
+        <section class="panel scope">
+          <h2>Match results</h2>
+          <p>
+            A single surviving warehouse keeps a faction in the game after it loses its Headquarters.
+            Neutral airports and unfinished construction sites do not count. If both sides lose their final building
+            in the same check, the result is a draw.
+          </p>
+          <p>
+            The results screen shows elapsed time and difficulty. Players can restart the map or return to the main menu.
+            Winning in Torbia also offers <strong>Next: Atropia</strong>, which starts a new match at the selected difficulty.
+          </p>
+          <p>
+            The <a href="roadmap.html">Roadmap</a> separates completed systems from future work.
+            The <a href="changelog.html">Changelog</a> records changes by development date.
+          </p>
         </section>
 
-        <section class="project-section">
-          <div class="content-wrap">
-            <h2>Production and Manpower</h2>
-
-            <p>
-              Production buildings use reusable production queues. Individual
-              units can require resources, manpower capacity, and construction
-              time before they are spawned.
-            </p>
-
-            <p>
-              Produced units consume manpower while they exist and release that
-              manpower when destroyed. Barracks increase the manpower cap and
-              remove that additional capacity if the Barracks is destroyed.
-            </p>
-
-            <p>
-              The game supports temporary over-cap states. Existing units remain
-              active if a Barracks is lost, but additional units cannot be
-              produced until manpower usage falls back below the available cap.
-            </p>
+        <section class="panel" id="diagrams" aria-labelledby="diagram-title">
+          <h2 id="diagram-title">System diagrams</h2>
+          <div class="diagram-tools">
+            <button type="button" id="diagram-prev" aria-label="Previous diagram">←</button>
+            <select id="diagram-select" aria-label="Select a diagram">
+                <optgroup label="Campaign and match">
+                  <option value="1" data-caption="The player issues orders through the interface. The computer opponent assigns its own workers, builders and field vehicles. Both factions use the same map and production rules, but each pays from its own stock. The match checks buildings on both sides after each simulation update.">1. How the two factions use the same campaign systems</option>
+                  <option value="2" data-caption="The top row follows supplies into the base. Middle routes turn deliveries into cash or vehicles. The lower row shows what happens after a loss. Replacing a destroyed truck can restore a supply route, but the replacement also takes resources away from the next production order.">2. The collection, spending and replacement cycle</option>
+                  <option value="3" data-caption="The menu convoy runs on a separate section of Torbia. The truck, tank and drone repeat their routes without drawing resources, training units or starting the enemy simulation. Settings and Controls return to the title screen.">3. Scene navigation from launch through the results screen</option>
+                  <option value="4a" data-caption="The player starts northwest of the river and the enemy starts southeast. Malaya and Mabini cross directly. The other two bridges connect the banks through Isla Verde. A truck can visit the island airport for full value or stay near a starting base for a shorter trip at half value.">4a. Torbia, San Isidro Basin</option>
+                  <option value="4b" data-caption="The player starts southwest and the enemy northeast. The dry riverbed still divides the ground routes. Vehicles use four bridges while drones can cross the gorge directly. The camera adjusts above the ridges. Qaya Airport pays full value. The west and east airstrips pay half.">4b. Atropia, Qaya Pass</option>
+                </optgroup>
+                <optgroup label="Buildings and research">
+                  <option value="5" data-caption="Read each row from left to right. Rank 2 adds to the producer’s existing choices. For example, upgrading the tracked plant adds Tracked Artillery and keeps the Battle Tank available. Advanced vehicle orders also require an operational Rank 2 HQ.">5. Production choices and the benefits of a second building rank</option>
+                  <option value="6" data-caption="The game checks the footprint and budget before it spends resources. It reserves the cells immediately so a second order cannot claim the same site. A waiting order remains a preview until the builder arrives.">6. Construction activity from placement to registration</option>
+                  <option value="7" data-caption="Messages run from top to bottom. The queue checks the full order before payment. If payment fails partway through, it restores the amounts already taken and releases the reservation. A successful order holds its manpower while it waits.">7. Sequence of a vehicle order and its manpower reservation</option>
+                  <option value="8" data-caption="The HQ opens drone production and vehicle research. A second-rank depot or tracked plant also needs a live HQ II to accept new advanced orders. Losing the last HQ II suspends dependent upgrade timers, but paid vehicle orders stay in their queues.">8. Headquarters prerequisites and building-specific unlocks</option>
+                  <option value="9a" data-caption="Each track advances independently. The second percentage is the total increase over the vehicle’s base value. For example, Armor II gives a 300 HP tank 360 maximum HP. Its remaining health percentage stays the same when the bonus takes effect.">9a. Four research tracks and their cumulative bonuses</option>
+                  <option value="9b" data-caption="The faction owns the research record. A replacement HQ II resumes an interrupted project without charging again. Completed ranks apply to vehicles already in play and to later production.">9b. Research progress during loss and replacement of the last HQ II</option>
+                </optgroup>
+                <optgroup label="Economy and logistics">
+                  <option value="10" data-caption="An empty warehouse does not fund a purchase, even when a loaded vehicle is parked nearby. Unloading increases physical stock. A sale removes the goods and credits the owner’s account. The resource bar distinguishes stored supplies from cargo in transit.">10. Where materials become spendable stock or revenue</option>
+                  <option value="11" data-caption="The route checks for a friendly warehouse of the correct type. It prefers an open dock with a verified return path and compares travel distances along the navigation mesh. A truck already carrying the requested material tries to deliver it first.">11. Dock selection, pickup and delivery on an automatic route</option>
+                  <option value="12" data-caption="A PLS carrying wood and metal drops only its wood at a Wood Warehouse. Metal and any wood that did not fit stay on board. An empty vehicle at the same dock can collect stored wood instead. At a Factory an empty compatible vehicle collects finished crates.">12. How the destination and the truck’s load determine the transfer</option>
+                  <option value="13a" data-caption="A batch removes its ingredients once, when work starts. Automatic production looks for a complete recipe, trying components and construction materials first. A full output store blocks new batches until a truck collects crates.">13a. How a Factory starts and completes a batch</option>
+                  <option value="13b" data-caption="The two branches start with identical cargo. One goes straight to an airport. The other uses five seconds of Factory time and a second pickup. At full price, processing increases the receipt from $80 to $130. A local steel sale earns $65, less than the $80 from exporting unprocessed metal at full price.">13b. Four possible sale amounts for the same ten units of metal</option>
+                </optgroup>
+                <optgroup label="Vehicles and opponent">
+                  <option value="14" data-caption="A world click can identify a resource, dock or building. A minimap click supplies a point on the terrain. Left-clicking or dragging there moves the camera. Right-clicking sends the selection to that point. Shift appends the destination.">14. How world clicks, minimap clicks and command buttons reach a vehicle</option>
+                  <option value="15" data-caption="The return arrow means a friendly observer has moved back into range. A known landmark can remain on the map after an enemy nearby disappears. The minimap, Enemy app and targeting checks all use the current sighting. Neutral airports and resource sites are charted from the start.">15. Visibility states and the systems that use a current sighting</option>
+                  <option value="16a" data-caption="The arrows follow an eligible contact. When a check fails, the vehicle waits or clears the contact. Hold Fire cancels pending attacks. Effects already in flight can still resolve. A destroyed vehicle releases its manpower and loses any cargo it held.">16a. Automatic combat checks and health changes</option>
+                  <option value="16b" data-caption="D toggles automatic repair. A stopped Wrecker selects one other damaged friendly vehicle or completed building within 18 game units. It prioritizes the lowest health percentage and breaks ties by distance. Moving interrupts the repair.">16b. Automatic repair while a Wrecker is parked</option>
+                  <option value="17" data-caption="The controller keeps one Humvee available to build. On campaign maps it can assign up to three additional Humvees to collection, supported by cargo trucks. If the only Humvee is idle between construction jobs, it can collect materials itself.">17. One decision cycle in EnemyAIManager</option>
+                  <option value="18a" data-caption="A missed departure leaves production running. The normal group size starts at two and increases by one every two dispatched waves, up to five. Losing every member of the latest wave raises the minimum to the number sent plus one, capped at six. This rule uses the latest group’s outcome.">18a. How the enemy responds to insufficient vehicles and a lost wave</option>
+                  <option value="18b" data-caption="The game starts checking for a result once both sides have completed buildings. It counts surviving structures each update. A single warehouse can keep a faction in play after its HQ falls. Neutral airports, vehicles and unfinished construction sites do not count.">18b. Victory, defeat and a simultaneous draw</option>
+                </optgroup>
+                <optgroup label="Player interface and environment">
+                  <option value="19a" data-caption="The top bar gives a quick total. The tablet explains where that number comes from. A player short on metal can check stored amounts, inspect truck orders and locate an idle vehicle without leaving the match.">19a. Information and commands on the battlefield HUD</option>
+                  <option value="19b" data-caption="Escape first closes the tablet, cancels placement or clears the selection as appropriate. With no active interaction, it opens Pause. Pausing stops the simulation clock, player orders and enemy decisions. Resume restores play. Exit to Menu loads the animated title scene.">19b. How Escape resolves the current interaction before pausing</option>
+                  <option value="20" data-caption="Sun direction, sky brightness, ambient light and terrain shading change over time. At 18:00 the game enables night materials and vehicle lights. At 06:00 it restores the daytime appearance. Emission masks restrict the glow to windows, lamps and other illuminated surfaces.">20. Clock-driven lighting and independent audio levels</option>
+                </optgroup>
+                <optgroup label="Unity implementation and development">
+                  <option value="21a" data-caption="Read the hollow arrows upward. Both branches inherit the command interface used to supply button labels, tooltips and actions. HumveeCommands specializes vehicle input with a construction menu. RankProductionCommands adds the rank checks shared by eligible producers.">21a. UML class diagram of the command hierarchy</option>
+                  <option value="21b" data-caption="The player manager totals usable warehouses of the requested type. The enemy manager uses a shared inventory. A warehouse panel can display that pool without creating another spendable copy of it.">21b. UML class diagram of stock ownership and cargo transfers</option>
+                  <option value="21c" data-caption="Dashed arrows point toward the class being consulted. BuildingProductionQueue asks BuildingUpgrade whether a new order is unlocked, then reserves manpower and pays through ResourceManager. A rank check runs before the order consumes resources.">21c. UML dependencies between ordering, research and vehicle statistics</option>
+                  <option value="21d" data-caption="The hollow dashed arrows identify classes that implement IAttackController. The other dashed arrows show calls to CombatTargetRules. The shared checks reject friendly, neutral, dead, hidden and out-of-range objects. The player cannot use the minimap to select an unseen enemy.">21d. UML interface for game attacks and shared target validation</option>
+                  <option value="22" data-caption="The first unloading makes ten metal available for purchases. Collecting it again removes that amount from spendable stock. The Factory receives those same units and produces one crate. Its completion has no effect on cash.">22. Sequence diagram of one processed steel sale at full value</option>
+                  <option value="23" data-caption="For a delivery change, I start with a known amount of cargo, issue the order and watch both the truck and destination. If the vehicle arrives but the balance stays the same, I check the navigation stop, transfer component and Inspector references before repeating the test.">23. From a proposed change to a documented work cycle</option>
+                </optgroup>
+            </select>
+            <button type="button" id="diagram-next" aria-label="Next diagram">→</button>
+          </div>
+          <figure aria-live="polite">
+            <a id="diagram-open" href="images/diagrams/1.png" target="_blank" rel="noopener">
+              <img id="diagram-image" src="images/diagrams/1.png" alt="How the two factions use the same campaign systems" />
+            </a>
+            <figcaption>
+              <strong id="diagram-caption">Figure 1. How the two factions use the same campaign systems</strong>
+              <span id="diagram-description">The player issues orders through the interface. The computer opponent assigns its own workers, builders and field vehicles. Both factions use the same map and production rules, but each pays from its own stock. The match checks buildings on both sides after each simulation update.</span>
+            </figcaption>
+          </figure>
+          <div class="diagram-footer">
+            <span id="diagram-count">1 of 32</span>
+            <a id="diagram-zoom" href="images/diagrams/1.png" target="_blank" rel="noopener">Open full size ↗</a>
           </div>
         </section>
-
-        <section class="project-section alternate">
-          <div class="content-wrap">
-            <h2>Combat</h2>
-
-            <p>Selected combat vehicles can switch between Hold Fire and Fire at Will through the standard command panel. IAttackController provides common controls for direct-fire and projectile weapons. Hold Fire clears targets and cancels unlaunched salvo shots; projectiles already in flight continue.</p>
-
-            <p>
-              Armed vehicles can automatically detect hostile Player or Enemy
-              objects, rotate toward targets, fire weapons, deal damage, and
-              destroy targets. Direct-fire weapons use HitscanAttack and can
-              require turret alignment before firing.
-            </p>
-
-            <p>
-              LongRangeProjectileAttack provides reusable indirect-fire behavior
-              with launcher rotation, minimum range, arcing projectiles, salvo
-              timing, configurable spread, splash damage, and impact effects.
-              Current combat vehicles include the Battle Tank, HIMARS, and
-              Tracked Artillery.
-            </p>
-
-            <p>
-              Faction ownership remains independent from weapon behavior,
-              allowing non-combat buildings to be valid combat targets without
-              giving those buildings weapons.
-            </p>
-
-            <p>
-              Damaged units and buildings display world-space health bars with
-              remaining health shown in green and missing health shown in red.
-              Direct-fire weapons use visible yellow LineRenderer tracers while
-              long-range projectiles use visible impact effects.
-            </p>
-          </div>
-        </section>
-
-        <section class="project-section">
-          <div class="content-wrap">
-            <h2>Enemy Forces</h2>
-
-            <p>EnemyAIManager maintains an Enemy Humvee force through the normal production queue, spending Enemy Money, resources, and manpower. Player and Enemy economies are managed separately.</p>
-
-            <p>Enemy vehicles collect Metal and Electronics from shared resource nodes and return cargo to the Enemy Warehouse. Available vehicles can be assigned to collection, looping patrol routes, or an attack route toward the Player.</p>
-
-            <p>Enemy construction, base expansion, larger attack groups, and more adaptive economy priorities remain planned.</p>
-          </div>
-        </section>
-
-        <section class="project-section alternate">
-          <div class="content-wrap">
-            <h2>User Interface</h2>
-
-            <p>The HUD provides resource totals, manpower, game time, selection information, health, cargo, production progress, and command controls. Command hover tooltips explain actions and show construction, production, and manpower costs.</p>
-
-            <p>The in-game menu includes Return to Game, Controls, Settings, Dev Commands, and Exit Game options. Settings now provides separate music and vehicle-movement volume sliders with saved preferences; Controls and Exit remain areas for further menu work.</p>
-
-            <p>The Enemy Info application separates economy and resources from manpower, units, and buildings across two text panels. Health and production bars use reusable Simple UISprite-based displays.</p>
-          </div>
-        </section>
-
-        <section class="project-section">
-          <div class="content-wrap">
-            <h2>Tablet-Based Command Interface</h2>
-
-            <p>The interface uses a ruggedized military tablet design. The main tablet expands and retracts while its top information area remains connected to the device. Smaller command and information panels follow the same visual theme.</p>
-
-            <p>The tablet desktop supports independently opened Help, Resources, Logistics, Units, Buildings, Enemy Info, and Upgrades applications. These provide a reusable framework for management information; Upgrades remains a placeholder for future progression.</p>
-
-            <p>Battlefield movement, combat, construction, selection, and command controls remain accessible without opening the main tablet. Objectives, supply warnings, strategic overlays, and further tablet polish remain planned.</p>
-          </div>
-        </section>
-
-        <section class="project-section alternate">
-          <div class="content-wrap">
-            <h2>Models and Audio</h2>
-            <p>The <a href="models.html">Model Library</a> shows how buildings change between levels and how vehicles look from the RTS camera. It also includes neutral collection sites, scenery, and animated parts.</p>
-            <p>The <a href="game-index.html">Buildings &amp; Units</a> roster distinguishes Phase 3 balance targets, local build settings, and models that have no gameplay values yet.</p>
-            <p>Low-poly military models are integrated into vehicle prefabs with configured turret pivots, launcher pivots, and fire points. Gameplay scripts remain separate from the visual model hierarchy.</p>
-            <p>Weapons, projectile impacts, command execution, vehicle movement, and background music have audio feedback. Driving loops fade with movement, while independent impact sounds can finish after a projectile disappears. Settings controls music and driving volume separately.</p>
-          </div>
-        </section>
-
-        <section class="project-section">
-          <div class="content-wrap">
-            <h2>Planned Features</h2>
-
-            <ul>
-              <li>Player Attack and Attack-Move commands</li>
-              <li>Fog of war with Hidden, Explored, and Visible states</li>
-              <li>
-                Additional muzzle flashes, explosions, and destruction effects
-              </li>
-              <li>
-                Enemy construction, base expansion, larger attack groups, and
-                smarter economy priorities
-              </li>
-              <li>Construction sites requiring delivered resources</li>
-              <li>Import and export logistics systems</li>
-              <li>Minimap</li>
-              <li>Building and unit upgrades</li>
-              <li>Aircraft and helicopters</li>
-              <li>Improved road-based vehicle navigation</li>
-            </ul>
-          </div>
-        </section>
+        <script src="js/diagrams.js" defer></script>
       </main>
 
       <footer>

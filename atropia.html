@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>COMP 465 RTS | Atropia</title>
+    <title>Sustainment Protocol | Atropia</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -24,7 +24,7 @@
       <header>
         <div class="content-wrap">
           <h1>Atropia</h1>
-          <p>Four bridges cross a dry gorge between the mountain settlements and the Caspian coast.</p>
+          <p>Campaign level 2 of Sustainment Protocol. Four bridges cross a dry gorge between the mountain settlements and the Caspian coast.</p>
           <p class="as-of-date">
             <strong>As of:</strong> December 14, 2026
           </p>
@@ -90,7 +90,7 @@
             </div>
             <button id="spin" type="button" aria-pressed="false">Rotate</button>
             <button id="labels" type="button" aria-pressed="true">Labels</button>
-            <button id="layout" type="button" aria-pressed="false" title="Preview the two headquarters, three airfields and twenty collection sites">Example layout</button>
+            <button id="layout" type="button" aria-pressed="false" title="Show all 20 resource plots, including the two reserved for coal and sulfur">Example layout</button>
             <button id="night" type="button" aria-pressed="false">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg>Dusk
             </button>
@@ -109,17 +109,22 @@
         <p id="gestures">Drag to orbit, right-drag to pan, and scroll to zoom. On a touch screen, use two fingers to pan or pinch. Press Home to reset the view.</p>
         <section id="situation" class="brief" aria-labelledby="assignment">
           <div>
-            <h2 id="assignment">Situation at Qaya Pass</h2>
-            <p class="route">The refinery at Sahil Pier has shut down, but the freight train still runs. Containers first brought in for the oil crews now house families in Qaya Heights and shopkeepers in Yeni Bazaar. The markets depend on trucks coming down from the pass.</p>
-            <p>Start on the southwest terrace. The nearby wells and fields supply your first depots. As you expand toward the plateau, keep the delivery lanes clear. The riverbed is dry, but its steep banks and boulders leave just four crossings.</p>
+            <h2 id="assignment">Crossing the gorge</h2>
+            <p>You start on the southwest terrace, opposite the enemy base in the northeast. The dry riverbed lies about 24 metres below the roads. Ground vehicles cross at High Pass, West Gate, Plateau or Salt Quay Bridge.</p>
+            <p>West Gate and Plateau lead to <strong>Qaya Airport</strong>, which pays full price for raw materials and finished crates. The west and east strips pay half. Both factions can use all three airports.</p>
           </div>
           <dl>
             <div><dt>Player build area</dt><dd>26,400 m²</dd></div>
             <div><dt>Enemy build area</dt><dd>26,400 m²</dd></div>
-            <div><dt>Resource plots</dt><dd>20</dd></div>
-            <div><dt>Airfields</dt><dd>3</dd></div>
-            <div><dt>Construction lots</dt><dd>2</dd></div>
+            <div><dt>Active resource sites</dt><dd>18</dd></div>
+            <div><dt>Neutral airports</dt><dd>3</dd></div>
+            <div><dt>Bridges</dt><dd>4</dd></div>
           </dl>
+          <div class="airfields" role="group" aria-label="Locate an airport and compare export rates">
+            <button type="button" data-jump="site-6">West Strip <strong>50%</strong><span aria-hidden="true">↗</span></button>
+            <button type="button" data-jump="site-8">Qaya Airport <strong>100%</strong><span aria-hidden="true">↗</span></button>
+            <button type="button" data-jump="site-7">East Strip <strong>50%</strong><span aria-hidden="true">↗</span></button>
+          </div>
         </section>
         <section id="district" class="guide" aria-labelledby="guide-title">
           <h2 id="guide-title">Around Qaya Pass</h2>
@@ -138,7 +143,7 @@
             </button>
             <button type="button" class="landmark" data-jump="rail">
               <img src="images/atropia/rail.webp" alt="">
-              <span class="caption"><strong>Qaya freight yard</strong><span>A locomotive and four wagons shuttle west from the platform. Select Run train to follow the departure and return.</span><span class="go">View on map <span aria-hidden="true">↗</span></span></span>
+              <span class="caption"><strong>Qaya freight yard</strong><span>Select Run train to follow the locomotive west and back. The train carries no resources in the campaign.</span><span class="go">View on map <span aria-hidden="true">↗</span></span></span>
             </button>
             <button type="button" class="landmark" data-jump="salt">
               <img src="images/atropia/salt.webp" alt="">
@@ -152,10 +157,10 @@
         </section>
         <section id="plots" class="placements" aria-labelledby="sites-title">
           <h2 id="sites-title">Sites and resources</h2>
-          <p>Each starting area has six nearby plots. Eight more lie farther out, including the coal cut east of the freight yard and the sulfur pit below Qaya Heights. Each resource plot measures 30 × 30 metres.</p>
-          <p>Turn on <strong>Example layout</strong> to preview two headquarters, three airfields and twenty collection sites. These buildings appear only in this viewer. Both construction lots stay open.</p>
+          <p>Each base has six nearby sites for wood, metal, electronics, fuel, water and food. Six more sites lie farther out. The <strong>18 active sites</strong> each hold 1,000 units and recover 40 units per minute.</p>
+          <p>The <strong>Example layout</strong> and site list show all 20 plots in the terrain model. The coal cut east of the freight yard and the sulfur pit below Qaya Heights are reserved. Trucks cannot collect either material in version 1.0.</p>
           <div id="siteGroups"></div>
-          <p class="reference">Atropia V2 · Coordinates are in metres from the map center. X increases eastward and Z increases northward.</p>
+          <p class="reference">Atropia V2 terrain model. Coordinates are in metres from the map center. X increases eastward and Z increases northward.</p>
         </section>
       </main>
 

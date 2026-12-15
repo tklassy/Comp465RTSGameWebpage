@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>COMP 465 RTS | Roadmap</title>
+    <title>Sustainment Protocol | Roadmap</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -15,18 +15,79 @@
     />
 
     <link rel="stylesheet" href="css/styles.css" />
+    <style>
+      .roadmap-entry {
+        color: #393c38;
+        background: var(--panel);
+      }
+      .roadmap-entry.priority-entry { --panel: #ead2bb; }
+      .roadmap-entry.completed-entry { --panel: #c6d8bd; }
+      .roadmap-entry.future-entry { --panel: #c9ddf2; }
+      .roadmap-entry.history-entry { --panel: #ddd2e0; }
+
+      .roadmap-entry .date-description {
+        color: #45433f;
+        font-size: 0.62em;
+        line-height: 1.5;
+      }
+      .roadmap-entry summary:focus-visible {
+        outline: 3px solid #365973;
+        outline-offset: -6px;
+        border-radius: 15px;
+      }
+      .roadmap-content h2 {
+        margin: 28px 0 14px;
+        color: #333630;
+        font-size: 1.3rem;
+        font-weight: 600;
+        line-height: 1.3;
+      }
+      .roadmap-content h2:first-child { margin-top: 0; }
+      .roadmap-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+      .roadmap-grid .roadmap-item {
+        margin: 0;
+        padding: 19px 21px;
+        overflow-wrap: anywhere;
+        background: #fff9ed;
+      }
+      .roadmap-grid .roadmap-item:nth-child(6n+2) { background: #edf5fa; }
+      .roadmap-grid .roadmap-item:nth-child(6n+3) { background: #f4eff9; }
+      .roadmap-grid .roadmap-item:nth-child(6n+4) { background: #eff6ec; }
+      .roadmap-grid .roadmap-item:nth-child(6n+5) { background: #e9f5f2; }
+      .roadmap-grid .roadmap-item:nth-child(6n) { background: #fff1e8; }
+      .roadmap-item h3 { font-size: 1.13rem; line-height: 1.32; }
+      .roadmap-item p { margin-top: 0; line-height: 1.52; }
+      .roadmap-item a { color: #284d65; text-underline-offset: 0.18em; }
+      .roadmap-item a:hover { color: #102d40; }
+      @media (max-width: 700px) {
+        .roadmap-entry summary { padding: 20px 48px 20px 19px; font-size: 1.4rem; }
+        .roadmap-entry summary::after { right: 17px; }
+        .roadmap-entry .date-description { font-size: 0.94rem; }
+        .roadmap-content { padding: 0 14px 18px; }
+        .roadmap-content h2 { font-size: 1.14rem; }
+        .roadmap-grid { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+        .roadmap-grid .roadmap-item { padding: 16px; }
+      }
+      @media (max-width: 420px) {
+        header h1 { font-size: 1.8rem; }
+      }
+    </style>
   </head>
 
   <body>
     <div class="site-container">
       <header>
         <div class="content-wrap">
-          <h1>RTS Development Roadmap</h1>
+          <h1>Development Roadmap</h1>
 
           <p>
-            A living overview of current development priorities, completed
-            systems, and planned features for the COMP 465 real-time strategy
-            project.
+            Sustainment Protocol 1.0 includes two campaign maps, nine vehicles
+            and twelve buildable structures. The remaining release checks cover
+            both maps and the standalone game.
           </p>
 
           <p class="as-of-date">
@@ -50,933 +111,346 @@
 
       <main class="page-content">
         <!-- To Do -->
-        <details class="roadmap-entry priority-entry">
+        <details class="roadmap-entry priority-entry" id="todo">
           <summary>
             To Do
-            <span class="date-description">
-              Planned, unfinished, and future development work
-            </span>
+            <span class="date-description">Four checks for the standalone build, including match results and the 15–20 minute target.</span>
           </summary>
-
           <div class="roadmap-content">
-            <div class="roadmap-item priority">
-              <h3>Enemy AI Strategy</h3>
-              <p>Give the AI one complete match strategy for building its economy, defending its base, and deciding when to attack. Add a choice of strategies if time permits.</p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Difficulty Options</h3>
-              <p>Let the player select a difficulty before the match and use it to tune AI behavior.</p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Win and Loss Conditions</h3>
-              <p>Define what ends the match, show the result to the player, and test both outcomes in the standalone build.</p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Phase 3 Diagrams</h3>
-              <p>Create a class diagram for the main game systems, a sequence diagram for a player command, and an activity diagram for match flow.</p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Lighting and Day-Night Cycle</h3>
-              <p>Improve map lighting and gameplay readability. Explore a day-night cycle using the game clock as a stretch goal.</p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Save and Continue</h3>
-              <p>Stretch goal: save an in-progress match and resume it after closing the game.</p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Additional Audio</h3>
-              <p>Add menu clicks, UI selection feedback, and combat music. Add construction, destruction, and alert sounds, and balance volume levels and loops.</p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Right-Click Navigation Flag</h3>
-              <p>Show a temporary destination flag when the Player issues a right-click movement order, then remove it after a short delay.</p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Startup Menu and Level Selection</h3>
-              <p>Open a title menu on launch with looping music, Start Game, level selection, and Settings.</p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Expanded Audio Controls</h3>
-              <p>Extend the existing music and vehicle-movement sliders with additional sound categories, such as weapons and UI sounds.</p>
-            </div>
-
-            <!-- Next Work Cycle: UI, Economy, and Automation -->
-
-            <div class="roadmap-item priority">
-              <h3>Tablet-Based UI Revamp</h3>
-              <p>Continue refining the implemented military tablet interface with consistent frames, spacing, button states, and layouts across the main tablet, command panel, and selected-object display.</p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>UI Polish Pass</h3>
-
-              <p>
-                Improve the HUD with finished borders, frames, headers, spacing,
-                backgrounds, button states, and other visual details while
-                converting appropriate panels into tablet-style displays.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Tutorial and Objective Interface</h3>
-
-              <p>
-                Add a reusable tutorial and objective display that gives the
-                Player guidance, current objectives, progress information, and
-                completion feedback. Initial objectives will introduce
-                selection, construction, resource collection, logistics routes,
-                production, rally points, and combat.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Basic Player Economy</h3>
-
-              <p>
-                Implement a simple Player economy so Money has a recurring
-                gameplay loop beyond starting resources. Establish the baseline
-                systems for starting Money, basic income, construction expenses,
-                and vehicle production expenses before adding more advanced
-                economic systems.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Automatic Resource Routes</h3>
-
-              <p>
-                Allow a compatible logistics vehicle to automatically create a
-                repeating collection route when the Player right-clicks a
-                resource node. The vehicle selects the nearest compatible Player
-                warehouse and establishes a Resource Node → Warehouse → Resource
-                Node loop while preserving the manual Route command for advanced
-                networks.
-              </p>
-
-              <p>
-                Warehouse fullness does not prevent the route from being
-                created. The vehicle continues operating the assigned route and
-                unloads whenever storage capacity becomes available.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Strategic Overlay System</h3>
-
-              <p>
-                Create a reusable battlefield overlay system controlled through
-                the tablet interface. Overlay layers can display logistics,
-                supply, combat, production, and other strategic information
-                without replacing the normal battlefield view.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Logistics Overlay</h3>
-
-              <p>
-                Display resource sites, warehouses, active logistics routes,
-                vehicle cargo movement, manufacturing facilities, and
-                supply-network relationships directly over the battlefield.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Supply Warning Overlay</h3>
-
-              <p>
-                Allow the Player to highlight units and facilities with low
-                Fuel, Ammunition, Food, Water, or other required supplies.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Weapon Range Visualization</h3>
-
-              <p>
-                Display weapon ranges when hovering over or selecting friendly
-                or enemy combat units. Direct-fire units show maximum range,
-                while artillery and rocket systems display both minimum and
-                maximum engagement ranges using the actual combat-component
-                values.
-              </p>
-            </div>
-
-            <!-- Production and Logistics Automation -->
-
-            <div class="roadmap-item priority">
-              <h3>Maintain Stock Production</h3>
-
-              <p>
-                Allow manufacturing facilities to maintain a Player-defined
-                quantity of finished products in local storage. When stock falls
-                below the configured target, the facility automatically queues
-                enough production to restore the requested amount while
-                accounting for stored, currently producing, and already queued
-                items.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Production Storage</h3>
-
-              <p>
-                Give manufacturing facilities local output storage so
-                ammunition, components, and other manufactured resources remain
-                at the facility until collected or transported.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Context-Sensitive Right-Click Commands</h3>
-
-              <p>
-                Expand right-click interaction so common actions are inferred
-                from the selected unit and clicked target, including movement,
-                attacking, automatic resource routes, cargo delivery, repair,
-                and supply interactions.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Unit Rules of Engagement</h3>
-              <p>Expand the implemented Hold Fire and Fire at Will controls with additional aggressive, defensive, and return-fire behavior. Preserve the shared weapon-control interface while adding distinct targeting and movement rules.</p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Control Groups</h3>
-
-              <p>
-                Add standard RTS control groups so selected units can be assigned
-                to numbered groups, quickly reselected, and centered by the
-                camera.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Vehicle Spacing and Formations</h3>
-
-              <p>
-                Add basic group spacing options such as Tight, Normal, and
-                Spread to reduce vehicle stacking and improve battlefield
-                organization.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Unit Supply Status</h3>
-
-              <p>
-                Expand unit information to show operational supply levels such as
-                Ammunition, Fuel, and Health, with low-resource indicators that
-                can also feed the strategic overlay and warning systems.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Automatic Battlefield Resupply Upgrade</h3>
-
-              <p>
-                Add a late-game upgrade that allows selected logistics systems
-                to automatically respond to battlefield supply shortages. Before
-                this upgrade is unlocked, identifying shortages and organizing
-                combat-unit resupply remains the Player's responsibility.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Attack Command</h3>
-
-              <p>
-                Allow Player combat units to receive a direct order to attack a
-                selected hostile target.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Attack-Move Command</h3>
-
-              <p>
-                Allow combat vehicles to move toward a destination while
-                engaging hostile targets encountered along the way.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Expanded Combat Effects</h3>
-
-              <p>
-                Expand the current projectile impact effects with muzzle flashes,
-                larger explosions, and vehicle or building destruction effects.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Enemy Building Prefabs</h3>
-
-              <p>
-                Continue creating and configuring enemy-owned buildings using
-                the current faction, health, selection, and destruction systems.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>RTS-Style Enemy Base and Economy AI</h3>
-
-              <p>
-                Replace free enemy spawning with an AI-controlled faction that
-                follows the same rules as the Player. The Enemy should collect
-                and store resources, pay construction and production costs,
-                build its own base, produce vehicles through normal production
-                queues, form attack groups, replace losses, and rebuild
-                destroyed infrastructure.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Enemy Logistics Routes</h3>
-
-              <p>
-                Allow Enemy logistics vehicles to use the same resource nodes,
-                cargo, warehouses, and persistent route systems as the Player so
-                disrupting enemy transportation directly affects its economy.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Enemy Attack Groups</h3>
-
-              <p>
-                Have the Enemy assemble actually produced combat vehicles into
-                attack groups, launch attacks when force requirements are met,
-                and then rebuild the next force instead of spawning attackers
-                for free.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Base Patrol</h3>
-
-              <p>
-                Add a dedicated Enemy patrol role focused on the immediate base
-                perimeter, important production buildings, warehouses, and
-                nearby approaches so the Enemy maintains a local defensive
-                presence instead of relying only on broader patrol routes.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Map Patrol</h3>
-
-              <p>
-                Add dedicated Enemy patrol units or formations that travel
-                broader strategic routes between roads, shared resource sites,
-                intersections, and likely Player approaches across the map.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Fog of War and Vision</h3>
-
-              <p>
-                Add Hidden, Explored, and Visible map states with configurable
-                sight ranges. Combat systems should require current visibility
-                before acquiring or firing on hostile targets.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Minimap</h3>
-
-              <p>
-                Add a minimap showing terrain, Player units, buildings,
-                resources, and enemy contacts.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Enable NavMesh for Built Roads</h3>
-
-              <p>
-                Update runtime navigation so Player-built roads, bridges, and
-                other traversable surfaces can affect NavMesh movement.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Road Navigation Preference</h3>
-
-              <p>
-                Add a dedicated Road NavMesh Area so vehicles prefer roads when
-                calculating paths.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Construction Sites</h3>
-
-              <p>
-                Replace completed-building construction with temporary
-                construction sites that remain until construction requirements
-                are met.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Construction Material Delivery</h3>
-
-              <p>
-                Require physical resources to be delivered to construction sites
-                before buildings can be completed.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Automatic Material Requirements</h3>
-
-              <p>
-                Allow logistics vehicles to deliver only the amount of each
-                resource still required by a construction site.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Construction Labor</h3>
-
-              <p>
-                Allow nearby vehicles to contribute construction progress, with
-                dedicated construction vehicles providing a speed bonus.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Import / Export System</h3>
-
-              <p>
-                Expand the resource economy with Import and Export Warehouses
-                connected to Shipping and Receiving.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Seven-Day Logistics Cycle</h3>
-
-              <p>
-                Process Headquarters orders and exports on a repeating
-                seven-game-day schedule using the existing game-time system.
-              </p>
-            </div>
-
-
-            <!-- Expanded Economy and Production -->
-
-            <div class="roadmap-item priority">
-              <h3>Building Operating Costs</h3>
-
-              <p>
-                Give selected buildings recurring monetary operating expenses in
-                addition to their initial construction costs, making base
-                expansion increase ongoing financial requirements.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Building Income and Expense Tracking</h3>
-
-              <p>
-                Track money generated and consumed by buildings and display
-                operating costs, revenue, and potentially net profitability in
-                the UI.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Raw Resource Economy</h3>
-
-              <p>
-                Expand resource collection around raw materials that must be
-                physically harvested and transported before they can be used or
-                processed.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Resource Refining</h3>
-
-              <p>
-                Add factories that convert raw materials into refined resources such
-                as Fuel, processed Metal, purified Water, and other usable
-                industrial materials.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Advanced Manufacturing</h3>
-
-              <p>
-                Add additional production stages that combine refined materials
-                into finished goods such as Ammunition, vehicle parts,
-                Electronics, explosives, and construction materials.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Automated Production Chains</h3>
-
-              <p>
-                Allow logistics routes, warehouses, factories, and vehicles to
-                form automated supply chains that continuously collect,
-                transport, process, and distribute resources.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Export Economy</h3>
-
-              <p>
-                Allow surplus resources and manufactured products to be transported
-                to Export Warehouses and sold for Money.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Production Profitability Information</h3>
-
-              <p>
-                Display production value, operating expenses, and estimated
-                profit for industrial buildings or production chains where
-                appropriate.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Building Pause / Shutdown Controls</h3>
-
-              <p>
-                Allow production facilities to be temporarily paused to stop
-                production and reduce or eliminate operating expenses when they
-                are not needed.
-              </p>
-            </div>
-
-            <!-- Expanded Military Supply System -->
-
-            <div class="roadmap-item priority">
-              <h3>Ammunition Resource</h3>
-
-              <p>
-                Add Ammunition as a physical manufactured resource required by
-                combat units rather than allowing weapons to fire indefinitely.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Ammunition Manufacturing</h3>
-
-              <p>
-                Add factories that manufacture Ammunition from appropriate
-                processed resources.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Ammunition Distribution</h3>
-
-              <p>
-                Require Ammunition to be transported from factories or warehouses
-                to military facilities, forward bases, or combat units.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Weapon-Specific Ammunition Consumption</h3>
-
-              <p>
-                Make different weapon systems consume Ammunition at different
-                rates, with artillery and rocket systems requiring substantially
-                more logistical support than lighter weapons.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Food Supply System</h3>
-
-              <p>
-                Make Food an operational resource used to support manpower,
-                facilities, or other military operations.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Water Supply System</h3>
-
-              <p>
-                Make Water an operational resource used to support manpower and
-                base operations.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Fuel Consumption System</h3>
-
-              <p>
-                Expand Fuel into an actively consumed logistical resource for
-                vehicles, generators, and selected buildings.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Forward Supply Points</h3>
-
-              <p>
-                Allow Ammo, Fuel, Food, Water, and other supplies to be staged
-                closer to combat areas so units do not always depend directly
-                on the main base.
-              </p>
-            </div>
-
-            <!-- Electricity and Power -->
-
-            <div class="roadmap-item priority">
-              <h3>Electricity System</h3>
-
-              <p>
-                Add electrical power as a support system for industrial and
-                advanced military facilities.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Mobile Generator Trailer</h3>
-
-              <p>
-                Add a towable generator that consumes Fuel and provides
-                electrical support to nearby buildings.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Mobile Generator Vehicle</h3>
-
-              <p>
-                Add a generator mounted on a truck or flatbed platform that can
-                move with forward bases and provide power within a configurable
-                radius.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Generator Fuel Consumption</h3>
-
-              <p>
-                Make generators continuously consume Fuel while operating,
-                creating another logistics requirement for powered facilities.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Power Radius System</h3>
-
-              <p>
-                Provide electrical power to buildings within a generator's
-                effective area without requiring a detailed cable or electrical
-                grid simulation.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Powered Production Bonus</h3>
-
-              <p>
-                Give powered factories and production facilities increased
-                production speed or efficiency.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Power-Required Advanced Buildings</h3>
-
-              <p>
-                Allow selected advanced facilities to require electricity to
-                operate while basic structures remain functional without power.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Permanent Base Generator</h3>
-
-              <p>
-                Add a larger stationary generator building with greater output
-                and coverage than mobile generator systems.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Power Infrastructure as Strategic Targets</h3>
-
-              <p>
-                Make generators and other power infrastructure meaningful
-                strategic targets whose destruction can reduce production or
-                disable advanced systems.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Integrated Logistics and Industrial Economy</h3>
-
-              <p>
-                Create a complete economic loop where raw resources are harvested,
-                transported, refined, manufactured into useful or valuable
-                products, distributed to military forces or exported for Money,
-                and used to fund continuing military and industrial operations.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Resource Tooltip Interaction</h3>
-
-              <p>
-                Allow individual warehouse and vehicle entries in resource
-                tooltips to select or focus the camera on that object.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Production Queue Visuals</h3>
-
-              <p>
-                Replace the simple queue count with visual queue boxes or unit
-                icons showing upcoming production.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Resource and Manpower Warning Popups</h3>
-
-              <p>
-                Finish world-positioned warning messages for failed construction
-                and production attempts. Building shortages should appear near
-                the attempted construction location, while production and
-                manpower shortages should appear above the selected production
-                building.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Game Speed Controls</h3>
-
-              <p>
-                Add HUD controls for pause, normal speed, and accelerated game
-                speeds.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>UI Scaling and Layout</h3>
-
-              <p>
-                Continue refining HUD scaling, anchors, panel sizing, and
-                support for different screen resolutions.
-              </p>
-            </div>
-<div class="roadmap-item priority">
-              <h3>Asset Updates</h3>
-
-              <p>
-                Continue replacing primitive and placeholder geometry with
-                low-poly vehicle, building, and environment assets.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Upgrades System</h3>
-
-              <p>
-                Add building and unit upgrades using progression levels such as
-                Level I, II, and III.
-              </p>
-            </div>
-<!-- Expanded Vehicle and Combat Roster -->
-<div class="roadmap-item priority">
-              <h3>M270 MLRS-Style Rocket Artillery</h3>
-
-              <p>
-                Add a heavier tracked multiple-launch rocket system with larger
-                salvo capacity at the cost of mobility and greater logistics
-                requirements.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Recon Drones</h3>
-
-              <p>
-                Add deployable drones for scouting, spotting enemies, extending
-                vision, and supporting long-range weapons.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Drone Upgrades and Variants</h3>
-
-              <p>
-                Allow drones to receive specialized upgrades or roles, including
-                improved reconnaissance, weapons, and one-way explosive
-                contact-detonation configurations.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>8×8 Heavy Logistics Platform</h3>
-
-              <p>
-                Add a heavy wheeled logistics platform based around PLS and
-                wrecker-style vehicles that can support multiple specialized
-                configurations.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>8×8 Cargo Truck</h3>
-
-              <p>
-                Add a high-capacity cargo configuration for transporting bulk
-                physical resources between resource sites, warehouses,
-                factories, and bases.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>8×8 Fuel Truck</h3>
-
-              <p>
-                Add a dedicated high-capacity Fuel transport configuration for
-                supplying vehicles, generators, and facilities.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>8×8 Repair / Wrecker Vehicle</h3>
-
-              <p>
-                Add a mobile repair and recovery vehicle capable of servicing
-                damaged vehicles in the field.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>MRAP / Protected Scout Vehicle</h3>
-
-              <p>
-                Add mine-resistant vehicles for protected reconnaissance, convoy
-                escort, route scouting, and operating in hazardous areas.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Route-Clearance Vehicle</h3>
-
-              <p>
-                Add a specialized protected vehicle capable of detecting and
-                clearing mines along important logistics routes.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Mine Deployment System</h3>
-
-              <p>
-                Allow selected engineer or support vehicles to deploy mines,
-                potentially as an upgrade or equipment option instead of a
-                completely separate vehicle.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Air-Defense Vehicle</h3>
-
-              <p>
-                Add a mobile air-defense unit designed to protect bases,
-                logistics formations, and artillery from drones and future
-                aircraft.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Forward Observer / Recon Vehicle</h3>
-
-              <p>
-                Add a lightly armed reconnaissance vehicle designed to locate
-                targets and provide targeting information for artillery and
-                rocket systems.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Transport / Attack Helicopters</h3>
-
-              <p>
-                Expand helicopter roles to include transport, reconnaissance,
-                logistics, and combat using movement independent from the ground
-                NavMesh.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Additional Map</h3>
-
-              <p>
-                Create another playable map and continue work toward supporting
-                custom maps or heightmap imports.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Map Development</h3>
-
-              <p>
-                Continue expanding terrain detail with roads, trees, hills,
-                bridges, resource areas, bases, and strategic routes.
-              </p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Finish In-Game Menu Functions</h3>
-              <p>Finish Controls and Exit Game and expand the in-game settings beyond the existing audio controls.</p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Custom Cursor</h3>
-
-              <p>
-                Replace the default system cursor with a game-specific cursor
-                and eventually support different cursor states for movement,
-                attacking, selection, construction, and other RTS commands.
-              </p>
+            <h2>Standalone build checks</h2>
+            <div class="roadmap-grid">
+              <div class="roadmap-item priority">
+                <h3>Match Results and Level Changes</h3>
+                <p>Finish Torbia and Atropia in the desktop build. Check victory, defeat and a draw. Check Restart and Main Menu for each result. Confirm that a Torbia victory also offers Next: Atropia.</p>
+              </div>
+              <div class="roadmap-item priority">
+                <h3>Campaign Timing</h3>
+                <p>Play both maps on Normal. Record the first enemy arrival, first Rank 2 vehicle order and match length. Compare each match with the 15–20 minute goal.</p>
+              </div>
+              <div class="roadmap-item priority">
+                <h3>Routes and Exports</h3>
+                <p>Test the bridges and warehouse docks on each map. Fill a Wood Warehouse during an automatic route and compare the same shipment at local and contested airports.</p>
+              </div>
+              <div class="roadmap-item priority">
+                <h3>Display and Controls</h3>
+                <p>Check the tablet, minimap, command panel and menus at different resolutions. Verify that Escape closes the active layer and that saved audio levels carry into both maps.</p>
+              </div>
             </div>
           </div>
         </details>
 
         <!-- Completed -->
-        <details class="roadmap-entry completed-entry">
+        <details class="roadmap-entry completed-entry" id="completed">
           <summary>
             Completed
-            <span class="date-description">
-              Systems that are currently implemented and working
-            </span>
+            <span class="date-description">December 14 additions to the campaign, economy, vehicles, enemy AI and interface.</span>
           </summary>
-
           <div class="roadmap-content">
+            <h2>Campaign and match rules</h2>
+            <div class="roadmap-grid">
+              <div class="roadmap-item completed">
+                <h3>Startup Menu and Level Selection</h3>
+                <p>A truck, tank and drone cross the title screen on a loop. Start opens Campaign with both maps available. Settings, Controls and Quit are on the main menu.</p>
+              </div>
+              <div class="roadmap-item completed">
+                <h3>Torbia — San Isidro Basin</h3>
+                <p>The player starts on the northwest terrace of <a href="torbia.html">San Isidro Basin</a>. Two bridges cross directly and two connect the banks through Isla Verde. The island airport pays full export value.</p>
+              </div>
+              <div class="roadmap-item completed">
+                <h3>Atropia — Qaya Pass</h3>
+                <p>The second campaign map, <a href="atropia.html">Qaya Pass</a>, places the player southwest of a dry gorge. Four bridges connect the two sides. Qaya Airport buys shipments at full value.</p>
+              </div>
+              <div class="roadmap-item completed">
+                <h3>Win and Loss Conditions</h3>
+                <p>Destroy all completed enemy buildings to win. Losing the last friendly building ends the match in defeat. If both factions lose their last building in the same check, the match ends in a draw. Unfinished sites and neutral airports do not count.</p>
+              </div>
+              <div class="roadmap-item completed">
+                <h3>Difficulty Options</h3>
+                <p>Easy sets enemy health and damage to 90%, Normal to 100% and Hard to 110%. The same slider appears before and during a match. Changing it preserves the percentage of health remaining.</p>
+              </div>
+              <div class="roadmap-item completed">
+                <h3>Pause and In-Game Menus</h3>
+                <p>Pause stops the simulation. Players can resume, open Controls or Settings, use Dev Commands or return to the title screen. The results screen offers a restart and a direct transition from a Torbia victory to Atropia.</p>
+              </div>
+            </div>
+            <h2>Collection, manufacturing and exports</h2>
+            <div class="roadmap-grid">
+              <div class="roadmap-item completed">
+                <h3>Starting Bases and Income</h3>
+                <p>Each base starts with a Headquarters, one Humvee and warehouses for wood and metal. Both factions receive $5,000, 300 wood and 300 metal. The starting Headquarters can produce another Humvee without electronics. Exports fund further orders.</p>
+              </div>
+              <div class="roadmap-item completed">
+                <h3>Raw Resources and Regeneration</h3>
+                <p>Each map has 18 sites across six resources. Wood, metal, electronics, fuel, water and food sites hold 1,000 units each and recover 40 units per minute.</p>
+              </div>
+              <div class="roadmap-item completed">
+                <h3>Automatic Resource Routes</h3>
+                <p>Right-clicking a resource site starts a repeating collection route. Trucks prefer a reachable matching warehouse with room and a return route. If a dock fills, the truck checks alternatives.</p>
+              </div>
+              <div class="roadmap-item completed">
+                <h3>Context-Sensitive Deliveries</h3>
+                <p>Right-clicking a warehouse, Factory or airport sends the truck to its dock. Empty trucks load from warehouses. Loaded trucks drop only matching cargo, leaving the rest aboard for later stops.</p>
+              </div>
+              <div class="roadmap-item completed">
+                <h3>Resource Refining</h3>
+                <p>A Factory produces lumber, steel, purified water, packaged food and refined fuel in five-second batches. Two-material recipes produce components or construction materials in eight seconds.</p>
+              </div>
+              <div class="roadmap-item completed">
+                <h3>Production Storage and Controls</h3>
+                <p>Each Factory holds 100 units per input and 30 finished crates in total. Players can choose a recipe, select automatic production or put a batch on hold and resume it later.</p>
+              </div>
+              <div class="roadmap-item completed">
+                <h3>Automated Production Chains</h3>
+                <p>A player can link collection sites, warehouses, factories and airports with repeating truck routes. An empty truck can collect finished crates once a Factory completes a batch.</p>
+              </div>
+              <div class="roadmap-item completed">
+                <h3>Export Economy</h3>
+                <p>Either faction can sell raw materials and finished goods at three neutral airports per map. Local strips pay half value. At full value, ten metal sell for $80 or yield a steel crate worth $130.</p>
+              </div>
+            </div>
+            <h2>Construction, upgrades and vehicles</h2>
+            <div class="roadmap-grid">
+              <div class="roadmap-item completed">
+                <h3>Construction Sites and Timers</h3>
+                <p>Humvees build twelve types of structures. A site appears when its assigned builder arrives. The timer pauses if the builder moves out of range. Canceling a job releases the grid space and refunds the cost.</p>
+              </div>
+              <div class="roadmap-item completed">
+                <h3>Resource and Manpower Warnings</h3>
+                <p>Placement warnings appear near the proposed site. Production buildings report missing stock or manpower. A Humvee that cannot reach a job displays a warning and releases the site.</p>
+              </div>
+              <div class="roadmap-item completed">
+                <h3>Building Upgrades</h3>
+                <p>Upgrading a Headquarters to Rank 2 unlocks upgrades for Barracks, warehouses, Heavy Truck Depots and tracked vehicle plants. A Rank 2 Barracks contributes 20 manpower slots. An upgraded player warehouse holds 2,000 units.</p>
+              </div>
+              <div class="roadmap-item completed">
+                <h3>Faction Research</h3>
+                <p>Upgrades.exe provides two ranks each of Armor, Mobility, Firepower and Logistics. Completed upgrades affect current and future vehicles. Losing the last Rank 2 Headquarters suspends active research until a replacement is ready.</p>
+              </div>
+              <div class="roadmap-item completed">
+                <h3>Recon Drones</h3>
+                <p>Upgrading a Headquarters to Rank 2 unlocks drone production. Drones can cross terrain independently of roads and bridges, follow repeating patrols and reveal contacts within 100 game units.</p>
+              </div>
+              <div class="roadmap-item completed">
+                <h3>8×8 PLS Container Truck</h3>
+                <p>The Rank 2 Heavy Truck Depot produces the PLS Container Truck. It carries 100 units of mixed cargo, or 150 with both Logistics upgrades.</p>
+              </div>
+              <div class="roadmap-item completed">
+                <h3>8×8 Wrecker</h3>
+                <p>Maintenance produces the Wrecker. A parked Wrecker restores 8 HP per second to one nearby friendly vehicle or building at a time. Press D to toggle repairs.</p>
+              </div>
+              <div class="roadmap-item completed">
+                <h3>Building and Vehicle Balance</h3>
+                <p>Base health now ranges from 300 HP for a warehouse to 900 HP for Headquarters. Production times range from two seconds for a Humvee to ten seconds for Tracked Artillery. Fuel Truck and artillery costs were revised.</p>
+              </div>
+            </div>
+            <h2>Enemy operations and vision</h2>
+            <div class="roadmap-grid">
+              <div class="roadmap-item completed">
+                <h3>Enemy AI Strategy</h3>
+                <p>The enemy assigns builders and collectors, checks its stock, pays for construction and production, and replaces losses. It uses the same manpower limits and research costs as the player.</p>
+              </div>
+              <div class="roadmap-item completed">
+                <h3>Enemy Building Prefabs</h3>
+                <p>Enemy structures have faction-specific models, ownership, health and selection data. Each campaign map provides construction plots that leave access to vehicle exits and loading docks.</p>
+              </div>
+              <div class="roadmap-item completed">
+                <h3>Enemy Logistics Routes</h3>
+                <p>Enemy trucks collect from shared sites, deliver materials to the faction’s pooled inventory, supply a Factory and export cargo when the base needs cash.</p>
+              </div>
+              <div class="roadmap-item completed">
+                <h3>Base Patrol</h3>
+                <p>Vehicles assigned to defense patrol near the enemy base and respond to nearby visible contacts. Scouts and repair vehicles have separate roles.</p>
+              </div>
+              <div class="roadmap-item completed">
+                <h3>Adaptive Enemy Attack Groups</h3>
+                <p>When the most recent wave is wiped out, the next group’s minimum rises by one, up to six vehicles. If too few are ready, the enemy skips that departure and continues production.</p>
+              </div>
+              <div class="roadmap-item completed">
+                <h3>Fog of War and Vision</h3>
+                <p>Explored ground stays dim after friendly units leave. Only enemies currently in view appear on the minimap and in the Enemy application. Combat also requires a visible contact within range.</p>
+              </div>
+            </div>
+            <h2>Vehicle controls and interface</h2>
+            <div class="roadmap-grid">
+              <div class="roadmap-item completed">
+                <h3>Minimap</h3>
+                <p>Left-click or drag to move the camera. Right-click to send selected vehicles and hold Shift to queue another stop. The tablet border does not accept movement orders.</p>
+              </div>
+              <div class="roadmap-item completed">
+                <h3>Control Groups</h3>
+                <p>Ctrl and a number save a selection. Press the number once to recall it or twice to center the camera. Hold Ctrl and Shift while pressing a number to add units to a saved group.</p>
+              </div>
+              <div class="roadmap-item completed">
+                <h3>Coordinated Group Movement</h3>
+                <p>Faster vehicles slow down for slower members of a shared move order. A vehicle that cannot reach the destination will not hold up the group indefinitely.</p>
+              </div>
+              <div class="roadmap-item completed">
+                <h3>Right-Click Navigation Flag</h3>
+                <p>A temporary flag marks a new movement order for about 1.4 seconds. Route markers remain visible while editing. Production buildings use a separate rally flag.</p>
+              </div>
+              <div class="roadmap-item completed">
+                <h3>Tablet Applications</h3>
+                <p>Buildings, Units, Logistics, Resources, Enemy, Help and Upgrades now have working screens. Players can find idle or damaged vehicles, check shipments and compare export prices.</p>
+              </div>
+              <div class="roadmap-item completed">
+                <h3>Command and Selection Panels</h3>
+                <p>Close-up portraits, command icons and larger selection outlines identify the current unit or building. Health bars follow the models. Fire control tooltips show the selected mode.</p>
+              </div>
+              <div class="roadmap-item completed">
+                <h3>Controls and Help</h3>
+                <p>The main menu and pause menu share a tablet guide covering selection, groups, routes, building, production and roads. Escape closes the field tablet without clearing the selection.</p>
+              </div>
+              <div class="roadmap-item completed">
+                <h3>Developer Commands</h3>
+                <p>Dev Commands lets the player add resources, advance the clock by six hours or enable OP Drone for the current match. The player-only drone option runs separately from normal research.</p>
+              </div>
+            </div>
+            <h2>Art, audio and documentation</h2>
+            <div class="roadmap-grid">
+              <div class="roadmap-item completed">
+                <h3>Vehicle, Building and Resource Models</h3>
+                <p>Each faction has its own vehicle and building models. The six resource types have separate collection site models. Humvees and Heavy Dump Trucks display the material and quantity carried.</p>
+              </div>
+              <div class="roadmap-item completed">
+                <h3>Lighting and Day-Night Cycle</h3>
+                <p>A full day takes ten minutes at normal speed. Terrain and ambient light change with the sun. From 18:00 to 06:00, windows and lamps glow. Up to 30 visible vehicles can light the road with their headlights.</p>
+              </div>
+              <div class="roadmap-item completed">
+                <h3>Menu and Vehicle Audio</h3>
+                <p>The title scene plays music at one quarter of the selected level. The convoy has positional vehicle sounds. Background Music and Vehicle Sounds each have a saved slider and percentage.</p>
+              </div>
+              <div class="roadmap-item completed">
+                <h3>Phase 3 Diagrams</h3>
+                <p>The <a href="project.html#diagrams">design diagrams</a> cover campaign flow, vehicle commands, production, logistics, research and match results. Class diagrams show the Unity components behind these systems.</p>
+              </div>
+              <div class="roadmap-item completed">
+                <h3>Model Library and Campaign Maps</h3>
+                <p>The five <a href="models.html">model collections</a> have search and links between viewers. The Torbia and Atropia pages pair interactive terrain with site plans and optional example layouts.</p>
+              </div>
+              <div class="roadmap-item completed">
+                <h3>Project Identity and Reference Material</h3>
+                <p>The title screen and desktop icon use the Sustainment Protocol artwork. The website includes a <a href="branding.html">branding gallery</a>, the <a href="game-index.html">game roster</a> and a <a href="reference.html">comparison of ten RTS games</a>.</p>
+              </div>
+            </div>
+          </div>
+        </details>
 
+        <!-- Future Work -->
+        <details class="roadmap-entry future-entry" id="future">
+          <summary>
+            Future Work
+            <span class="date-description">Unscheduled ideas and remaining parts of earlier plans, grouped by system.</span>
+          </summary>
+          <div class="roadmap-content">
+            <h2>Campaign, controls and interface</h2>
+            <div class="roadmap-grid">
+              <div class="roadmap-item future">
+                <h3>Save and Continue</h3>
+                <p>Save an in-progress match and resume it after closing the game.</p>
+              </div>
+              <div class="roadmap-item future">
+                <h3>Custom Maps</h3>
+                <p>Support additional campaign locations and importing custom terrain or heightmaps.</p>
+              </div>
+              <div class="roadmap-item future">
+                <h3>Enemy Strategy and Map Patrols</h3>
+                <p>Explore alternative strategies and behavior settings for the enemy. Add wider ground patrols beyond the existing base defense and aerial scouting routines.</p>
+              </div>
+              <div class="roadmap-item future">
+                <h3>Guided Objectives</h3>
+                <p>Add a tutorial that tracks each step, shows the current objective and confirms completion as the player learns to build and manage routes.</p>
+              </div>
+              <div class="roadmap-item future">
+                <h3>Optional Map Overlays</h3>
+                <p>Let players switch on route, supply, production and range overlays from the tablet. A supply layer would require the related consumption systems.</p>
+              </div>
+              <div class="roadmap-item future">
+                <h3>Selection and Queue Controls</h3>
+                <p>Allow resource tooltip entries to focus a vehicle or warehouse. Add icons for queued units and a cursor that reflects the active command.</p>
+              </div>
+              <div class="roadmap-item future">
+                <h3>Sound and Visual Effects</h3>
+                <p>Add interface cues, construction and destruction sounds, alerts and combat music. Extend the mixer beyond the two current sliders and add more impact and destruction effects.</p>
+              </div>
+              <div class="roadmap-item future">
+                <h3>Game Speed and Screen Layout</h3>
+                <p>Add on-screen controls for normal and accelerated play. Continue adjusting the HUD and tablet layout for different screen sizes.</p>
+              </div>
+            </div>
+            <h2>Construction and logistics</h2>
+            <div class="roadmap-grid">
+              <div class="roadmap-item future">
+                <h3>Navigation on Built Roads</h3>
+                <p>Update navigation when players place traversable surfaces. Allow vehicles to prefer roads when choosing between routes.</p>
+              </div>
+              <div class="roadmap-item future">
+                <h3>Site Deliveries and Labor</h3>
+                <p>Require deliveries to construction sites, limit each drop to the outstanding requirement and let additional builders contribute to the same job.</p>
+              </div>
+              <div class="roadmap-item future">
+                <h3>Imports and Scheduled Shipments</h3>
+                <p>Add incoming orders and dedicated trade warehouses. Explore a seven-day shipping cycle alongside the existing airport sales.</p>
+              </div>
+              <div class="roadmap-item future">
+                <h3>Manufacturing and Stock Targets</h3>
+                <p>Support recipes that consume refined goods. Allow a Factory to maintain a chosen amount in storage, accounting for work in progress.</p>
+              </div>
+              <div class="roadmap-item future">
+                <h3>Operating Costs and Profitability</h3>
+                <p>Track recurring building costs, revenue and net income. Let an idle facility suspend its operating expenses.</p>
+              </div>
+              <div class="roadmap-item future">
+                <h3>Ammunition Supply</h3>
+                <p>Explore ammunition as an inventory item with production, transport and different consumption rates across vehicle types.</p>
+              </div>
+              <div class="roadmap-item future">
+                <h3>Consumption and Resupply</h3>
+                <p>Connect food, water and fuel use to unit and building activity. Add supply levels, shortage indicators, forward storage and an automatic resupply upgrade.</p>
+              </div>
+              <div class="roadmap-item future">
+                <h3>Power Generation</h3>
+                <p>Explore fixed generators, trailers and generator trucks. Model fuel use, service areas, changes in production speed and outages at power-dependent facilities.</p>
+              </div>
+            </div>
+            <h2>Future vehicle roles and orders</h2>
+            <div class="roadmap-grid">
+              <div class="roadmap-item future">
+                <h3>Direct Orders and Fire Modes</h3>
+                <p>Add explicit Attack, Attack-Move, Repair and Supply orders. Explore defensive, aggressive and return-fire settings alongside the current two fire modes.</p>
+              </div>
+              <div class="roadmap-item future">
+                <h3>Formation Spacing and Progression</h3>
+                <p>Add tight, normal and spread spacing for groups. Evaluate a third upgrade rank and vehicle experience.</p>
+              </div>
+              <div class="roadmap-item future">
+                <h3>Aircraft and Drone Variants</h3>
+                <p>Consider dedicated recon, transport and combat aircraft. The standard scout is the only aircraft in normal campaign production.</p>
+              </div>
+              <div class="roadmap-item future">
+                <h3>Transport and Scouting</h3>
+                <p>Explore an 8×8 tanker for field resupply, a protected scout and a dedicated observation vehicle.</p>
+              </div>
+              <div class="roadmap-item future">
+                <h3>Engineering Vehicles</h3>
+                <p>Explore route-clearance vehicles and mine placement as possible engineering roles.</p>
+              </div>
+              <div class="roadmap-item future">
+                <h3>Additional Combat Vehicles</h3>
+                <p>Consider a heavier tracked rocket vehicle and dedicated air defense alongside the existing fleet.</p>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <!-- Earlier Milestones -->
+        <details class="roadmap-entry history-entry" id="history">
+          <summary>
+            Earlier Milestones
+            <span class="date-description">Original records of completed work. Later updates changed enemy production, visibility and menus.</span>
+          </summary>
+          <div class="roadmap-content">
+            <h2>Completed in earlier builds</h2>
+            <div class="roadmap-grid">
             <div class="roadmap-item completed">
               <h3>Interactive Model Library</h3>
               <p>The <a href="models.html">Model Library</a> displays five collections in 3D. The <a href="game-index.html">Buildings &amp; Units</a> index links directly to the corresponding building and vehicle previews.</p>
@@ -1543,6 +1017,7 @@
                 The project website contains a homepage, combined changelog and
                 documentation page, project overview, and roadmap.
               </p>
+            </div>
             </div>
           </div>
         </details>

@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>COMP 465 RTS | Torbia</title>
+    <title>Sustainment Protocol | Torbia</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -23,7 +23,7 @@
       <header>
         <div class="content-wrap">
           <h1>Torbia</h1>
-          <p>Explore the San Isidro Basin, where four bridges connect two towns and an island airfield.</p>
+          <p>Campaign level 1 of Sustainment Protocol. Four bridges connect the banks of the San Isidro River and the airfield on Isla Verde.</p>
           <p class="as-of-date">
             <strong>As of:</strong> December 14, 2026
           </p>
@@ -89,7 +89,7 @@
             </div>
             <button id="spin" type="button" aria-pressed="false">Rotate</button>
             <button id="labels" type="button" aria-pressed="true">Labels</button>
-            <button id="layout" type="button" aria-pressed="false" title="Preview the two headquarters, three airfields and twenty collection sites">Example layout</button>
+            <button id="layout" type="button" aria-pressed="false" title="Show all 20 resource plots, including the two reserved for coal and sulfur">Example layout</button>
             <button id="night" type="button" aria-pressed="false">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg>Dusk
             </button>
@@ -108,17 +108,22 @@
         <p id="gestures">Drag to orbit, right-drag to pan, and scroll to zoom. On a touch screen, use two fingers to pan or pinch. Press Home to reset the view.</p>
         <section class="brief" aria-labelledby="assignment">
           <div>
-            <h2 id="assignment">The supply route</h2>
-            <p>Start on the northwest terrace. Move materials from the collection sites to storage, then deliver them to the construction crews. Keep Santa Rita, San Roque, and Isla Verde Airport connected as the network grows.</p>
-            <p>Malaya and Mabini bridge the river directly. The other two crossings take traffic through Isla Verde. The four-lane roads narrow at the entrances to the collection yards.</p>
+            <h2 id="assignment">Crossing the San Isidro</h2>
+            <p>You start on the northwest terrace. The enemy base lies southeast across the river. Malaya Bridge to the west and Mabini Bridge to the east connect the banks directly.</p>
+            <p>The two central bridges lead to Isla Verde Airport. A crate of processed steel sells for <strong>$130</strong> on the island or <strong>$65</strong> at either local airstrip. Both factions can use all three airports.</p>
           </div>
           <dl>
             <div><dt>Player build area</dt><dd>26,400 m²</dd></div>
             <div><dt>Enemy build area</dt><dd>26,800 m²</dd></div>
-            <div><dt>Resource plots</dt><dd>20</dd></div>
-            <div><dt>Airfields</dt><dd>3</dd></div>
-            <div><dt>Construction lots</dt><dd>2</dd></div>
+            <div><dt>Active resource sites</dt><dd>18</dd></div>
+            <div><dt>Neutral airports</dt><dd>3</dd></div>
+            <div><dt>Bridges</dt><dd>4</dd></div>
           </dl>
+          <div class="airfields" role="group" aria-label="Locate an airport and compare export rates">
+            <button type="button" data-jump="site-6">North Airport <strong>50%</strong><span aria-hidden="true">↗</span></button>
+            <button type="button" data-jump="site-8">Isla Verde Airport <strong>100%</strong><span aria-hidden="true">↗</span></button>
+            <button type="button" data-jump="site-7">South Airport <strong>50%</strong><span aria-hidden="true">↗</span></button>
+          </div>
         </section>
         <section class="guide" aria-labelledby="guide-title">
           <h2 id="guide-title">Around the basin</h2>
@@ -129,7 +134,7 @@
           </button>
           <button type="button" class="landmark" data-jump="rail">
             <img src="images/torbia/rail.webp" alt="">
-            <span class="caption"><strong>San Roque freight yard</strong><span>A locomotive and four wagons shuttle west from the platform. Trucks take over for local deliveries.</span><span class="go">View on map <span aria-hidden="true">↗</span></span></span>
+            <span class="caption"><strong>San Roque freight yard</strong><span>The train shuttles west from the platform and back. It carries no resources in the campaign.</span><span class="go">View on map <span aria-hidden="true">↗</span></span></span>
           </button>
           <button type="button" class="landmark" data-jump="mabini">
             <img src="images/torbia/mabini.webp" alt="">
@@ -137,7 +142,7 @@
           </button>
           <button type="button" class="landmark" data-jump="power">
             <img src="images/torbia/power.webp" alt="">
-            <span class="caption"><strong>Tala Ridge</strong><span>The basin’s only power plant sits above Santa Rita. Two cooling towers overlook the switchyard.</span><span class="go">View on map <span aria-hidden="true">↗</span></span></span>
+            <span class="caption"><strong>Tala Ridge</strong><span>Two cooling towers mark the ridge above Santa Rita. The power station is scenery. Buildings operate without electricity.</span><span class="go">View on map <span aria-hidden="true">↗</span></span></span>
           </button>
           <button type="button" class="landmark" data-jump="island">
             <img src="images/torbia/island.webp" alt="">
@@ -145,16 +150,16 @@
           </button>
           <button type="button" class="landmark" data-jump="river">
             <img src="images/torbia/river.webp" alt="">
-            <span class="caption"><strong>San Isidro River</strong><span>The planned shipping channel runs south of Isla Verde. The bridges leave just over 18 metres above the water.</span><span class="go">View on map <span aria-hidden="true">↗</span></span></span>
+            <span class="caption"><strong>San Isidro River</strong><span>The water lies 20 metres below the surrounding plain. The marked channel south of Isla Verde has no shipping traffic.</span><span class="go">View on map <span aria-hidden="true">↗</span></span></span>
           </button>
           </div>
         </section>
         <section class="placements" aria-labelledby="sites-title">
           <h2 id="sites-title">Sites and resources</h2>
-          <p>Each starting area has six nearby plots. Eight more lie farther out, including the coal cut in the north and the sulfur pit west of San Roque. Each resource plot measures 30 × 30 metres.</p>
-          <p>The <strong>Example layout</strong> adds two headquarters, three airfields, and twenty collection sites to the empty plots for scale. It illustrates one possible arrangement. The two construction lots stay open.</p>
+          <p>Each base has six nearby sites for wood, metal, electronics, fuel, water and food. Six more sites lie farther out. The <strong>18 active sites</strong> each hold 1,000 units and recover 40 units per minute.</p>
+          <p>The <strong>Example layout</strong> and site list show all 20 plots in the terrain model. The coal cut in the north and the sulfur pit west of San Roque are reserved. Trucks cannot collect either material in version 1.0.</p>
           <div id="siteGroups"></div>
-          <p class="reference">Torbia V4 · Coordinates are in metres from the map center. X increases eastward and Z increases northward.</p>
+          <p class="reference">Torbia V4 terrain model. Coordinates are in metres from the map center. X increases eastward and Z increases northward.</p>
         </section>
       </main>
 

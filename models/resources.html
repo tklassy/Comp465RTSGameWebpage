@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>COMP 465 RTS | Resource Sites</title>
+    <title>Sustainment Protocol | Resource Sites</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -15,7 +15,7 @@
     />
 
     <link rel="stylesheet" href="../css/styles.css" />
-    <link rel="stylesheet" href="../css/viewer.css?v=collections2" />
+    <link rel="stylesheet" href="../css/viewer.css?v=collections3" />
   </head>
 
   <body data-collection="resources">
@@ -23,7 +23,7 @@
       <header>
         <div class="content-wrap">
           <h1>Resource Sites</h1>
-          <p>Explore the eight neutral sites where vehicles collect resources.</p>
+          <p>Vehicles collect wood, metal, electronics, fuel, food and water at 18 sites per map. The coal and sulfur models are reserved for future use.</p>
           <p class="as-of-date">
             <strong>As of:</strong> December 14, 2026
           </p>
@@ -227,7 +227,8 @@ async function choose(index,write=true){
  if(write&&location.hash!=='#'+a.name){
    try{history.replaceState(null,'','#'+a.name)}catch{location.hash=a.name}
  }
- $('#heading').textContent=a.name;$('#group').textContent='Resource node';
+ $('#heading').textContent=a.name;
+ $('#group').textContent=['Coal','Sulfur'].includes(a.name)?'Model only':'Campaign resource';
  $('#count').textContent=pad(current+1)+' / '+pad(assets.length);$('#pick').value=String(current);
  entries.forEach((el,i)=>el.setAttribute('aria-current',String(i===current)));
  revealSelection(entries[current]);document.body.dataset.ready='false';

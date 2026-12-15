@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>COMP 465 RTS | Development</title>
+    <title>Sustainment Protocol | COMP 465 RTS</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -15,25 +15,95 @@
     />
 
     <link rel="stylesheet" href="css/styles.css" />
+    <meta name="description" content="Sustainment Protocol is a COMP 465 real-time strategy game built in Unity. Explore the two campaign maps, vehicle roster, supply routes and development history." />
+    <style>
+      .home header { overflow: hidden; }
+      .home h1 { margin: 0; }
+      .home h1 img { display: block; width: 100%; height: auto; }
+      .home .mast {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px 18px;
+        padding: 16px 26px;
+      }
+      .home .mast p { margin: 0; }
+      .home .motto { font: 600 1.45rem/1.3 "IBM Plex Serif", serif; }
+      .home main { color: #3f3a35; }
+      .home .intro {
+        max-width: 76ch;
+        margin: 26px 0;
+        font-size: 1.15rem;
+      }
+      .home .notices, .home .page-links {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+      }
+      .home .notices section { margin: 0; }
+      .home .purpose-notice { background: #f5e6bf; border: 0; border-left: 5px solid #96671e; }
+      .home .ai-notice { background: #f5deda; border: 0; border-left: 5px solid #943e39; }
+      .home .notice-content { padding: 21px 24px; }
+      .home .notices h2 { font-size: 1.27rem; font-weight: 600; }
+      .home .purpose-notice h2 { color: #704609; }
+      .home .page-links { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .home .directory { margin: 30px 0 0; }
+      .home .directory h2 { margin-bottom: 16px; font-size: 1.72rem; font-weight: 600; }
+      .home .page-card { margin: 0; min-width: 0; color: inherit; padding: 21px; }
+      .home .page-card h3 {
+        display: flex;
+        justify-content: space-between;
+        gap: 6px;
+        margin-bottom: 9px;
+        font-size: 1.16rem;
+      }
+      .home .page-card h3::after {
+        content: "";
+        flex: 0 0 7px;
+        height: 7px;
+        border-top: 2px solid currentColor;
+        border-right: 2px solid currentColor;
+        transform: translate(-2px, 0.47em) rotate(45deg);
+      }
+      .home .page-card:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
+      .home .page-card p, .home .notice-content p { margin: 0; line-height: 1.52; }
+      .home .page-card:nth-child(1) { background: #ccdfef; }
+      .home .page-card:nth-child(2) { background: #dce6cf; }
+      .home .page-card:nth-child(3) { background: #e4dcec; }
+      .home .page-card:nth-child(4) { background: #cbe4df; }
+      .home .page-card:nth-child(5) { background: #efd7c6; }
+      .home .page-card:nth-child(6) { background: #dce2f3; }
+      .home .page-card:nth-child(7) { background: #f1e3bd; }
+      .home .page-card:nth-child(8) { background: #e5ded1; }
+      .home .page-card:nth-child(9) { background: #d7e6df; }
+      .home .source-link { margin: 22px 0; }
+      .home .source-link a { color: #294d63; font-weight: 600; text-underline-offset: 3px; }
+      .home a:focus-visible { outline: 3px solid #385e7a; outline-offset: 3px; }
+      @media (max-width: 920px) {
+        .home .page-links { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .home .page-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+      }
+      @media (max-width: 640px) {
+        .home .page-links, .home .notices { grid-template-columns: 1fr; gap: 12px; }
+        .home .mast { padding: 14px 18px; }
+        .home .motto { font-size: 1.25rem; }
+        .home .intro { font-size: 1.05rem; margin: 18px 0; }
+        .home .page-card, .home .notice-content { padding: 17px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .home .page-card, .home .page-card:hover { transform: none; transition: none; }
+      }
+    </style>
   </head>
 
-  <body>
+  <body class="home">
     <div class="site-container">
       <header>
-        <div class="content-wrap">
-          <h1>COMP 465 RTS Project</h1>
-          <h2>Development Website</h2>
-
-          <p>
-            This website documents the development of my real-time strategy game
-            project for COMP 465. Explore the game systems, compare buildings
-            and units in 3D, or follow development through the roadmap and
-            changelog.
-          </p>
-
-          <p class="as-of-date">
-            <strong>As of:</strong> December 14, 2026
-          </p>
+        <h1><img src="images/branding/convoy-banner.webp" width="1600" height="480" alt="Sustainment Protocol" /></h1>
+        <div class="mast">
+          <p class="motto">Build. Supply. Sustain.</p>
+          <p class="as-of-date"><strong>As of:</strong> December 14, 2026</p>
         </div>
       </header>
 
@@ -50,148 +120,78 @@
         <a href="changelog.html">Changelog</a>
       </nav>
 
-      <!-- AI Development Notice -->
-      <section class="ai-notice">
-        <div class="notice-content">
-          <h2>Vibe Coding Development Notice</h2>
+      <main class="page-content">
+        <p class="intro">
+          <strong>Sustainment Protocol</strong> is a real-time strategy game about military logistics.
+          Each truckload of metal can supply your base, earn cash at an airport or become
+          a more valuable shipment of steel. While your truck is away, the enemy keeps building.
+        </p>
 
-          <p>
-            <strong>
-              Approximately 95% of the code in this project has been vibe coded,
-              or some may say AI-assisted development.
-            </strong>
-          </p>
-
-          <p>
-            AI tools are used throughout development to generate, troubleshoot,
-            explain, refactor, and document code as the project evolves.
-          </p>
-        </div>
-      </section>
-
-      <!-- Project Purpose Notice -->
-      <section class="purpose-notice">
-        <div class="notice-content">
-          <h2>Purpose of the Project</h2>
-
-          <p>
-            The purpose of this project is to learn through the process of
-            designing and building a functioning real-time strategy game.
-            Development focuses on gaining practical experience with Unity, C#,
-            software architecture, user interfaces, and the supporting systems
-            those features depend on.
-          </p>
-
-          <p>
-            AI assistance is used as a learning and development tool throughout
-            the project, allowing game-development concepts and systems to be
-            explored, implemented, and understood through hands-on work.
-          </p>
-        </div>
-      </section>
-
-      <main>
-        <section class="welcome">
-          <div class="content-wrap">
-            <h2>Welcome</h2>
-
-            <p>
-              The project is a modern military RTS focused on vehicle control,
-              base construction, logistics, resource management, and combat.
-              Development is completed in individual work cycles, with major
-              changes recorded on this website.
-            </p>
-
-            <p>
-              The Changelog combines development history and implementation
-              documentation. Each change can be expanded to show additional
-              information about how that system was designed and implemented.
-            </p>
-          </div>
-        </section>
-
-        <section class="links-section">
-          <div class="content-wrap">
-            <h2>Development Pages</h2>
-
-            <div class="page-links">
-              <a class="page-card" href="project.html">
-                <h3>Project Overview</h3>
-
-                <p>
-                  Information about the overall RTS concept, gameplay systems,
-                  and development goals.
-                </p>
-              </a>
-
-              <a class="page-card" href="game-index.html">
-                <h3>Buildings &amp; Units</h3>
-
-                <p>
-                  Check roles, costs, and production requirements, then open
-                  a building or vehicle in 3D.
-                </p>
-              </a>
-
-              <a class="page-card" href="models.html">
-                <h3>Model Library</h3>
-                <p>Rotate models, compare both factions and building levels, and play animations.</p>
-              </a>
-
-              <a class="page-card" href="torbia.html">
-                <h3>Torbia</h3>
-                <p>Map and location page for Torbia.</p>
-              </a>
-
-              <a class="page-card" href="atropia.html">
-                <h3>Atropia</h3>
-                <p>Explore Qaya Pass, its four bridges and the settlements along the Caspian coast in 3D.</p>
-              </a>
-
-              <a class="page-card" href="reference.html">
-                <h3>Reference RTS Information</h3>
-                <p>Compare unit and building roles across ten real-time strategy games.</p>
-              </a>
-
-              <a class="page-card" href="branding.html">
-                <h3>Branding</h3>
-                <p>Explore the Sustainment Protocol logos, colors, campaign artwork and in-game tablet.</p>
-              </a>
-
-              <a class="page-card" href="roadmap.html">
-                <h3>Roadmap</h3>
-
-                <p>
-                  Current development priorities, completed systems, planned
-                  features, and the project backlog.
-                </p>
-              </a>
-
-              <a class="page-card" href="changelog.html">
-                <h3>Changelog</h3>
-
-                <p>
-                  A chronological development history with expandable
-                  documentation for individual features, fixes, and systems.
-                </p>
-              </a>
-
-              <a
-                class="page-card"
-                href="https://github.com/tklassy/Comp465RTSGameWebpage"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <h3>GitHub Repository</h3>
-
-                <p>
-                  View the public source and version history for this development
-                  website on GitHub.
-                </p>
-              </a>
+        <div class="notices">
+          <section class="purpose-notice">
+            <div class="notice-content">
+              <h2>Project purpose</h2>
+              <p>I built this game for COMP 465 to learn how Unity and C# handle vehicle navigation,
+                resource management and real-time combat. This site records the design and the
+                changes made during each work cycle.</p>
             </div>
+          </section>
+
+          <section class="ai-notice">
+            <div class="notice-content">
+              <h2>AI development notice</h2>
+              <p>I used AI assistance for <strong>approximately 95% of the project’s code</strong>.
+                I used OpenAI tools to write and explain scripts, troubleshoot Unity errors
+                and document changes as I tested them.</p>
+            </div>
+          </section>
+        </div>
+
+        <section class="directory" aria-labelledby="guide">
+          <h2 id="guide">Game and development guide</h2>
+          <div class="page-links">
+            <a class="page-card" href="project.html">
+              <h3>Project Overview</h3>
+              <p>Follow a match from the first supply run to the loss of the last building.</p>
+            </a>
+            <a class="page-card" href="game-index.html">
+              <h3>Buildings &amp; Units</h3>
+              <p>Compare costs, production times and rank requirements for the 1.0 build.</p>
+            </a>
+            <a class="page-card" href="models.html">
+              <h3>Model Library</h3>
+              <p>View both factions in 3D, switch building ranks and inspect animated parts.</p>
+            </a>
+            <a class="page-card" href="torbia.html">
+              <h3>Torbia Map</h3>
+              <p>Trace the river crossings in San Isidro Basin and the route to Isla Verde Airport.</p>
+            </a>
+            <a class="page-card" href="atropia.html">
+              <h3>Atropia Map</h3>
+              <p>See where four bridges cross the dry gorge between the two bases at Qaya Pass.</p>
+            </a>
+            <a class="page-card" href="reference.html">
+              <h3>RTS Reference</h3>
+              <p>Compare unit and building roles across ten real-time strategy games.</p>
+            </a>
+            <a class="page-card" href="branding.html">
+              <h3>Branding</h3>
+              <p>View the logo, game artwork, tablet interface, typefaces and color palette.</p>
+            </a>
+            <a class="page-card" href="roadmap.html">
+              <h3>Roadmap</h3>
+              <p>Check completed milestones and the work that remains after the 1.0 build.</p>
+            </a>
+            <a class="page-card" href="changelog.html">
+              <h3>Changelog</h3>
+              <p>Open a work cycle for the changes, fixes and implementation details from that date.</p>
+            </a>
           </div>
         </section>
+
+        <p class="source-link">
+          <a href="https://github.com/tklassy/Comp465RTSGameWebpage" target="_blank" rel="noopener noreferrer">Website source and version history on GitHub</a>
+        </p>
       </main>
 
       <footer>

@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>COMP 465 RTS | Building Models</title>
+    <title>Sustainment Protocol | Building Models</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -15,7 +15,7 @@
     />
 
     <link rel="stylesheet" href="../css/styles.css" />
-    <link rel="stylesheet" href="../css/viewer.css?v=collections2" />
+    <link rel="stylesheet" href="../css/viewer.css?v=collections3" />
     <link rel="stylesheet" href="../css/factions.css" />
   </head>
 
@@ -24,7 +24,7 @@
       <header>
         <div class="content-wrap">
           <h1>Building Models</h1>
-          <p>Compare both levels of each building and switch between player and enemy colors.</p>
+          <p>Compare both models for each building. In the campaign, Rank 2 applies to Headquarters, Barracks, Heavy Truck Depots, Tracked Vehicle Production and the six resource warehouses.</p>
           <p class="as-of-date">
             <strong>As of:</strong> December 14, 2026
           </p>
@@ -126,7 +126,7 @@
           <div class="faction-example">
             <div class="example-copy">
               <h2>Enemy Buildings</h2>
-              <p>Enemy buildings use the same models as player buildings. Grey and red replace the player’s olive green.</p>
+              <p>Enemy buildings use gray and red markings. Player buildings use olive green. Both airstrips stay neutral in the campaign, regardless of the colors shown here.</p>
             </div>
             <div class="example-pair">
               <a href="buildings.html#Headquarters" aria-label="View Player Headquarters in 3D">
@@ -282,7 +282,11 @@ async function choose(index,foe=enemy,updateLink=true){
  $('.roster-link').href = '../game-index.html#' + entry;
  document.body.dataset.team=enemy?'enemy':'player';
  teams.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===+enemy)));
- $('#heading').textContent=a.name;$('#group').textContent=a.group;
+ $('#heading').textContent=a.name;
+ if (a.group==='Airfields') $('#group').textContent=a.stem==='SmallAirstrip'?'Neutral airport · 50% export value':'Neutral airport · 100% export value';
+ else if (['DroneSignal','Warehouse','WarehouseCoal','WarehouseSulfur'].includes(a.stem)) $('#group').textContent='Outside the player build menu';
+ else if (['Maintenance','Factory'].includes(a.stem)) $('#group').textContent=a.group+' · Rank 1 only';
+ else $('#group').textContent=a.group+' · Ranks 1 and 2';
  $('#count').textContent=pad(current+1)+' / '+pad(assets.length);$('#pick').value=String(current);
  entries.forEach((el,i)=>el.setAttribute('aria-current',String(i===current)));
  if(current!==last||token===1){

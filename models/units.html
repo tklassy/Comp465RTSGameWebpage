@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>COMP 465 RTS | Unit Models</title>
+    <title>Sustainment Protocol | Unit Models</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -15,7 +15,7 @@
     />
 
     <link rel="stylesheet" href="../css/styles.css" />
-    <link rel="stylesheet" href="../css/viewer.css?v=collections2" />
+    <link rel="stylesheet" href="../css/viewer.css?v=collections3" />
     <link rel="stylesheet" href="../css/factions.css" />
   </head>
 
@@ -24,7 +24,7 @@
       <header>
         <div class="content-wrap">
           <h1>Unit Models</h1>
-          <p>Inspect vehicles from the RTS camera or switch to close-up detail.</p>
+          <p>Inspect nine vehicles available for production and one scenery model. The parked Cargo Truck is separate from the PLS Container Truck that players can produce at a Rank 2 Heavy Truck Depot.</p>
           <p class="as-of-date">
             <strong>As of:</strong> December 14, 2026
           </p>
@@ -132,7 +132,7 @@
           <div class="faction-example">
             <div class="example-copy">
               <h2>Enemy Units</h2>
-              <p>Enemy units use the same models as player units. Grey and red replace the player’s olive green.</p>
+              <p>Both factions use the same vehicle types. Enemy vehicles carry gray and red markings. Player vehicles use olive green.</p>
             </div>
             <div class="example-pair">
               <a href="units.html#Humvee" aria-label="View Player Humvee in 3D">
@@ -170,12 +170,12 @@ lightingControl.addEventListener('click',()=>{
 
 const assets = [
   {"stem":"Humvee","name":"Humvee","files":{"Humvee":[1,0,37275],"Humvee_Close":[3,0,97187],"EnemyHumvee":[2,0,37100],"EnemyHumvee_Close":[5,0,96851]},"roster":"humvee","enemyRoster":"enemy-humvee"},
-  {"stem":"HDT","name":"Heavy Duty Truck","files":{"HDT":[1,37275,33816],"HDT_Close":[3,97187,73462],"EnemyHDT":[2,37100,33794],"EnemyHDT_Close":[5,96851,73348]},"roster":"heavy-duty-truck"},
+  {"stem":"HDT","name":"Heavy Dump Truck (HDT)","files":{"HDT":[1,37275,33816],"HDT_Close":[3,97187,73462],"EnemyHDT":[2,37100,33794],"EnemyHDT_Close":[5,96851,73348]},"roster":"heavy-duty-truck"},
   {"stem":"HeavyTruck","name":"Cargo Truck","files":{"HeavyTruck":[1,71091,34703],"HeavyTruck_Close":[3,170649,75646],"EnemyHeavyTruck":[2,70894,34646],"EnemyHeavyTruck_Close":[5,170199,75457]},"roster":"cargo-truck"},
   {"stem":"PLSContainerTruck","name":"PLS Container Truck","files":{"PLSContainerTruck":[1,105794,39826],"PLSContainerTruck_Close":[3,246295,76241],"EnemyPLSContainerTruck":[2,105540,39741],"EnemyPLSContainerTruck_Close":[5,245656,76184]},"roster":"pls-container-truck"},
   {"stem":"FuelTruck","name":"Fuel Truck","files":{"FuelTruck":[1,145620,34724],"FuelTruck_Close":[3,322536,75162],"EnemyFuelTruck":[2,145281,34698],"EnemyFuelTruck_Close":[5,321840,75021]},"roster":"fuel-truck"},
   {"stem":"Wrecker","name":"Wrecker","files":{"Wrecker":[1,180344,37501],"Wrecker_Close":[3,397698,79302],"EnemyWrecker":[2,179979,37473],"EnemyWrecker_Close":[5,396861,79168]},"roster":"wrecker"},
-  {"stem":"Drone","name":"Drone","files":{"Drone":[1,217845,39970],"Drone_Close":[3,477000,85126],"EnemyDrone":[2,217452,39909],"EnemyDrone_Close":[5,476029,84740]},"roster":"recon-drone"},
+  {"stem":"Drone","name":"Recon Drone","files":{"Drone":[1,217845,39970],"Drone_Close":[3,477000,85126],"EnemyDrone":[2,217452,39909],"EnemyDrone_Close":[5,476029,84740]},"roster":"recon-drone"},
   {"stem":"BattleTank","name":"Battle Tank","files":{"BattleTank":[1,257815,44171],"BattleTank_Close":[3,562126,99130],"EnemyBattleTank":[2,257361,44007],"EnemyBattleTank_Close":[5,560769,98147]},"roster":"battle-tank"},
   {"stem":"TrackedArtillery","name":"Tracked Artillery","files":{"TrackedArtillery":[1,301986,43030],"TrackedArtillery_Close":[3,661256,97470],"EnemyTrackedArtillery":[2,301368,42914],"EnemyTrackedArtillery_Close":[5,658916,96594]},"roster":"tracked-artillery"},
   {"stem":"HIMARS","name":"HIMARS","files":{"HIMARS":[1,345016,36831],"HIMARS_Close":[4,0,79512],"EnemyHIMARS":[2,344282,36790],"EnemyHIMARS_Close":[6,0,79350]},"roster":"himars"}
@@ -276,7 +276,8 @@ async function choose(index,preserve=false){
  const entry = enemy && a.enemyRoster ? a.enemyRoster : a.roster;
  $('.roster-link').href = '../game-index.html#' + entry;
  document.body.dataset.team=enemy?'enemy':'player';
- $('#heading').textContent=a.name;$('#group').textContent=unitGroup(a);
+ $('#heading').textContent=a.name;
+ $('#group').textContent=a.stem==='HeavyTruck'?'Map scenery':unitGroup(a);
  $('#count').textContent=pad(current+1)+' / '+pad(assets.length);$('#pick').value=String(current);
  entries.forEach((el,i)=>el.setAttribute('aria-current',String(i===current)));
  teams.forEach((el,i)=>el.setAttribute('aria-pressed',String(i===+enemy)));
