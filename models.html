@@ -15,7 +15,8 @@
     />
 
     <link rel="stylesheet" href="css/styles.css" />
-    <link rel="stylesheet" href="css/models.css" />
+    <link rel="stylesheet" href="css/models.css?v=2" />
+    <script src="js/models.js" defer></script>
   </head>
 
   <body>
@@ -23,7 +24,7 @@
       <header>
         <div class="content-wrap">
           <h1>Model Library</h1>
-          <p>Explore 244 models across five collections. Drag to orbit, scroll or pinch to zoom, or select Rotate for a hands-free view.</p>
+          <p>Browse 244 models across five collections, including faction, level and detail variants. Explore the scenery of Torbia and Atropia on their map pages.</p>
           <p class="as-of-date">
             <strong>As of:</strong> December 14, 2026
           </p>
@@ -38,23 +39,79 @@
         <a href="torbia.html">Torbia Map</a>
         <a href="atropia.html">Atropia Map</a>
         <a href="reference.html">RTS Reference</a>
+        <a href="branding.html">Branding</a>
         <a href="roadmap.html">Roadmap</a>
         <a href="changelog.html">Changelog</a>
       </nav>
 
       <main class="page-content">
-        <div class="collections">
+        <div class="library-tools">
+          <div class="library-search" hidden>
+            <label for="find-model">Find a model</label>
+            <input id="find-model" type="search" placeholder="Search by name, category or map" autocomplete="off" />
+            <button type="button" id="clear-model" hidden>Clear</button>
+          </div>
+          <div class="library-links">
+            <a href="#game">Game models</a>
+            <a href="#maps">Map models</a>
+          </div>
+        </div>
+        <p id="matches" role="status" hidden></p>
+
+        <section id="game" class="collections" aria-labelledby="game-heading">
+          <h2 id="game-heading">Game models</h2>
           <article class="collection" id="buildings">
             <a href="models/buildings.html#Headquarters" class="viewer-link">
               <img src="models/images/buildings.webp" alt="Level 2 headquarters with a rooftop dish and flag" />
               <div class="collection-body">
-                <h2>Buildings</h2>
+                <h3>Buildings</h3>
                 <span class="collection-count">18 types · 72 models</span>
                 <p>Compare Level 1 and Level 2 on the same foundation. Switch factions to see the enemy version.</p>
                 <span class="open-preview">View in 3D <span aria-hidden="true">→</span></span>
               </div>
             </a>
-            <details>
+            <details class="inventory">
+              <summary>Browse 18 building types</summary>
+              <div class="model-group">
+                <h4>Base facilities</h4>
+                <ul>
+                  <li data-key="Headquarters HQ enemy player level 1 level 2"><a href="models/buildings.html#Headquarters">Headquarters</a></li>
+                  <li data-key="Barracks enemy player level 1 level 2"><a href="models/buildings.html#Barracks">Barracks</a></li>
+                  <li data-key="Maintenance enemy player level 1 level 2"><a href="models/buildings.html#Maintenance">Maintenance</a></li>
+                  <li data-key="DroneSignal Drone Signal enemy player level 1 level 2"><a href="models/buildings.html#DroneSignal">Drone / Signal</a></li>
+                </ul>
+              </div>
+              <div class="model-group">
+                <h4>Production</h4>
+                <ul>
+                  <li data-key="HeavyTruckDepot Heavy Truck Production Depot enemy player level 1 level 2"><a href="models/buildings.html#HeavyTruckDepot">Heavy Truck Depot</a></li>
+                  <li data-key="TrackedVehicleProduction enemy player level 1 level 2"><a href="models/buildings.html#TrackedVehicleProduction">Tracked Vehicle Production</a></li>
+                  <li data-key="Factory enemy player level 1 level 2"><a href="models/buildings.html#Factory">Factory</a></li>
+                </ul>
+              </div>
+              <div class="model-group">
+                <h4>Airfields</h4>
+                <ul>
+                  <li data-key="SmallAirstrip enemy player level 1 level 2"><a href="models/buildings.html#SmallAirstrip">Small Airstrip</a></li>
+                  <li data-key="LargeAirstrip enemy player level 1 level 2"><a href="models/buildings.html#LargeAirstrip">Large Airstrip</a></li>
+                </ul>
+              </div>
+              <div class="model-group">
+                <h4>Warehouses</h4>
+                <ul>
+                  <li data-key="Warehouse enemy player level 1 level 2"><a href="models/buildings.html#Warehouse">General Warehouse</a></li>
+                  <li data-key="WarehouseWood enemy player level 1 level 2"><a href="models/buildings.html#WarehouseWood">Wood Warehouse</a></li>
+                  <li data-key="WarehouseMetal enemy player level 1 level 2"><a href="models/buildings.html#WarehouseMetal">Metal Warehouse</a></li>
+                  <li data-key="WarehouseElectronics enemy player level 1 level 2"><a href="models/buildings.html#WarehouseElectronics">Electronics Warehouse</a></li>
+                  <li data-key="WarehouseFuel enemy player level 1 level 2"><a href="models/buildings.html#WarehouseFuel">Fuel Warehouse</a></li>
+                  <li data-key="WarehouseWater enemy player level 1 level 2"><a href="models/buildings.html#WarehouseWater">Water Warehouse</a></li>
+                  <li data-key="WarehouseFood enemy player level 1 level 2"><a href="models/buildings.html#WarehouseFood">Food Warehouse</a></li>
+                  <li data-key="WarehouseCoal enemy player level 1 level 2"><a href="models/buildings.html#WarehouseCoal">Coal Warehouse</a></li>
+                  <li data-key="WarehouseSulfur enemy player level 1 level 2"><a href="models/buildings.html#WarehouseSulfur">Sulfur Warehouse</a></li>
+                </ul>
+              </div>
+            </details>
+            <details class="references">
               <summary>Reference images</summary>
               <div class="sheet-links">
                 <a href="models/images/sheet-BuildingRoster.webp">Player buildings</a>
@@ -65,18 +122,45 @@
               </div>
             </details>
           </article>
-
           <article class="collection" id="units">
             <a href="models/units.html#PLSContainerTruck" class="viewer-link">
               <img src="models/images/units.webp" alt="Olive green PLS truck carrying a shipping container" />
               <div class="collection-body">
-                <h2>Vehicles</h2>
+                <h3>Vehicles</h3>
                 <span class="collection-count">10 types · 40 models</span>
-                <p>Switch from RTS to close-up detail, compare factions, or remove the container from the PLS truck.</p>
+                <p>Compare factions and detail levels, or remove the container from the PLS truck.</p>
                 <span class="open-preview">View in 3D <span aria-hidden="true">→</span></span>
               </div>
             </a>
-            <details>
+            <details class="inventory">
+              <summary>Browse 10 vehicle types</summary>
+              <div class="model-group">
+                <h4>Reconnaissance</h4>
+                <ul>
+                  <li data-key="Humvee enemy player close up RTS"><a href="models/units.html#Humvee">Humvee</a></li>
+                  <li data-key="Drone enemy player close up RTS"><a href="models/units.html#Drone">Recon Drone</a></li>
+                </ul>
+              </div>
+              <div class="model-group">
+                <h4>Logistics &amp; recovery</h4>
+                <ul>
+                  <li data-key="HDT heavy duty truck enemy player close up RTS"><a href="models/units.html#HDT">Heavy Duty Truck</a></li>
+                  <li data-key="HeavyTruck enemy player close up RTS"><a href="models/units.html#HeavyTruck">Cargo Truck</a></li>
+                  <li data-key="PLSContainerTruck enemy player close up RTS"><a href="models/units.html#PLSContainerTruck">PLS Container Truck</a></li>
+                  <li data-key="FuelTruck enemy player close up RTS"><a href="models/units.html#FuelTruck">Fuel Truck</a></li>
+                  <li data-key="Wrecker enemy player close up RTS"><a href="models/units.html#Wrecker">Wrecker</a></li>
+                </ul>
+              </div>
+              <div class="model-group">
+                <h4>Combat</h4>
+                <ul>
+                  <li data-key="BattleTank enemy player close up RTS"><a href="models/units.html#BattleTank">Battle Tank</a></li>
+                  <li data-key="TrackedArtillery enemy player close up RTS"><a href="models/units.html#TrackedArtillery">Tracked Artillery</a></li>
+                  <li data-key="HIMARS enemy player close up RTS"><a href="models/units.html#HIMARS">HIMARS</a></li>
+                </ul>
+              </div>
+            </details>
+            <details class="references">
               <summary>Reference images</summary>
               <div class="sheet-links">
                 <a href="models/images/sheet-UnitRoster.webp">Both factions</a>
@@ -86,36 +170,156 @@
               </div>
             </details>
           </article>
-
           <article class="collection" id="resources">
             <a href="models/resources.html#Water" class="viewer-link">
               <img src="models/images/resources.webp" alt="Water tower, pump house and collection lane" />
               <div class="collection-body">
-                <h2>Resource Sites</h2>
+                <h3>Resource Sites</h3>
                 <span class="collection-count">8 neutral sites</span>
                 <p>Explore the collection sites, from the sawmill and water tower to the coal mine and sulfur deposit.</p>
                 <span class="open-preview">View in 3D <span aria-hidden="true">→</span></span>
               </div>
             </a>
-            <details>
+            <details class="inventory">
+              <summary>Browse 8 resource sites</summary>
+              <div class="model-group">
+                <h4>Collection sites</h4>
+                <ul>
+                  <li data-key="ResourceNodeWood"><a href="models/resources.html#ResourceNodeWood">Wood</a></li>
+                  <li data-key="ResourceNodeFood"><a href="models/resources.html#ResourceNodeFood">Food</a></li>
+                  <li data-key="ResourceNodeWater"><a href="models/resources.html#ResourceNodeWater">Water</a></li>
+                  <li data-key="ResourceNodeFuel"><a href="models/resources.html#ResourceNodeFuel">Fuel</a></li>
+                  <li data-key="ResourceNodeMetal"><a href="models/resources.html#ResourceNodeMetal">Metal</a></li>
+                  <li data-key="ResourceNodeElectronics"><a href="models/resources.html#ResourceNodeElectronics">Electronics</a></li>
+                  <li data-key="ResourceNodeSulfur"><a href="models/resources.html#ResourceNodeSulfur">Sulfur</a></li>
+                  <li data-key="ResourceNodeCoal"><a href="models/resources.html#ResourceNodeCoal">Coal</a></li>
+                </ul>
+              </div>
+            </details>
+            <details class="references">
               <summary>Reference images</summary>
               <div class="sheet-links">
                 <a href="models/images/sheet-ResourceNodes.webp">All resource sites</a>
               </div>
             </details>
           </article>
-
           <article class="collection" id="props">
             <a href="models/props.html#SiteLarge" class="viewer-link">
               <img src="models/images/props.webp" alt="Construction site with a crane and steel frame" />
               <div class="collection-body">
-                <h2>Props &amp; Scenery</h2>
+                <h3>Props &amp; Scenery</h3>
                 <span class="collection-count">68 props · 6 animated</span>
                 <p>Browse cargo, construction sites, streets and trees. Watch the pumpjack and other machinery run.</p>
                 <span class="open-preview">View in 3D <span aria-hidden="true">→</span></span>
               </div>
             </a>
-            <details>
+            <details class="inventory">
+              <summary>Browse 68 props</summary>
+              <div class="model-group">
+                <h4>Cargo</h4>
+                <ul>
+                  <li data-key="CargoWood"><a href="models/props.html#CargoWood">Lumber bundle</a></li>
+                  <li data-key="CargoMetal"><a href="models/props.html#CargoMetal">Steel beams</a></li>
+                  <li data-key="CargoElectronics"><a href="models/props.html#CargoElectronics">Electronics cases</a></li>
+                  <li data-key="CargoFood"><a href="models/props.html#CargoFood">Produce crates</a></li>
+                  <li data-key="CargoWater"><a href="models/props.html#CargoWater">Water tote</a></li>
+                  <li data-key="CargoFuel"><a href="models/props.html#CargoFuel">Fuel drums</a></li>
+                  <li data-key="CargoSulfur"><a href="models/props.html#CargoSulfur">Sulfur bulk bag</a></li>
+                  <li data-key="CargoCoal"><a href="models/props.html#CargoCoal">Coal bin</a></li>
+                  <li data-key="EmptyPallet"><a href="models/props.html#EmptyPallet">Empty pallet</a></li>
+                </ul>
+              </div>
+              <div class="model-group">
+                <h4>Containers</h4>
+                <ul>
+                  <li data-key="Container20"><a href="models/props.html#Container20">20 ft cargo container</a></li>
+                  <li data-key="Container40"><a href="models/props.html#Container40">40 ft freight container</a></li>
+                  <li data-key="ContainerCold"><a href="models/props.html#ContainerCold">Refrigerated container</a></li>
+                  <li data-key="ContainerStack"><a href="models/props.html#ContainerStack">Intermodal stack</a></li>
+                  <li data-key="ContainerOffice"><a href="models/props.html#ContainerOffice">Site office</a></li>
+                  <li data-key="ContainerDuplex"><a href="models/props.html#ContainerDuplex">Stacked offices</a></li>
+                  <li data-key="ContainerQuarters"><a href="models/props.html#ContainerQuarters">Container quarters</a></li>
+                </ul>
+              </div>
+              <div class="model-group">
+                <h4>Construction</h4>
+                <ul>
+                  <li data-key="TrafficCone"><a href="models/props.html#TrafficCone">Traffic cone</a></li>
+                  <li data-key="Barricade"><a href="models/props.html#Barricade">Striped barricade</a></li>
+                  <li data-key="WorkBench"><a href="models/props.html#WorkBench">Plan table</a></li>
+                  <li data-key="TripodLight"><a href="models/props.html#TripodLight">Portable floodlights</a></li>
+                  <li data-key="Scaffold"><a href="models/props.html#Scaffold">Scaffold bay</a></li>
+                  <li data-key="BlockPallet"><a href="models/props.html#BlockPallet">Masonry pallet</a></li>
+                  <li data-key="CableReel"><a href="models/props.html#CableReel">Cable reel</a></li>
+                  <li data-key="ConcreteMixer"><a href="models/props.html#ConcreteMixer">Concrete mixer</a></li>
+                  <li data-key="SiteSmall"><a href="models/props.html#SiteSmall">Small construction site</a></li>
+                  <li data-key="SiteMedium"><a href="models/props.html#SiteMedium">Medium construction site</a></li>
+                  <li data-key="SiteLarge"><a href="models/props.html#SiteLarge">Large construction site</a></li>
+                  <li data-key="TowerCrane"><a href="models/props.html#TowerCrane">Tower crane</a></li>
+                  <li data-key="BeamRack"><a href="models/props.html#BeamRack">Structural beams</a></li>
+                  <li data-key="PlanCanopy"><a href="models/props.html#PlanCanopy">Site canopy</a></li>
+                </ul>
+              </div>
+              <div class="model-group">
+                <h4>Infrastructure</h4>
+                <ul>
+                  <li data-key="JerseyBarrier"><a href="models/props.html#JerseyBarrier">Concrete road barrier</a></li>
+                  <li data-key="WireFence"><a href="models/props.html#WireFence">Wire fence · 5 m</a></li>
+                  <li data-key="WireGate"><a href="models/props.html#WireGate">Sliding gate · 8 m</a></li>
+                  <li data-key="BoomGate"><a href="models/props.html#BoomGate">Barrier gate</a></li>
+                  <li data-key="Gatehouse"><a href="models/props.html#Gatehouse">Entry booth</a></li>
+                  <li data-key="UtilityPole"><a href="models/props.html#UtilityPole">Utility pole</a></li>
+                  <li data-key="PowerPylon"><a href="models/props.html#PowerPylon">Transmission tower</a></li>
+                  <li data-key="StreetLight"><a href="models/props.html#StreetLight">Street light</a></li>
+                  <li data-key="AvenueLight"><a href="models/props.html#AvenueLight">Twin street light</a></li>
+                  <li data-key="Floodlight"><a href="models/props.html#Floodlight">Yard floodlight</a></li>
+                  <li data-key="TrafficSignal"><a href="models/props.html#TrafficSignal">Traffic light</a></li>
+                  <li data-key="RoadSign"><a href="models/props.html#RoadSign">Junction sign</a></li>
+                  <li data-key="SteelBridge"><a href="models/props.html#SteelBridge">Truss bridge · 20 m</a></li>
+                  <li data-key="ParkingBay"><a href="models/props.html#ParkingBay">Four parking spaces</a></li>
+                  <li data-key="Pipeline"><a href="models/props.html#Pipeline">Paired pipes · 5 m</a></li>
+                  <li data-key="PipelineBend"><a href="models/props.html#PipelineBend">Pipe elbow · 90°</a></li>
+                </ul>
+              </div>
+              <div class="model-group">
+                <h4>Civilian</h4>
+                <ul>
+                  <li data-key="Cottage"><a href="models/props.html#Cottage">Terracotta cottage</a></li>
+                  <li data-key="TwoStoreyHouse"><a href="models/props.html#TwoStoreyHouse">Two-storey house</a></li>
+                  <li data-key="Apartments"><a href="models/props.html#Apartments">Apartment block</a></li>
+                  <li data-key="Market"><a href="models/props.html#Market">Neighbourhood market</a></li>
+                  <li data-key="Workshop"><a href="models/props.html#Workshop">Sawtooth workshop</a></li>
+                  <li data-key="BusShelter"><a href="models/props.html#BusShelter">Bus shelter</a></li>
+                </ul>
+              </div>
+              <div class="model-group">
+                <h4>Nature</h4>
+                <ul>
+                  <li data-key="OakTree"><a href="models/props.html#OakTree">Oak tree</a></li>
+                  <li data-key="Poplar"><a href="models/props.html#Poplar">Poplar</a></li>
+                  <li data-key="PineTree"><a href="models/props.html#PineTree">Pine tree</a></li>
+                  <li data-key="PineGrove"><a href="models/props.html#PineGrove">Pine grove</a></li>
+                  <li data-key="BushCluster"><a href="models/props.html#BushCluster">Low shrubs</a></li>
+                  <li data-key="GrassPatch"><a href="models/props.html#GrassPatch">Meadow grass</a></li>
+                  <li data-key="RockScatter"><a href="models/props.html#RockScatter">Scattered rocks</a></li>
+                  <li data-key="RockOutcrop"><a href="models/props.html#RockOutcrop">Rocky outcrop</a></li>
+                  <li data-key="Reeds"><a href="models/props.html#Reeds">Riverside reeds</a></li>
+                  <li data-key="Hedge"><a href="models/props.html#Hedge">Trimmed hedge · 5 m</a></li>
+                </ul>
+              </div>
+              <div class="model-group">
+                <h4>Ambient</h4>
+                <ul>
+                  <li data-key="Ventilator"><a href="models/props.html#Ventilator">Roof extractor fan</a></li>
+                  <li data-key="SignalDish"><a href="models/props.html#SignalDish">Rotating dish</a></li>
+                  <li data-key="Beacon"><a href="models/props.html#Beacon">Rotating beacon</a></li>
+                  <li data-key="AutomaticGate"><a href="models/props.html#AutomaticGate">Automatic gate</a></li>
+                  <li data-key="WindTurbine"><a href="models/props.html#WindTurbine">Wind turbine</a></li>
+                  <li data-key="Pumpjack"><a href="models/props.html#Pumpjack">Oil pumpjack</a></li>
+                </ul>
+              </div>
+            </details>
+            <details class="references">
               <summary>Reference images</summary>
               <div class="sheet-links">
                 <a href="models/images/sheet-Props.webp">All props</a>
@@ -127,18 +331,121 @@
               </div>
             </details>
           </article>
-
           <article class="collection" id="attachments">
             <a href="models/attachments.html#PetalTerminal" class="viewer-link">
               <img src="models/images/attachments.webp" alt="Folding satellite terminal with open panels" />
               <div class="collection-body">
-                <h2>Animated Parts</h2>
-                <span class="collection-count">56 animations</span>
+                <h3>Animated Parts</h3>
+                <span class="collection-count">56 animated parts</span>
                 <p>Play a loop, change its speed, or scrub through a movement to see how much space a part needs.</p>
                 <span class="open-preview">View in 3D <span aria-hidden="true">→</span></span>
               </div>
             </a>
-            <details>
+            <details class="inventory">
+              <summary>Browse 56 animated parts</summary>
+              <div class="model-group">
+                <h4>Roof antennas</h4>
+                <ul>
+                  <li data-key="LatticeRepeater"><a href="models/attachments.html#LatticeRepeater">Telescoping relay</a></li>
+                  <li data-key="SectorArray"><a href="models/attachments.html#SectorArray">Sector relay</a></li>
+                  <li data-key="DirectionalYagi"><a href="models/attachments.html#DirectionalYagi">Rotary Yagi aerial</a></li>
+                  <li data-key="PetalTerminal"><a href="models/attachments.html#PetalTerminal">Folding satellite terminal</a></li>
+                  <li data-key="LoopReceiver"><a href="models/attachments.html#LoopReceiver">Rotating loop aerial</a></li>
+                </ul>
+              </div>
+              <div class="model-group">
+                <h4>Roof flags</h4>
+                <ul>
+                  <li data-key="CommandStandard"><a href="models/attachments.html#CommandStandard">Olive command flag</a></li>
+                  <li data-key="EmberStandard"><a href="models/attachments.html#EmberStandard">Red command flag</a></li>
+                  <li data-key="DepotBanner"><a href="models/attachments.html#DepotBanner">Supply depot banner</a></li>
+                  <li data-key="ApronFlag"><a href="models/attachments.html#ApronFlag">Checkered airfield flag</a></li>
+                </ul>
+              </div>
+              <div class="model-group">
+                <h4>Roof cooling</h4>
+                <ul>
+                  <li data-key="SplitCondenser"><a href="models/attachments.html#SplitCondenser">Split AC condenser</a></li>
+                  <li data-key="CascadeChiller"><a href="models/attachments.html#CascadeChiller">Three-stage chiller</a></li>
+                  <li data-key="TurbineVent"><a href="models/attachments.html#TurbineVent">Wind turbine vent</a></li>
+                  <li data-key="BreezeCowl"><a href="models/attachments.html#BreezeCowl">Intake wind cowl</a></li>
+                  <li data-key="ScrollBlower"><a href="models/attachments.html#ScrollBlower">Centrifugal blower</a></li>
+                  <li data-key="CoolingTower"><a href="models/attachments.html#CoolingTower">Cooling cell</a></li>
+                  <li data-key="RidgeSkylight"><a href="models/attachments.html#RidgeSkylight">Venting skylight</a></li>
+                  <li data-key="SpotCooler"><a href="models/attachments.html#SpotCooler">Oscillating duct fan</a></li>
+                </ul>
+              </div>
+              <div class="model-group">
+                <h4>Vehicle antennas</h4>
+                <ul>
+                  <li data-key="FoldBlade"><a href="models/attachments.html#FoldBlade">Folding radio blade</a></li>
+                  <li data-key="TwinCB"><a href="models/attachments.html#TwinCB">Twin cab whips</a></li>
+                  <li data-key="MobileSatcom"><a href="models/attachments.html#MobileSatcom">Cab satellite panel</a></li>
+                </ul>
+              </div>
+              <div class="model-group">
+                <h4>Vehicle flags</h4>
+                <ul>
+                  <li data-key="ConvoyFlag"><a href="models/attachments.html#ConvoyFlag">Convoy flag</a></li>
+                  <li data-key="EscortPennants"><a href="models/attachments.html#EscortPennants">Twin marker pennants</a></li>
+                </ul>
+              </div>
+              <div class="model-group">
+                <h4>Vehicle hardware</h4>
+                <ul>
+                  <li data-key="TruckMuffler"><a href="models/attachments.html#TruckMuffler">Suspended muffler</a></li>
+                  <li data-key="TwinTailpipes"><a href="models/attachments.html#TwinTailpipes">Twin tailpipes</a></li>
+                  <li data-key="CycloneSnorkel"><a href="models/attachments.html#CycloneSnorkel">Cyclone intake</a></li>
+                  <li data-key="RadiatorFan"><a href="models/attachments.html#RadiatorFan">Radiator fan</a></li>
+                  <li data-key="HoodScoops"><a href="models/attachments.html#HoodScoops">Active hood scoops</a></li>
+                  <li data-key="ReeferPod"><a href="models/attachments.html#ReeferPod">Refrigeration pod</a></li>
+                  <li data-key="DeckCompressor"><a href="models/attachments.html#DeckCompressor">Deck compressor</a></li>
+                  <li data-key="CabSteps"><a href="models/attachments.html#CabSteps">Sliding cab steps</a></li>
+                  <li data-key="CabWipers"><a href="models/attachments.html#CabWipers">Intermittent wipers</a></li>
+                  <li data-key="TankerHatch"><a href="models/attachments.html#TankerHatch">Tanker service hatch</a></li>
+                </ul>
+              </div>
+              <div class="model-group">
+                <h4>Buildings</h4>
+                <ul>
+                  <li data-key="RoofAnemometer"><a href="models/attachments.html#RoofAnemometer">Rooftop anemometer</a></li>
+                  <li data-key="SolarTracker"><a href="models/attachments.html#SolarTracker">Twin solar tracker</a></li>
+                  <li data-key="LouverVent"><a href="models/attachments.html#LouverVent">Opening roof louvers</a></li>
+                  <li data-key="HangarShutter"><a href="models/attachments.html#HangarShutter">Sectional hangar door</a></li>
+                  <li data-key="AirfieldWindsock"><a href="models/attachments.html#AirfieldWindsock">Airfield windsock</a></li>
+                  <li data-key="LandingLift"><a href="models/attachments.html#LandingLift">Drone landing lift</a></li>
+                  <li data-key="DrumScrubber"><a href="models/attachments.html#DrumScrubber">Rotary air scrubber</a></li>
+                  <li data-key="FreightGantry"><a href="models/attachments.html#FreightGantry">Freight gantry</a></li>
+                </ul>
+              </div>
+              <div class="model-group">
+                <h4>Resource nodes</h4>
+                <ul>
+                  <li data-key="WoodLogTurner"><a href="models/attachments.html#WoodLogTurner">Sawmill log turner</a></li>
+                  <li data-key="FoodReel"><a href="models/attachments.html#FoodReel">Grain gathering reel</a></li>
+                  <li data-key="WaterPaddle"><a href="models/attachments.html#WaterPaddle">Sluice paddle wheel</a></li>
+                  <li data-key="FuelMeter"><a href="models/attachments.html#FuelMeter">Fuel flow meter</a></li>
+                  <li data-key="MetalPress"><a href="models/attachments.html#MetalPress">Metal forging press</a></li>
+                  <li data-key="ElectronicsGantry"><a href="models/attachments.html#ElectronicsGantry">Pick-and-place gantry</a></li>
+                  <li data-key="SulfurSifter"><a href="models/attachments.html#SulfurSifter">Sulfur sifting screen</a></li>
+                  <li data-key="CoalConveyor"><a href="models/attachments.html#CoalConveyor">Coal conveyor</a></li>
+                </ul>
+              </div>
+              <div class="model-group">
+                <h4>Vehicles</h4>
+                <ul>
+                  <li data-key="VehicleLightbar"><a href="models/attachments.html#VehicleLightbar">Twin amber lightbar</a></li>
+                  <li data-key="FlexWhip"><a href="models/attachments.html#FlexWhip">Flexing marker antenna</a></li>
+                  <li data-key="WorkMast"><a href="models/attachments.html#WorkMast">Telescoping work lights</a></li>
+                  <li data-key="StackCap"><a href="models/attachments.html#StackCap">Exhaust rain cap</a></li>
+                  <li data-key="RecoveryReel"><a href="models/attachments.html#RecoveryReel">Recovery cable reel</a></li>
+                  <li data-key="CabCooler"><a href="models/attachments.html#CabCooler">Twin cab fans</a></li>
+                  <li data-key="CargoRamp"><a href="models/attachments.html#CargoRamp">Folding cargo ramp</a></li>
+                  <li data-key="ServiceBox"><a href="models/attachments.html#ServiceBox">Rising tool tray</a></li>
+                </ul>
+              </div>
+            </details>
+            <details class="references">
               <summary>Reference images</summary>
               <div class="sheet-links">
                 <a href="models/images/sheet-Attachments.webp">All parts</a>
@@ -150,7 +457,388 @@
               </div>
             </details>
           </article>
-        </div>
+        </section>
+
+        <section id="maps" class="collections" aria-labelledby="maps-heading">
+          <h2 id="maps-heading">Map models</h2>
+          <p>Explore each location on its map. The lists group reusable models, shared game assets and terrain separately. Some models appear on both maps.</p>
+          <article class="collection location" id="torbia">
+            <a href="torbia.html#map" class="viewer-link">
+              <img src="images/torbia/santa.webp" alt="The hospital and police station in Santa Rita" loading="lazy" />
+              <div class="collection-body">
+                <h3>Torbia <span>· San Isidro Basin</span></h3>
+                <span class="collection-count">19 reusable map models · 56 shared game models</span>
+                <p>Follow the river from Santa Rita to the port cranes, or watch the train leave San Roque freight yard.</p>
+                <span class="open-preview">Explore Torbia <span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+            <details class="inventory">
+              <summary>Browse 19 map models</summary>
+              <div class="model-group">
+                <h4>Civic buildings</h4>
+                <ul>
+                  <li data-key="Hospital">Hospital</li>
+                  <li data-key="PoliceStation">Police station</li>
+                  <li data-key="FireStation">Fire station</li>
+                  <li data-key="GasStation">Gas station</li>
+                </ul>
+              </div>
+              <div class="model-group">
+                <h4>Industry &amp; utilities</h4>
+                <ul>
+                  <li data-key="WaterTower">Water tower</li>
+                  <li data-key="GeneratorHall">Generator hall</li>
+                  <li data-key="HyperbolicTower">Cooling tower</li>
+                  <li data-key="Transformer">Transformer</li>
+                </ul>
+              </div>
+              <div class="model-group">
+                <h4>Port &amp; railway</h4>
+                <ul>
+                  <li data-key="Lighthouse">Lighthouse</li>
+                  <li data-key="HarborHoist">Harbor crane</li>
+                  <li data-key="FreightGantry">Freight gantry</li>
+                  <li data-key="Locomotive">Locomotive</li>
+                  <li data-key="FreightCar">Freight car</li>
+                </ul>
+              </div>
+              <div class="model-group">
+                <h4>Civilian vehicles</h4>
+                <ul>
+                  <li data-key="Sedan">Sedan</li>
+                  <li data-key="Van">Van</li>
+                  <li data-key="CityBus">City bus</li>
+                  <li data-key="Ambulance">Ambulance</li>
+                  <li data-key="PoliceCar">Police car</li>
+                  <li data-key="FireEngine">Fire engine</li>
+                </ul>
+              </div>
+            </details>
+            <details class="inventory">
+              <summary>Browse 56 shared game models</summary>
+              <div class="model-group">
+                <h4>Animated parts</h4>
+                <ul>
+                  <li data-key="AirfieldWindsock"><a href="models/attachments.html#AirfieldWindsock">Airfield windsock</a></li>
+                  <li data-key="CoalConveyor"><a href="models/attachments.html#CoalConveyor">Coal conveyor</a></li>
+                  <li data-key="FuelMeter"><a href="models/attachments.html#FuelMeter">Fuel flow meter</a></li>
+                  <li data-key="FoodReel"><a href="models/attachments.html#FoodReel">Grain gathering reel</a></li>
+                  <li data-key="BreezeCowl"><a href="models/attachments.html#BreezeCowl">Intake wind cowl</a></li>
+                  <li data-key="MetalPress"><a href="models/attachments.html#MetalPress">Metal forging press</a></li>
+                  <li data-key="ElectronicsGantry"><a href="models/attachments.html#ElectronicsGantry">Pick-and-place gantry</a></li>
+                  <li data-key="RoofAnemometer"><a href="models/attachments.html#RoofAnemometer">Rooftop anemometer</a></li>
+                  <li data-key="WoodLogTurner"><a href="models/attachments.html#WoodLogTurner">Sawmill log turner</a></li>
+                  <li data-key="SectorArray"><a href="models/attachments.html#SectorArray">Sector relay</a></li>
+                  <li data-key="WaterPaddle"><a href="models/attachments.html#WaterPaddle">Sluice paddle wheel</a></li>
+                  <li data-key="SulfurSifter"><a href="models/attachments.html#SulfurSifter">Sulfur sifting screen</a></li>
+                  <li data-key="LatticeRepeater"><a href="models/attachments.html#LatticeRepeater">Telescoping relay</a></li>
+                  <li data-key="CascadeChiller"><a href="models/attachments.html#CascadeChiller">Three-stage chiller</a></li>
+                  <li data-key="SolarTracker"><a href="models/attachments.html#SolarTracker">Twin solar tracker</a></li>
+                  <li data-key="TurbineVent"><a href="models/attachments.html#TurbineVent">Wind turbine vent</a></li>
+                </ul>
+              </div>
+              <div class="model-group">
+                <h4>Props &amp; scenery</h4>
+                <ul>
+                  <li data-key="Apartments"><a href="models/props.html#Apartments">Apartment block</a></li>
+                  <li data-key="BusShelter"><a href="models/props.html#BusShelter">Bus shelter</a></li>
+                  <li data-key="CableReel"><a href="models/props.html#CableReel">Cable reel</a></li>
+                  <li data-key="ConcreteMixer"><a href="models/props.html#ConcreteMixer">Concrete mixer</a></li>
+                  <li data-key="ContainerQuarters"><a href="models/props.html#ContainerQuarters">Container quarters</a></li>
+                  <li data-key="Gatehouse"><a href="models/props.html#Gatehouse">Entry booth</a></li>
+                  <li data-key="ContainerStack"><a href="models/props.html#ContainerStack">Intermodal stack</a></li>
+                  <li data-key="RoadSign"><a href="models/props.html#RoadSign">Junction sign</a></li>
+                  <li data-key="BushCluster"><a href="models/props.html#BushCluster">Low shrubs</a></li>
+                  <li data-key="BlockPallet"><a href="models/props.html#BlockPallet">Masonry pallet</a></li>
+                  <li data-key="Market"><a href="models/props.html#Market">Neighbourhood market</a></li>
+                  <li data-key="OakTree"><a href="models/props.html#OakTree">Oak tree</a></li>
+                  <li data-key="Pumpjack"><a href="models/props.html#Pumpjack">Oil pumpjack</a></li>
+                  <li data-key="PineTree"><a href="models/props.html#PineTree">Pine tree</a></li>
+                  <li data-key="WorkBench"><a href="models/props.html#WorkBench">Plan table</a></li>
+                  <li data-key="Poplar"><a href="models/props.html#Poplar">Poplar</a></li>
+                  <li data-key="TripodLight"><a href="models/props.html#TripodLight">Portable floodlights</a></li>
+                  <li data-key="ContainerCold"><a href="models/props.html#ContainerCold">Refrigerated container</a></li>
+                  <li data-key="RockOutcrop"><a href="models/props.html#RockOutcrop">Rocky outcrop</a></li>
+                  <li data-key="Ventilator"><a href="models/props.html#Ventilator">Roof extractor fan</a></li>
+                  <li data-key="Beacon"><a href="models/props.html#Beacon">Rotating beacon</a></li>
+                  <li data-key="Workshop"><a href="models/props.html#Workshop">Sawtooth workshop</a></li>
+                  <li data-key="Scaffold"><a href="models/props.html#Scaffold">Scaffold bay</a></li>
+                  <li data-key="RockScatter"><a href="models/props.html#RockScatter">Scattered rocks</a></li>
+                  <li data-key="ContainerOffice"><a href="models/props.html#ContainerOffice">Site office</a></li>
+                  <li data-key="ContainerDuplex"><a href="models/props.html#ContainerDuplex">Stacked offices</a></li>
+                  <li data-key="StreetLight"><a href="models/props.html#StreetLight">Street light</a></li>
+                  <li data-key="Barricade"><a href="models/props.html#Barricade">Striped barricade</a></li>
+                  <li data-key="BeamRack"><a href="models/props.html#BeamRack">Structural beams</a></li>
+                  <li data-key="Cottage"><a href="models/props.html#Cottage">Terracotta cottage</a></li>
+                  <li data-key="TrafficCone"><a href="models/props.html#TrafficCone">Traffic cone</a></li>
+                  <li data-key="TrafficSignal"><a href="models/props.html#TrafficSignal">Traffic light</a></li>
+                  <li data-key="PowerPylon"><a href="models/props.html#PowerPylon">Transmission tower</a></li>
+                  <li data-key="AvenueLight"><a href="models/props.html#AvenueLight">Twin street light</a></li>
+                  <li data-key="WireFence"><a href="models/props.html#WireFence">Wire fence · 5 m</a></li>
+                  <li data-key="Floodlight"><a href="models/props.html#Floodlight">Yard floodlight</a></li>
+                </ul>
+              </div>
+              <div class="model-group">
+                <h4>Parked vehicles</h4>
+                <ul>
+                  <li data-key="HeavyTruck"><a href="models/units.html#HeavyTruck">Cargo Truck</a></li>
+                  <li data-key="EnemyHeavyTruck"><a href="models/units.html#EnemyHeavyTruck">Enemy Cargo Truck</a></li>
+                  <li data-key="EnemyHumvee"><a href="models/units.html#EnemyHumvee">Enemy Humvee</a></li>
+                  <li data-key="Humvee"><a href="models/units.html#Humvee">Humvee</a></li>
+                </ul>
+              </div>
+            </details>
+            <details class="inventory">
+              <summary>Terrain, roads &amp; bridges</summary>
+              <div class="model-group">
+                <h4>Bridges</h4>
+                <ul>
+                  <li data-key="bridge deck structure lamps rails">Malaya Bridge</li>
+                  <li data-key="bridge deck structure lamps rails">Mabini Bridge</li>
+                  <li data-key="bridge deck structure lamps rails">Isla Verde north bridge</li>
+                  <li data-key="bridge deck structure lamps rails">Isla Verde south bridge</li>
+                </ul>
+              </div>
+              <div class="model-group">
+                <h4>Terrain &amp; water</h4>
+                <ul>
+                  <li data-key="Terrain &amp; water">Riverbanks</li>
+                  <li data-key="Terrain &amp; water">Riverbed</li>
+                  <li data-key="Terrain &amp; water">San Isidro River</li>
+                  <li data-key="Terrain &amp; water">South pond</li>
+                  <li data-key="Terrain &amp; water">West pond</li>
+                  <li data-key="Terrain &amp; water">Terrain tiles</li>
+                  <li data-key="Terrain &amp; water">Map edges</li>
+                  <li data-key="Terrain &amp; water">Vegetation</li>
+                  <li data-key="Terrain &amp; water">Water glints</li>
+                </ul>
+              </div>
+              <div class="model-group">
+                <h4>Roads &amp; transport</h4>
+                <ul>
+                  <li data-key="Roads &amp; transport">Highways</li>
+                  <li data-key="Roads &amp; transport">Local roads</li>
+                  <li data-key="Roads &amp; transport">Road shoulders</li>
+                  <li data-key="Roads &amp; transport">Lane markings</li>
+                  <li data-key="Roads &amp; transport">Asphalt repairs</li>
+                  <li data-key="Roads &amp; transport">Pavements</li>
+                  <li data-key="Roads &amp; transport">Service roads</li>
+                  <li data-key="Roads &amp; transport">Tire tracks</li>
+                  <li data-key="Roads &amp; transport">Railway track &amp; ballast</li>
+                  <li data-key="Roads &amp; transport">Quay walls</li>
+                  <li data-key="Roads &amp; transport">Airfield aprons</li>
+                </ul>
+              </div>
+              <div class="model-group">
+                <h4>Building sites &amp; access</h4>
+                <ul>
+                  <li data-key="Building sites &amp; access">Salog lot</li>
+                  <li data-key="Building sites &amp; access">Tala lot</li>
+                  <li data-key="Building sites &amp; access">Tala platform</li>
+                  <li data-key="Building sites &amp; access">Resource plots</li>
+                  <li data-key="Building sites &amp; access">Truck loops</li>
+                </ul>
+              </div>
+            </details>
+          </article>
+          <article class="collection location" id="atropia">
+            <a href="atropia.html#map" class="viewer-link">
+              <img src="images/atropia/bazaar.webp" alt="Shops and stacked homes in Yeni Bazaar" loading="lazy" />
+              <div class="collection-body">
+                <h3>Atropia <span>· Qaya Pass</span></h3>
+                <span class="collection-count">34 reusable map models · 46 shared game models</span>
+                <p>Compare the homes in Qaya Heights with the shops in Yeni Bazaar and the refinery at Sahil Pier.</p>
+                <span class="open-preview">Explore Atropia <span aria-hidden="true">→</span></span>
+              </div>
+            </a>
+            <details class="inventory">
+              <summary>Browse 34 map models</summary>
+              <div class="model-group">
+                <h4>Civic buildings</h4>
+                <ul>
+                  <li data-key="GasStation">Gas station</li>
+                </ul>
+              </div>
+              <div class="model-group">
+                <h4>Housing</h4>
+                <ul>
+                  <li data-key="PorchHome">Porch home</li>
+                  <li data-key="TwinHome">Twin home</li>
+                  <li data-key="FamilyCourt">Family courtyard</li>
+                  <li data-key="Walkup">Walk-up apartments</li>
+                  <li data-key="LinkedDorms">Linked dormitories</li>
+                  <li data-key="OffsetHome">Offset home</li>
+                  <li data-key="CrewStack">Stacked crew quarters</li>
+                  <li data-key="StairBlock">Stair block</li>
+                  <li data-key="TrailerHome">Trailer home</li>
+                </ul>
+              </div>
+              <div class="model-group">
+                <h4>Market &amp; services</h4>
+                <ul>
+                  <li data-key="ShopStall">Market stall</li>
+                  <li data-key="ShopFlat">Shop with upstairs flat</li>
+                  <li data-key="Bakery">Bakery</li>
+                  <li data-key="WorkshopBay">Workshop bay</li>
+                  <li data-key="TrailerClinic">Trailer clinic</li>
+                  <li data-key="MessHall">Mess hall</li>
+                  <li data-key="TrailerFire">Fire station trailer</li>
+                  <li data-key="TrailerPolice">Police station trailer</li>
+                </ul>
+              </div>
+              <div class="model-group">
+                <h4>Industry &amp; utilities</h4>
+                <ul>
+                  <li data-key="WaterTower">Water tower</li>
+                  <li data-key="GeneratorHall">Generator hall</li>
+                  <li data-key="HyperbolicTower">Cooling tower</li>
+                  <li data-key="Transformer">Transformer</li>
+                  <li data-key="OilRefinery">Oil refinery</li>
+                </ul>
+              </div>
+              <div class="model-group">
+                <h4>Port &amp; railway</h4>
+                <ul>
+                  <li data-key="Lighthouse">Lighthouse</li>
+                  <li data-key="HarborHoist">Harbor crane</li>
+                  <li data-key="FreightGantry">Freight gantry</li>
+                  <li data-key="Locomotive">Locomotive</li>
+                  <li data-key="FreightCar">Freight car</li>
+                </ul>
+              </div>
+              <div class="model-group">
+                <h4>Civilian vehicles</h4>
+                <ul>
+                  <li data-key="Sedan">Sedan</li>
+                  <li data-key="Van">Van</li>
+                  <li data-key="CityBus">City bus</li>
+                  <li data-key="Ambulance">Ambulance</li>
+                  <li data-key="PoliceCar">Police car</li>
+                  <li data-key="FireEngine">Fire engine</li>
+                </ul>
+              </div>
+            </details>
+            <details class="inventory">
+              <summary>Browse 46 shared game models</summary>
+              <div class="model-group">
+                <h4>Animated parts</h4>
+                <ul>
+                  <li data-key="AirfieldWindsock"><a href="models/attachments.html#AirfieldWindsock">Airfield windsock</a></li>
+                  <li data-key="CoalConveyor"><a href="models/attachments.html#CoalConveyor">Coal conveyor</a></li>
+                  <li data-key="FuelMeter"><a href="models/attachments.html#FuelMeter">Fuel flow meter</a></li>
+                  <li data-key="FoodReel"><a href="models/attachments.html#FoodReel">Grain gathering reel</a></li>
+                  <li data-key="BreezeCowl"><a href="models/attachments.html#BreezeCowl">Intake wind cowl</a></li>
+                  <li data-key="MetalPress"><a href="models/attachments.html#MetalPress">Metal forging press</a></li>
+                  <li data-key="ElectronicsGantry"><a href="models/attachments.html#ElectronicsGantry">Pick-and-place gantry</a></li>
+                  <li data-key="RoofAnemometer"><a href="models/attachments.html#RoofAnemometer">Rooftop anemometer</a></li>
+                  <li data-key="WoodLogTurner"><a href="models/attachments.html#WoodLogTurner">Sawmill log turner</a></li>
+                  <li data-key="SectorArray"><a href="models/attachments.html#SectorArray">Sector relay</a></li>
+                  <li data-key="WaterPaddle"><a href="models/attachments.html#WaterPaddle">Sluice paddle wheel</a></li>
+                  <li data-key="SulfurSifter"><a href="models/attachments.html#SulfurSifter">Sulfur sifting screen</a></li>
+                  <li data-key="LatticeRepeater"><a href="models/attachments.html#LatticeRepeater">Telescoping relay</a></li>
+                  <li data-key="CascadeChiller"><a href="models/attachments.html#CascadeChiller">Three-stage chiller</a></li>
+                  <li data-key="SolarTracker"><a href="models/attachments.html#SolarTracker">Twin solar tracker</a></li>
+                </ul>
+              </div>
+              <div class="model-group">
+                <h4>Props &amp; scenery</h4>
+                <ul>
+                  <li data-key="BusShelter"><a href="models/props.html#BusShelter">Bus shelter</a></li>
+                  <li data-key="CableReel"><a href="models/props.html#CableReel">Cable reel</a></li>
+                  <li data-key="ConcreteMixer"><a href="models/props.html#ConcreteMixer">Concrete mixer</a></li>
+                  <li data-key="Gatehouse"><a href="models/props.html#Gatehouse">Entry booth</a></li>
+                  <li data-key="ContainerStack"><a href="models/props.html#ContainerStack">Intermodal stack</a></li>
+                  <li data-key="RoadSign"><a href="models/props.html#RoadSign">Junction sign</a></li>
+                  <li data-key="BushCluster"><a href="models/props.html#BushCluster">Low shrubs</a></li>
+                  <li data-key="BlockPallet"><a href="models/props.html#BlockPallet">Masonry pallet</a></li>
+                  <li data-key="OakTree"><a href="models/props.html#OakTree">Oak tree</a></li>
+                  <li data-key="Pumpjack"><a href="models/props.html#Pumpjack">Oil pumpjack</a></li>
+                  <li data-key="WorkBench"><a href="models/props.html#WorkBench">Plan table</a></li>
+                  <li data-key="Poplar"><a href="models/props.html#Poplar">Poplar</a></li>
+                  <li data-key="TripodLight"><a href="models/props.html#TripodLight">Portable floodlights</a></li>
+                  <li data-key="ContainerCold"><a href="models/props.html#ContainerCold">Refrigerated container</a></li>
+                  <li data-key="Beacon"><a href="models/props.html#Beacon">Rotating beacon</a></li>
+                  <li data-key="Scaffold"><a href="models/props.html#Scaffold">Scaffold bay</a></li>
+                  <li data-key="RockScatter"><a href="models/props.html#RockScatter">Scattered rocks</a></li>
+                  <li data-key="ContainerOffice"><a href="models/props.html#ContainerOffice">Site office</a></li>
+                  <li data-key="StreetLight"><a href="models/props.html#StreetLight">Street light</a></li>
+                  <li data-key="Barricade"><a href="models/props.html#Barricade">Striped barricade</a></li>
+                  <li data-key="BeamRack"><a href="models/props.html#BeamRack">Structural beams</a></li>
+                  <li data-key="TrafficCone"><a href="models/props.html#TrafficCone">Traffic cone</a></li>
+                  <li data-key="TrafficSignal"><a href="models/props.html#TrafficSignal">Traffic light</a></li>
+                  <li data-key="PowerPylon"><a href="models/props.html#PowerPylon">Transmission tower</a></li>
+                  <li data-key="AvenueLight"><a href="models/props.html#AvenueLight">Twin street light</a></li>
+                  <li data-key="WireFence"><a href="models/props.html#WireFence">Wire fence · 5 m</a></li>
+                  <li data-key="Floodlight"><a href="models/props.html#Floodlight">Yard floodlight</a></li>
+                </ul>
+              </div>
+              <div class="model-group">
+                <h4>Parked vehicles</h4>
+                <ul>
+                  <li data-key="HeavyTruck"><a href="models/units.html#HeavyTruck">Cargo Truck</a></li>
+                  <li data-key="EnemyHeavyTruck"><a href="models/units.html#EnemyHeavyTruck">Enemy Cargo Truck</a></li>
+                  <li data-key="EnemyHumvee"><a href="models/units.html#EnemyHumvee">Enemy Humvee</a></li>
+                  <li data-key="Humvee"><a href="models/units.html#Humvee">Humvee</a></li>
+                </ul>
+              </div>
+            </details>
+            <details class="inventory">
+              <summary>Terrain, roads &amp; bridges</summary>
+              <div class="model-group">
+                <h4>Bridges</h4>
+                <ul>
+                  <li data-key="bridge deck structure lamps rails">High Pass Bridge</li>
+                  <li data-key="bridge deck structure lamps rails">West Gate Bridge</li>
+                  <li data-key="bridge deck structure lamps rails">Plateau Bridge</li>
+                  <li data-key="bridge deck structure lamps rails">Salt Quay Bridge</li>
+                </ul>
+              </div>
+              <div class="model-group">
+                <h4>Terrain &amp; water</h4>
+                <ul>
+                  <li data-key="Terrain &amp; water">Gorge floor</li>
+                  <li data-key="Terrain &amp; water">Gorge walls</li>
+                  <li data-key="Terrain &amp; water">Qaya terraces</li>
+                  <li data-key="Terrain &amp; water">Rocky ridges</li>
+                  <li data-key="Terrain &amp; water">Caspian shoreline</li>
+                  <li data-key="Terrain &amp; water">Gorge gravel</li>
+                  <li data-key="Terrain &amp; water">Rock scree</li>
+                  <li data-key="Terrain &amp; water">Caspian inlet</li>
+                  <li data-key="Terrain &amp; water">Terrain tiles</li>
+                  <li data-key="Terrain &amp; water">Map edges</li>
+                  <li data-key="Terrain &amp; water">Vegetation</li>
+                  <li data-key="Terrain &amp; water">Water glints</li>
+                </ul>
+              </div>
+              <div class="model-group">
+                <h4>Roads &amp; transport</h4>
+                <ul>
+                  <li data-key="Roads &amp; transport">Highways</li>
+                  <li data-key="Roads &amp; transport">Local roads</li>
+                  <li data-key="Roads &amp; transport">Road shoulders</li>
+                  <li data-key="Roads &amp; transport">Lane markings</li>
+                  <li data-key="Roads &amp; transport">Asphalt repairs</li>
+                  <li data-key="Roads &amp; transport">Pavements</li>
+                  <li data-key="Roads &amp; transport">Service roads</li>
+                  <li data-key="Roads &amp; transport">Tire tracks</li>
+                  <li data-key="Roads &amp; transport">Railway track &amp; ballast</li>
+                  <li data-key="Roads &amp; transport">Quay walls</li>
+                  <li data-key="Roads &amp; transport">Airfield aprons</li>
+                </ul>
+              </div>
+              <div class="model-group">
+                <h4>Building sites &amp; access</h4>
+                <ul>
+                  <li data-key="Building sites &amp; access">Bazaar lot</li>
+                  <li data-key="Building sites &amp; access">Terrace lot</li>
+                  <li data-key="Building sites &amp; access">Sahil platform</li>
+                  <li data-key="Building sites &amp; access">Resource plots</li>
+                  <li data-key="Building sites &amp; access">Truck loops</li>
+                </ul>
+              </div>
+            </details>
+          </article>
+        </section>
 
         <figure class="yard">
           <a href="models/images/sheet-Yard.webp">

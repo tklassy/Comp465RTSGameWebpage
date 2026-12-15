@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>COMP 465 RTS | Branding</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Serif:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/branding.css" />
+    <script src="js/branding.js" defer></script>
+  </head>
+
+  <body class="branding-page">
+    <div class="site-container">
+      <header>
+        <div class="content-wrap">
+          <h1>Branding</h1>
+          <p>The logos, colors and artwork of Sustainment Protocol, a real-time strategy game about military logistics.</p>
+          <p class="as-of-date">
+            <strong>As of:</strong> December 14, 2026
+          </p>
+        </div>
+      </header>
+
+      <nav aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="project.html">Project Overview</a>
+        <a href="game-index.html">Buildings &amp; Units</a>
+        <a href="models.html">Model Library</a>
+        <a href="torbia.html">Torbia Map</a>
+        <a href="atropia.html">Atropia Map</a>
+        <a href="reference.html">RTS Reference</a>
+        <a href="branding.html" aria-current="page">Branding</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="changelog.html">Changelog</a>
+      </nav>
+
+      <main class="page-content brand" id="branding">
+        <figure class="signature">
+          <button class="zoom-art" type="button" data-art="convoy-banner" data-title="Sustainment Protocol" aria-label="Enlarge Sustainment Protocol">
+            <img src="images/branding/convoy-banner.webp" width="1600" height="480" alt="Sustainment Protocol. A supply truck carries a marked container through the pass." loading="eager">
+            <span class="enlarge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></span>
+          </button>
+          <figcaption>
+            <strong>Build. Supply. Sustain.</strong>
+            <span>Every operation depends on sustainment.</span>
+          </figcaption>
+        </figure>
+
+        <div class="identity-grid">
+          <article class="identity-item" aria-labelledby="logo-title">
+            <button type="button" class="logo-view zoom-art" data-art="logo" data-tone="light" data-layout="stacked" aria-label="Enlarge the selected logo">
+              <img id="logo" src="images/branding/logos/stacked-light.svg" alt="Stacked Sustainment Protocol logo on a light background">
+              <span class="enlarge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></span>
+            </button>
+            <div class="identity-info">
+              <h2 id="logo-title">Logo variations</h2>
+              <div class="choices">
+                <label>Layout
+                  <select id="layout">
+                    <option value="primary">Primary</option>
+                    <option value="stacked" selected>Stacked</option>
+                    <option value="horizontal">Horizontal</option>
+                    <option value="wordmark">Wordmark</option>
+                    <option value="mark">Crate symbol</option>
+                  </select>
+                </label>
+                <label>Version
+                  <select id="tone">
+                    <option value="dark">On dark</option>
+                    <option value="light" selected>On light</option>
+                    <option value="black">Black ink</option>
+                    <option value="white">White ink</option>
+                  </select>
+                </label>
+              </div>
+            </div>
+          </article>
+
+          <article class="identity-item" aria-labelledby="icon-title">
+            <div class="icon-view">
+              <div class="icon-size"><img src="images/branding/app-128.png" width="128" height="128" alt="App icon with an amber lid above the letters S and P"><span>128 px</span></div>
+              <div class="icon-size"><img src="images/branding/app-48.png" width="48" height="48" alt="Small launcher icon"><span>48 px</span></div>
+              <div class="icon-size"><img src="images/branding/app-16.png" width="16" height="16" alt="Browser tab icon with a solid lid"><span>16 px</span></div>
+            </div>
+            <div class="identity-info">
+              <h2 id="icon-title">App icon</h2>
+              <p>The two faces of the crate form an S and a P. At 16 pixels, a solid amber lid keeps the shape easy to recognize.</p>
+            </div>
+          </article>
+        </div>
+
+        <section class="art" aria-labelledby="art-title">
+          <div class="row-heading">
+            <h2 id="art-title">Game artwork</h2>
+            <div class="art-picker" role="group" aria-label="Artwork collection" hidden>
+              <button type="button" aria-pressed="true" aria-controls="menus">Menus</button>
+              <button type="button" aria-pressed="false" aria-controls="maps">Maps</button>
+              <button type="button" aria-pressed="false" aria-controls="campaign">Campaign</button>
+            </div>
+          </div>
+          <div class="art-grid" id="menus" role="group" aria-label="Menu designs">
+            <article class="art-card">
+              <button class="zoom-art" type="button" data-art="torbia-menu" data-title="Torbia menu design" aria-label="Enlarge Torbia menu design">
+            <img src="images/branding/torbia-menu.webp" width="1720" height="956" alt="An upright tablet beside a convoy crossing the San Isidro Basin" loading="lazy">
+            <span class="enlarge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></span>
+          </button>
+              <div class="art-body"><h3>Torbia menu design</h3><p>The title fits above the controls on a vertical tablet, leaving the convoy in view.</p></div>
+            </article>
+            <article class="art-card">
+              <button class="zoom-art" type="button" data-art="in-game-tablet" data-title="In-game tablet" aria-label="Enlarge In-game tablet">
+            <img src="images/branding/in-game-tablet.png" width="3315" height="1852" alt="Upgrades.exe open on the tablet, with the Armor research option selected and the resource totals along the bottom." loading="lazy">
+            <span class="enlarge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></span>
+          </button>
+              <div class="art-body"><h3>In-game tablet</h3><p>Players use the tablet to check supplies, manage deliveries and research vehicle upgrades.</p></div>
+            </article>
+          </div>
+          <div class="art-grid" id="maps" role="group" aria-label="Map artwork">
+            <article class="art-card">
+              <button class="zoom-art" type="button" data-art="torbia" data-title="Torbia · San Isidro Basin" aria-label="Enlarge Torbia · San Isidro Basin">
+            <img src="images/branding/torbia.webp" width="1680" height="945" alt="Torbia title artwork showing the river, bridges and island airport" loading="lazy">
+            <span class="enlarge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></span>
+          </button>
+              <div class="art-body"><h3>Torbia · San Isidro Basin</h3><p>Four bridges connect river towns, warehouses and the island airfield.</p><a href="torbia.html">Explore Torbia in 3D <span aria-hidden="true">→</span></a></div>
+            </article>
+            <article class="art-card">
+              <button class="zoom-art" type="button" data-art="atropia" data-title="Atropia · Qaya Pass" aria-label="Enlarge Atropia · Qaya Pass">
+            <img src="images/branding/atropia.webp" width="1680" height="945" alt="Atropia title artwork showing the highway across a dry gorge" loading="lazy">
+            <span class="enlarge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></span>
+          </button>
+              <div class="art-body"><h3>Atropia · Qaya Pass</h3><p>A dry riverbed cuts through the plateau. Four bridges carry traffic between the two banks.</p><a href="atropia.html">Explore Atropia in 3D <span aria-hidden="true">→</span></a></div>
+            </article>
+          </div>
+          <div class="art-grid campaign" id="campaign" role="group" aria-label="Campaign artwork">
+            <article class="art-card">
+              <button class="zoom-art" type="button" data-art="title" data-title="Title screen" aria-label="Enlarge Title screen">
+            <img src="images/branding/title.webp" width="1680" height="945" alt="The stacked name and crate on the left, opposite a supply convoy" loading="lazy">
+            <span class="enlarge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></span>
+          </button>
+              <div class="art-body"><h3>Title screen</h3><span>1920 × 1080 px</span></div>
+            </article>
+            <article class="art-card">
+              <button class="zoom-art" type="button" data-art="convoy" data-title="Convoy artwork" aria-label="Enlarge Convoy artwork">
+            <img src="images/branding/convoy.webp" width="1680" height="945" alt="A container truck leading a convoy through a desert pass at sunset" loading="lazy">
+            <span class="enlarge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></span>
+          </button>
+              <div class="art-body"><h3>Convoy artwork</h3><span>1920 × 1080 px</span></div>
+            </article>
+            <article class="art-card">
+              <button class="zoom-art" type="button" data-art="cover" data-title="Landscape cover" aria-label="Enlarge Landscape cover">
+            <img src="images/branding/cover.webp" width="1920" height="1080" alt="Wide cover with the title beside a convoy" loading="lazy">
+            <span class="enlarge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></span>
+          </button>
+              <div class="art-body"><h3>Landscape cover</h3><span>2560 × 1440 px</span></div>
+            </article>
+            <article class="art-card">
+              <button class="zoom-art" type="button" data-art="social" data-title="Link preview" aria-label="Enlarge Link preview">
+            <img src="images/branding/social.webp" width="1200" height="630" alt="Wide social preview with the title to the left of the lead truck" loading="lazy">
+            <span class="enlarge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></span>
+          </button>
+              <div class="art-body"><h3>Link preview</h3><span>1200 × 630 px</span></div>
+            </article>
+            <article class="art-card">
+              <button class="zoom-art" type="button" data-art="portrait" data-title="Portrait cover" aria-label="Enlarge Portrait cover">
+            <img src="images/branding/portrait.webp" width="1000" height="1500" alt="Portrait design with a crate above the title and the trucks below" loading="lazy">
+            <span class="enlarge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></span>
+          </button>
+              <div class="art-body"><h3>Portrait cover</h3><span>1200 × 1800 px</span></div>
+            </article>
+            <article class="art-card">
+              <button class="zoom-art" type="button" data-art="square" data-title="Square post" aria-label="Enlarge Square post">
+            <img src="images/branding/square.webp" width="1080" height="1080" alt="Square design with a wide logo above the convoy" loading="lazy">
+            <span class="enlarge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></span>
+          </button>
+              <div class="art-body"><h3>Square post</h3><span>1080 × 1080 px</span></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="palette" aria-labelledby="color-title">
+          <div class="row-heading">
+            <h2 id="color-title">Color palette</h2>
+            <span id="copy-status" role="status">Select a color to copy its hex code.</span>
+          </div>
+          <div class="colors">
+            <button class="swatch" type="button" data-hex="#101B18" aria-label="Copy Carbon #101B18" title="Main background">
+              <span class="ink" style="background:#101B18"></span>
+              <span class="hue">Carbon</span><span class="hex">#101B18 <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg></span>
+            </button>
+            <button class="swatch" type="button" data-hex="#F4EEDB" aria-label="Copy Field white #F4EEDB" title="Type on dark">
+              <span class="ink" style="background:#F4EEDB"></span>
+              <span class="hue">Field white</span><span class="hex">#F4EEDB <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg></span>
+            </button>
+            <button class="swatch" type="button" data-hex="#FFB43D" aria-label="Copy Signal amber #FFB43D" title="Selection and lid">
+              <span class="ink" style="background:#FFB43D"></span>
+              <span class="hue">Signal amber</span><span class="hex">#FFB43D <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg></span>
+            </button>
+            <button class="swatch" type="button" data-hex="#525E39" aria-label="Copy Olive #525E39" title="Type on light">
+              <span class="ink" style="background:#525E39"></span>
+              <span class="hue">Olive</span><span class="hex">#525E39 <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg></span>
+            </button>
+            <button class="swatch" type="button" data-hex="#1B392F" aria-label="Copy Screen green #1B392F" title="Tablet surface">
+              <span class="ink" style="background:#1B392F"></span>
+              <span class="hue">Screen green</span><span class="hex">#1B392F <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg></span>
+            </button>
+            <button class="swatch" type="button" data-hex="#A9B78C" aria-label="Copy Sage #A9B78C" title="Secondary labels">
+              <span class="ink" style="background:#A9B78C"></span>
+              <span class="hue">Sage</span><span class="hex">#A9B78C <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></svg></span>
+            </button>
+          </div>
+          <input id="manual-copy" aria-label="Selected hex code" readonly hidden>
+        </section>
+
+        <section class="type" aria-labelledby="type-title">
+          <h2 id="type-title">Typography</h2>
+          <dl class="specimens">
+            <div>
+              <dt>Barlow Condensed <span>Bold</span></dt>
+              <dd><span class="specimen map-type">Qaya Pass</span><span>Map names and menu headings</span></dd>
+            </div>
+            <div>
+              <dt>Barlow <span>Regular</span></dt>
+              <dd><span class="specimen body-type">Your first shipment is on its way.</span><span>Briefings and instructions</span></dd>
+            </div>
+            <div>
+              <dt>IBM Plex Mono <span>Medium</span></dt>
+              <dd><span class="specimen ui-type">Truck 04 <i>/</i> En route</span><span>Vehicle status, cargo and time</span></dd>
+            </div>
+          </dl>
+        </section>
+
+        <details class="date-entry guide">
+          <summary>Logo usage<span class="date-description">Spacing, backgrounds and minimum sizes</span></summary>
+          <div class="date-content">
+            <div class="usage-grid">
+              <button class="zoom-art" type="button" data-art="board" data-title="Identity sheet" aria-label="Enlarge Identity sheet">
+            <img src="images/branding/board.webp" width="1440" height="900" alt="The logo on dark and pale backgrounds, campaign art, tablet artwork and colors" loading="lazy">
+            <span class="enlarge-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></span>
+          </button>
+              <div>
+                <h3>Clear space</h3>
+                <p>Leave a quarter of the crate’s width clear on every side. For the wordmark alone, use half the height of its first line.</p>
+                <h3>Backgrounds</h3>
+                <p>Use the cream and amber logo on dark backgrounds and the carbon and olive version on light ones. Use black or white for single-color printing.</p>
+                <h3>Minimum widths</h3>
+                <dl class="sizes">
+                  <div><dt>Primary</dt><dd>240 px</dd></div>
+                  <div><dt>Stacked</dt><dd>160 px</dd></div>
+                  <div><dt>Horizontal</dt><dd>320 px</dd></div>
+                </dl>
+                <p>Use the crate alone in smaller spaces. The title lettering is custom artwork.</p>
+              </div>
+            </div>
+          </div>
+        </details>
+
+        <details class="date-entry guide">
+          <summary>Game copy<span class="date-description">Descriptions, campaign lines and sample tablet messages</span></summary>
+          <div class="date-content">
+            <article class="copy-card">
+              <h3>Short description</h3>
+              <p>In Sustainment Protocol, trucks haul supplies from resource sites to warehouses and construction crews. Build a base, protect the fleet and decide which delivery gets priority when two sites need the same truck.</p>
+              <h3>Campaign lines</h3>
+              <ul class="lines">
+                <li>The front runs on freight.</li>
+                <li>Every crate has to get there.</li>
+                <li>Keep the trucks rolling.</li>
+                <li>One truck left. Which site gets the load?</li>
+              </ul>
+              <h3>Tablet messages</h3>
+              <p>Each message identifies the truck or site involved. When a delivery stalls, the next line tells the player what to check.</p>
+              <dl class="messages">
+                <div><dt>Load assigned</dt><dd>Truck 04 is picking up metal.</dd></div>
+                <div><dt>Delivery complete</dt><dd>Truck 04 delivered metal to the factory site.</dd></div>
+                <div><dt>Route blocked</dt><dd>Truck 04 can’t reach the site. Check the access road.</dd></div>
+                <div><dt>No truck available</dt><dd>Both trucks are busy. The next free truck will take this job.</dd></div>
+              </dl>
+            </article>
+          </div>
+        </details>
+
+        <dialog id="art-viewer" aria-labelledby="art-name">
+          <div class="art-window">
+            <div class="window-head">
+              <h2 id="art-name" aria-live="polite">Artwork</h2>
+              <button type="button" id="close-art" aria-label="Close artwork" autofocus>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M6 18 18 6"/></svg>
+              </button>
+            </div>
+            <div class="enlarged"><img id="art-image" alt=""></div>
+            <div class="window-foot">
+              <button type="button" id="previous-art" aria-label="Previous image">← <span>Previous</span></button>
+              <span id="art-position"></span>
+              <button type="button" id="next-art" aria-label="Next image"><span>Next</span> →</button>
+            </div>
+          </div>
+        </dialog>
+      </main>
+
+      <footer>
+        <div class="content-wrap">
+          <p>COMP 465 RTS Development Project</p>
+          <p>Copyright 2026 by Tim K.</p>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>
