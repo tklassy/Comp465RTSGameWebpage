@@ -167,6 +167,7 @@ header h2 {
 ------------------------------------ */
 
 nav {
+  text-wrap: balance;
   background: #d9cbb8;
 
   text-align: center;
@@ -181,9 +182,9 @@ nav {
 nav a {
   display: inline-block;
 
-  margin: 3px 2px;
+  margin: 3px 0;
 
-  padding: 8px 11px;
+  padding: 8px 6px;
 
   text-decoration: none;
 

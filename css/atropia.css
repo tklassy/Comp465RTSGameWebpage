@@ -1,0 +1,25 @@
+/* Qaya Pass layout additions. The viewer shares its base styles with Torbia. */
+#gestures { line-height:1.45; }
+.guide, .placements, .brief { scroll-margin-top:14px; }
+@media (max-width:720px) {
+  .map-title h2 { font-size:1.23rem; }
+}
+@media (max-width:420px) {
+  .brief dl { padding:6px 10px; }
+  .brief dl div { font-size:.9rem; }
+  .places .caption { padding:14px; }
+  .brief, .placements { padding:17px; }
+  .basin .readout strong { display:block; }
+}
+@media print{
+ @page {size: A4 portrait;margin:12mm}
+ html,body,.site-container{background:white!important;margin:0!important;padding:0!important;width:auto!important}
+ .site-container,main{max-width:none} header .content-wrap{padding:10px}
+ h1{font-size:28pt}.basin h2{font-size:17pt}.as-of-date,.map-title,nav,select,svg,#stage>*:not(#plan),#tools,.readout,#gestures,.map-bar,.go,footer,#siteGroups{display:none!important}
+ #map,#stage{height:auto!important;inset:auto!important;position:relative!important;margin:0!important;padding:0!important;overflow:visible!important}
+ #stage::before{display:none} .basin #plan[hidden],#stage #plan{position:static!important;display:block!important;background:white!important}
+ #plan img{position:static;display:block!important;width:96%!important;height:auto!important;transform:none!important;margin:8px auto!important}
+ #target{display:none} .brief{display:block;padding:10px 0;background:white}.brief p,.placements p,.landmark span{font-size:10pt;line-height:1.35}
+ .brief dl{display:none}.guide{break-before:page}.places{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.places .landmark{background:white}
+ .landmark img{height:36mm} .places .landmark .caption{padding:6px!important}.landmark strong{font-size:12pt;margin-bottom:3px}.placements{padding:6px 0;background:white}
+}

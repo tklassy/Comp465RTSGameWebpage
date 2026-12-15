@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>COMP 465 RTS | Atropia</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Serif:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/torbia.css" />
+    <link rel="stylesheet" href="css/atropia.css" />
+  </head>
+
+  <body>
+    <div class="site-container">
+      <header>
+        <div class="content-wrap">
+          <h1>Atropia</h1>
+          <p>Four bridges cross a dry gorge between the mountain settlements and the Caspian coast.</p>
+          <p class="as-of-date">
+            <strong>As of:</strong> December 14, 2026
+          </p>
+        </div>
+      </header>
+
+      <nav aria-label="Main">
+        <a href="index.html">Home</a>
+        <a href="project.html">Project Overview</a>
+        <a href="game-index.html">Buildings &amp; Units</a>
+        <a href="models.html">Model Library</a>
+        <a href="torbia.html">Torbia Map</a>
+        <a href="atropia.html" aria-current="page">Atropia Map</a>
+        <a href="reference.html">RTS Reference</a>
+        <a href="roadmap.html">Roadmap</a>
+        <a href="changelog.html">Changelog</a>
+      </nav>
+
+      <main class="basin">
+        <section id="map" aria-labelledby="basin-title">
+          <div class="map-bar">
+            <div class="map-title">
+              <h2 id="basin-title">Qaya Pass</h2>
+              <span>1,080 × 860 m</span>
+            </div>
+            <label class="location">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              <select id="place" aria-label="Jump to a location"></select>
+            </label>
+            <button id="expand" class="icon" type="button" aria-label="Expand map" title="Expand map" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>
+            </button>
+          </div>
+          <div id="stage">
+            <img id="fallback" src="images/atropia/fallback.webp" alt="Aerial view of the dry gorge and its four bridges">
+            <canvas id="terrain" tabindex="0" aria-label="Interactive 3D map of Atropia" aria-describedby="gestures"></canvas>
+            <svg id="leaders" aria-hidden="true"></svg>
+            <div id="pins" aria-label="Map locations"></div>
+            <div class="map-switch" role="group" aria-label="Map display">
+              <button type="button" id="terrainBtn" aria-pressed="true">3D view</button>
+              <button type="button" id="planBtn" aria-pressed="false">Site plan</button>
+            </div>
+            <button type="button" id="north" class="map-glass" title="Look straight down with north at the top" aria-label="North up">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><g id="dial"><path d="M24 14 31 37 24 33 17 37Z" fill="#ebe5cb"/><path d="M24 14 31 37 24 33Z" fill="#d07152"/><text x="24" y="11" text-anchor="middle">N</text></g></svg>
+            </button>
+            <div class="scale" aria-hidden="true"><span id="length">100 m</span><i id="ruler"></i></div>
+            <div class="zoom-stack">
+              <button type="button" id="zoomIn" title="Zoom in" aria-label="Zoom in">+</button>
+              <button type="button" id="zoomOut" title="Zoom out" aria-label="Zoom out">−</button>
+            </div>
+            <div id="plan" tabindex="0" aria-label="Site plan" hidden><img draggable="false" src="images/atropia/plan.webp" alt="North-up plan of the player terrace, enemy terrace, towns, resource plots and airfields"></div>
+            <div id="loading" role="status">Loading Atropia…</div>
+          </div>
+          <div id="tools">
+            <div role="group" aria-label="Drag controls" class="pair">
+              <button id="orbit" type="button" aria-pressed="true">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="5" transform="rotate(-25 12 12)"/><path d="m8 7 4 1-2 4"/></svg>Orbit
+              </button>
+              <button id="pan" type="button" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20M9 5l3-3 3 3M5 9l-3 3 3 3m14-6 3 3-3 3M9 19l3 3 3-3"/></svg>Pan
+              </button>
+            </div>
+            <button id="spin" type="button" aria-pressed="false">Rotate</button>
+            <button id="labels" type="button" aria-pressed="true">Labels</button>
+            <button id="layout" type="button" aria-pressed="false" title="Preview the two headquarters, three airfields and twenty collection sites">Example layout</button>
+            <button id="night" type="button" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg>Dusk
+            </button>
+            <button type="button" id="reset" title="Return to the district overview">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 7M4 4v7h7"/></svg>Reset
+            </button>
+          </div>
+          <div class="readout">
+            <div aria-live="polite"><strong id="focusTitle">District overview</strong>
+              <p id="focusInfo">Select a map label or choose a location above to fly in for a closer look.</p>
+              <span id="trainStatus" hidden></span>
+            </div>
+            <button id="rail" type="button" aria-pressed="false">Run train</button>
+          </div>
+        </section>
+        <p id="gestures">Drag to orbit, right-drag to pan, and scroll to zoom. On a touch screen, use two fingers to pan or pinch. Press Home to reset the view.</p>
+        <section id="situation" class="brief" aria-labelledby="assignment">
+          <div>
+            <h2 id="assignment">Situation at Qaya Pass</h2>
+            <p class="route">The refinery at Sahil Pier has shut down, but the freight train still runs. Containers first brought in for the oil crews now house families in Qaya Heights and shopkeepers in Yeni Bazaar. The markets depend on trucks coming down from the pass.</p>
+            <p>Start on the southwest terrace. The nearby wells and fields supply your first depots. As you expand toward the plateau, keep the delivery lanes clear. The riverbed is dry, but its steep banks and boulders leave just four crossings.</p>
+          </div>
+          <dl>
+            <div><dt>Player build area</dt><dd>26,400 m²</dd></div>
+            <div><dt>Enemy build area</dt><dd>26,400 m²</dd></div>
+            <div><dt>Resource plots</dt><dd>20</dd></div>
+            <div><dt>Airfields</dt><dd>3</dd></div>
+            <div><dt>Construction lots</dt><dd>2</dd></div>
+          </dl>
+        </section>
+        <section id="district" class="guide" aria-labelledby="guide-title">
+          <h2 id="guide-title">Around Qaya Pass</h2>
+          <div class="places">
+            <button type="button" class="landmark" data-jump="heights">
+              <img src="images/atropia/heights.webp" alt="">
+              <span class="caption"><strong>Qaya Heights</strong><span>Stairs and steel walkways connect stacked homes on the hillside. Trailers occupy the level ground beside the road.</span><span class="go">View on map <span aria-hidden="true">↗</span></span></span>
+            </button>
+            <button type="button" class="landmark" data-jump="bazaar">
+              <img src="images/atropia/bazaar.webp" alt="">
+              <span class="caption"><strong>Yeni Bazaar</strong><span>Traders work under striped awnings at street level and live in the flats above. A small sandstone bakery anchors the market.</span><span class="go">View on map <span aria-hidden="true">↗</span></span></span>
+            </button>
+            <button type="button" class="landmark" data-jump="camp">
+              <img src="images/atropia/camp.webp" alt="">
+              <span class="caption"><strong>Sahil Camp</strong><span>The old crew quarters rise three storeys above the coastal road. The prefab mess hall and fire station still serve the camp.</span><span class="go">View on map <span aria-hidden="true">↗</span></span></span>
+            </button>
+            <button type="button" class="landmark" data-jump="rail">
+              <img src="images/atropia/rail.webp" alt="">
+              <span class="caption"><strong>Qaya freight yard</strong><span>A locomotive and four wagons shuttle west from the platform. Select Run train to follow the departure and return.</span><span class="go">View on map <span aria-hidden="true">↗</span></span></span>
+            </button>
+            <button type="button" class="landmark" data-jump="salt">
+              <img src="images/atropia/salt.webp" alt="">
+              <span class="caption"><strong>Salt Quay Bridge</strong><span>The coastal highway crosses the boulder field here. Beyond the bridge, the gorge opens into a Caspian inlet.</span><span class="go">View on map <span aria-hidden="true">↗</span></span></span>
+            </button>
+            <button type="button" class="landmark" data-jump="refinery">
+              <img src="images/atropia/refinery.webp" alt="">
+              <span class="caption"><strong>Old ANOC refinery</strong><span>Idle towers, tanks and pipe racks mark the former oil works. Neither of the two coastal wharves accepts exports.</span><span class="go">View on map <span aria-hidden="true">↗</span></span></span>
+            </button>
+          </div>
+        </section>
+        <section id="plots" class="placements" aria-labelledby="sites-title">
+          <h2 id="sites-title">Sites and resources</h2>
+          <p>Each starting area has six nearby plots. Eight more lie farther out, including the coal cut east of the freight yard and the sulfur pit below Qaya Heights. Each resource plot measures 30 × 30 metres.</p>
+          <p>Turn on <strong>Example layout</strong> to preview two headquarters, three airfields and twenty collection sites. These buildings appear only in this viewer. Both construction lots stay open.</p>
+          <div id="siteGroups"></div>
+          <p class="reference">Atropia V2 · Coordinates are in metres from the map center. X increases eastward and Z increases northward.</p>
+        </section>
+      </main>
+
+
+      <footer>
+        <div class="content-wrap">
+          <p>COMP 465 RTS Development Project</p>
+          <p>Copyright 2026 by Tim K.</p>
+        </div>
+      </footer>
+    </div>
+    <script src="js/atropia-data.js"></script>
+    <script src="js/atropia.js"></script>
+  </body>
+</html>
