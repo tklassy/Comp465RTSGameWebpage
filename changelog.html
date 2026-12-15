@@ -72,6 +72,33 @@
       .change-documentation p:last-child {
         margin-bottom: 0;
       }
+
+      .change-documentation { overflow-wrap: anywhere; }
+
+      #dec14 .date-content > h2 {
+        margin: 30px 0 0;
+        font-size: 1.28rem;
+        font-weight: 600;
+        color: #3f3a35;
+      }
+
+      #dec14 .date-content > h2:first-child { margin-top: 0; }
+
+      @media (max-width: 700px) {
+        #dec14 > summary { padding: 18px 42px 18px 18px; font-size: 1.4em; }
+        #dec14 > summary::after { right: 16px; }
+        #dec14 .date-description { font-size: .68em; line-height: 1.4; }
+        #dec14 .date-content { padding: 0 13px 20px; }
+        #dec14 .date-content > h2 { margin-top: 24px; font-size: 1.12rem; }
+        #dec14 .change-entry > summary { font-size: 1rem; padding: 15px 36px 15px 14px; }
+        #dec14 .change-entry > summary::after { right: 14px; }
+        #dec14 .change-documentation { padding: 0 14px 16px; }
+      }
+
+      @media (max-width: 355px) {
+        header h1 { font-size: 1.8rem; }
+        .date-entry summary { overflow-wrap: anywhere; }
+      }
     </style>
   </head>
 
@@ -109,18 +136,433 @@
       <main class="page-content">
 
         <!-- December 14, 2026 -->
-        <details class="date-entry">
+        <details class="date-entry" id="dec14">
           <summary>
             December 14, 2026
-            <span class="date-description">Model Library and Roster Updates</span>
+            <span class="date-description">Sustainment Protocol, Campaign Maps, Logistics, and Gameplay Systems</span>
           </summary>
           <div class="date-content">
+            <h2>Game Identity and Campaign</h2>
+
+            <details class="change-entry">
+              <summary>Renamed the Game to Sustainment Protocol</summary>
+              <div class="change-documentation">
+                <p>The main menu and desktop build now use the name <strong>Sustainment Protocol</strong>. The title screen pairs the two-line wordmark with <em>Build. Supply. Sustain.</em></p>
+                <p>The tablet displays “Every operation depends on sustainment.” below the menu buttons. The desktop icon uses the crate symbol from the same artwork.</p>
+              </div>
+            </details>
+
+            <details class="change-entry">
+              <summary>Added the Animated Main Menu</summary>
+              <div class="change-documentation">
+                <p>A truck, a tank, and a drone follow repeating routes through a section of San Isidro Basin. Buildings and roads from the Torbia campaign form the background.</p>
+                <p>The menu scene loads the convoy and its materials with the camera. The vehicles move independently of the campaign’s production, economy, and enemy systems.</p>
+              </div>
+            </details>
+
+            <details class="change-entry">
+              <summary>Added Campaign and Level Selection</summary>
+              <div class="change-documentation">
+                <p>Start opens the Campaign menu. Players can select either Torbia or Atropia directly. Torbia appears first, and the original Main scene remains available in Unity as a backup.</p>
+                <p>A victory in Torbia adds a <strong>Next: Atropia</strong> button to the results screen. Continuing starts a new match on the selected difficulty. Restart reloads the current map.</p>
+              </div>
+            </details>
+
+            <details class="change-entry">
+              <summary>Added Torbia – San Isidro Basin</summary>
+              <div class="change-documentation">
+                <p>The first campaign map places the player on the northwest terrace and the enemy southeast of the river. Two bridges cross the river directly. Two more connect the banks through Isla Verde.</p>
+                <p>The north and south airports buy local shipments. Trucks can also cross to <a href="torbia.html">Isla Verde Airport</a> to sell cargo at full value. Players can take a direct bridge between the banks or route a convoy through the island for a sale.</p>
+              </div>
+            </details>
+
+            <details class="change-entry">
+              <summary>Added Atropia – Qaya Pass</summary>
+              <div class="change-documentation">
+                <p>The second campaign map places the player on the southwest terrace and the enemy in the northeast. Four bridges carry ground traffic across the dry riverbed at <a href="atropia.html">Qaya Pass</a>.</p>
+                <p>The west and east strips handle local exports. Qaya Airport pays full value. The enemy uses construction sites and patrol routes laid out for this map. The camera adjusts its height over the ridges.</p>
+              </div>
+            </details>
+
+            <details class="change-entry">
+              <summary>Added Victory and Defeat Conditions</summary>
+              <div class="change-documentation">
+                <p>The player wins by destroying every completed enemy building and loses when the enemy destroys the last player building. A single warehouse can keep a faction in the match after its Headquarters falls.</p>
+                <p>Neutral airports and unfinished construction sites do not count. If both sides lose their last building in the same check, the match ends in a draw. The results screen shows elapsed time and difficulty.</p>
+              </div>
+            </details>
+
+            <details class="change-entry">
+              <summary>Added Difficulty Settings</summary>
+              <div class="change-documentation">
+                <p>Easy reduces enemy health and damage by 10%. Normal uses the base values. Hard increases both by 10%.</p>
+                <p>The main menu and pause menu share the same three-position slider. Changing difficulty during a match preserves the percentage of health remaining on affected units and buildings.</p>
+              </div>
+            </details>
+
+            <h2>Models and Environment</h2>
+
+            <details class="change-entry">
+              <summary>Replaced Placeholder Building Models</summary>
+              <div class="change-documentation">
+                <p>Headquarters, Barracks, production buildings, the Factory, and resource warehouses now use separate models for each faction. The artwork sits under the existing building object so its production and storage components keep their references.</p>
+                <p>Upgrading an eligible building swaps its Rank 1 model for the Rank 2 version on the same foundation. The player can identify the upgraded building without selecting it.</p>
+              </div>
+            </details>
+
+            <details class="change-entry">
+              <summary>Updated Vehicle Models</summary>
+              <div class="change-documentation">
+                <p>The player and enemy fleets now use matching vehicle models with distinct faction colors. The update includes the PLS Container Truck, Wrecker, and Recon Drone.</p>
+                <p>Vehicle portraits use closer views of the models. The closer crop makes faction markings easier to see in the selection panel.</p>
+              </div>
+            </details>
+
+            <details class="change-entry">
+              <summary>Updated Resource Node Models</summary>
+              <div class="change-documentation">
+                <p>Wood, metal, food, water, fuel, and electronics now have distinct collection sites. The old placeholder blocks were removed so they no longer show through the new models.</p>
+                <p>Each site has a pickup point at its entrance. Trucks approach the marked side of the site instead of driving toward the center of the model.</p>
+              </div>
+            </details>
+
+            <details class="change-entry">
+              <summary>Added Construction Site Models</summary>
+              <div class="change-documentation">
+                <p>Small, medium, and large construction sites mark the footprint of a building while a Humvee works on it. The finished building replaces the site when construction ends.</p>
+                <p>Buildings undergoing a rank upgrade keep their existing model during the work. Temporary construction props surround the building until the new rank is ready.</p>
+              </div>
+            </details>
+
+            <details class="change-entry">
+              <summary>Added Day and Night Cycles</summary>
+              <div class="change-documentation">
+                <p>A full day lasts ten minutes at normal game speed. Night lighting switches on at 18:00 and turns off at 06:00. The clock controls the direction and intensity of the sun, ambient light, sky, and terrain shading.</p>
+                <p>The time display and lighting use the same clock. Pausing the match stops the cycle, and advancing the clock through Dev Commands updates the scene lighting immediately.</p>
+              </div>
+            </details>
+
+            <details class="change-entry">
+              <summary>Added Emissive Materials and Vehicle Headlights</summary>
+              <div class="change-documentation">
+                <p>Windows, lamps, and vehicle lights use emission textures at night. The base textures remain visible, and the emission mask limits the glow to the lit parts of each model.</p>
+                <p>Vehicle headlights also cast light onto the road. By default, up to 30 visible vehicles can use active headlights at once. Vehicles closer to the camera take priority. The limit can be adjusted in the Unity Inspector.</p>
+              </div>
+            </details>
+
+            <details class="change-entry">
+              <summary>Updated Vehicle Cargo Visuals</summary>
+              <div class="change-documentation">
+                <p>Humvees and Heavy Dump Trucks now show cargo that matches the material on board. The number of visible pieces changes as a vehicle loads and unloads.</p>
+                <p>The Humvee has four cargo display positions and the Heavy Dump Truck has eight. The enemy Humvee’s cargo was realigned with its rear compartment.</p>
+              </div>
+            </details>
+
+            <h2>Units and Buildings</h2>
+
+            <details class="change-entry">
+              <summary>Added Recon Drones</summary>
+              <div class="change-documentation">
+                <p>A Rank 2 Headquarters unlocks Recon Drone production. The drone can fly across rivers and steep terrain without following the ground routes used by trucks.</p>
+                <p>The drone has a sight radius of 100 game units. Players can assign it a repeating patrol. Ground markers show each waypoint along the route.</p>
+              </div>
+            </details>
+
+            <details class="change-entry">
+              <summary>Added Wrecker Repair Vehicles</summary>
+              <div class="change-documentation">
+                <p>Maintenance buildings can produce an 8×8 Wrecker. When parked, it repairs one damaged friendly vehicle or building within 18 game units at a rate of 8 HP per second.</p>
+                <p>The Wrecker stops repairing when it moves. Pressing D toggles automatic repair. Repairs do not consume cash or cargo.</p>
+              </div>
+            </details>
+
+            <details class="change-entry">
+              <summary>Added PLS Container Trucks</summary>
+              <div class="change-documentation">
+                <p>A Rank 2 Heavy Truck Production Depot can produce the PLS Container Truck. It carries 100 units of mixed cargo before research, twice the base capacity of a Heavy Dump Truck.</p>
+                <p>The PLS can collect raw materials, supply a Factory, and deliver finished goods to an airport. Both Logistics research ranks raise its capacity to 150 units.</p>
+              </div>
+            </details>
+
+            <details class="change-entry">
+              <summary>Added Factory Production</summary>
+              <div class="change-documentation">
+                <p>Humvees can construct a Factory to process raw materials. Loaded vehicles deliver inputs to the Factory, and empty vehicles collect finished crates for export.</p>
+                <p>The command panel lets the player select a recipe, enable automatic production, or pause and resume work. The Factory can store 100 units of each input and 30 finished crates in total.</p>
+              </div>
+            </details>
+
+            <details class="change-entry">
+              <summary>Added Export Airports</summary>
+              <div class="change-documentation">
+                <p>Each campaign map has two local airstrips and one contested airport. All three are neutral, and either faction can use them.</p>
+                <p>Right-clicking an airport directs the selected cargo vehicle to the unloading point. The sale credits the faction that owns the vehicle and removes the sold goods from its cargo.</p>
+              </div>
+            </details>
+
+            <details class="change-entry">
+              <summary>Added Building Construction Timers</summary>
+              <div class="change-documentation">
+                <p>Construction starts when the assigned Humvee reaches the work area. If the builder leaves, the timer pauses. If the Humvee cannot reach the site, a message appears in the game.</p>
+                <p>A warehouse takes 8 seconds to build, a Factory takes 15 seconds, and a Headquarters takes 25 seconds. Players can queue several sites with Shift and left-click.</p>
+              </div>
+            </details>
+
+            <details class="change-entry">
+              <summary>Added Building Ranks and Production Requirements</summary>
+              <div class="change-documentation">
+                <p>Pressing F on an eligible building starts its Rank 2 upgrade. The Headquarters must reach Rank 2 before the player can upgrade other buildings.</p>
+                <p>Upgrading a warehouse doubles its capacity and preserves its stock. A Rank 2 Barracks provides 20 manpower slots. The Heavy Truck Production Depot and tracked vehicle plant unlock the PLS Container Truck and Tracked Artillery at Rank 2.</p>
+              </div>
+            </details>
+
+            <details class="change-entry">
+              <summary>Added Faction-Wide Vehicle Research</summary>
+              <div class="change-documentation">
+                <p>Upgrades.exe on the tablet offers Armor, Mobility, Firepower, and Logistics. Each category has two ranks. Armor, Mobility, and Firepower increase their respective stats by 10% per rank. Logistics adds 25% cargo capacity per rank.</p>
+                <p>Each faction researches one upgrade at a time. Losing the last Rank 2 Headquarters pauses work until a replacement reaches Rank 2. Completed upgrades apply to current and future vehicles.</p>
+              </div>
+            </details>
+
+            <h2>Economy and Logistics</h2>
+
+            <details class="change-entry">
+              <summary>Updated Starting Resources and Base Configuration</summary>
+              <div class="change-documentation">
+                <p>Both factions start with a Headquarters, one Humvee, a Wood Warehouse, and a Metal Warehouse. Each side receives $5,000, 300 wood, and 300 metal.</p>
+                <p>The starting Humvee uses two of the first 12 manpower slots. The initial Headquarters can produce another Humvee without electronics, so the first collection routes can start before an Electronics Warehouse is built.</p>
+              </div>
+            </details>
+
+            <details class="change-entry">
+              <summary>Added Resource Regeneration</summary>
+              <div class="change-documentation">
+                <p>Each campaign map has 18 active resource sites. Each side has six nearby sites, one for each raw material, with another six distributed across the map.</p>
+                <p>Each site holds 1,000 units. At normal speed, a partially depleted site recovers 40 units per minute of play until it reaches capacity.</p>
+              </div>
+            </details>
+
+            <details class="change-entry">
+              <summary>Added Automatic Resource Collection Routes</summary>
+              <div class="change-documentation">
+                <p>Right-clicking a resource site with a compatible vehicle starts a repeating collection route. The truck looks for the shortest reachable route to a matching warehouse with available space and a return path to the site.</p>
+                <p>If storage fills, the truck checks for another suitable dock. Players can still set individual stops with Shift and right-click or create a custom route with R.</p>
+              </div>
+            </details>
+
+            <details class="change-entry">
+              <summary>Updated Warehouse Loading and Unloading</summary>
+              <div class="change-documentation">
+                <p>An empty truck loads from a warehouse. A truck carrying material for that warehouse unloads it at the same dock.</p>
+                <p>A mixed load can serve several warehouses in one trip. At a Wood Warehouse, for example, a truck drops off wood and keeps its metal for the next stop.</p>
+              </div>
+            </details>
+
+            <details class="change-entry">
+              <summary>Added Resource Refining and Finished Goods</summary>
+              <div class="change-documentation">
+                <p>The Factory produces lumber, processed steel, purified water, packaged food, manufactured components, construction materials, and refined fuel. Single-material recipes take five seconds. Recipes that combine two materials take eight.</p>
+                <p>Ten units of metal sell for $80 at the contested airport. Processing the same load into one crate of steel raises the sale price to $130.</p>
+              </div>
+            </details>
+
+            <details class="change-entry">
+              <summary>Added Local and Contested Export Markets</summary>
+              <div class="change-documentation">
+                <p>Local airstrips buy goods at half value. The contested airport pays full value for the same cargo. A crate of steel sells for $65 locally or $130 at the contested airport.</p>
+                <p>The Resources application lists both prices alongside available stock. Players can compare the extra income with the time a truck spends away from its collection route.</p>
+              </div>
+            </details>
+
+            <h2>Enemy AI and Combat</h2>
+
+            <details class="change-entry">
+              <summary>Added Autonomous Enemy Base Construction</summary>
+              <div class="change-documentation">
+                <p>The enemy now sends builders to expand its starting base. Each map has designated construction plots that leave access to the Headquarters, warehouse docks, and vehicle routes.</p>
+                <p>The enemy pays for construction from its own stock. For example, building a Maintenance facility lets it produce Heavy Dump Trucks and Wreckers.</p>
+              </div>
+            </details>
+
+            <details class="change-entry">
+              <summary>Expanded Enemy Resource Collection and Production</summary>
+              <div class="change-documentation">
+                <p>Enemy collectors gather materials for construction and vehicle production. Trucks can also supply a Factory and deliver goods to an airport when the enemy needs cash.</p>
+                <p>The enemy uses its own production queues, manpower limits, and research budget. It can replace lost collectors and continue expanding while another group patrols the base.</p>
+              </div>
+            </details>
+
+            <details class="change-entry">
+              <summary>Added Adaptive Enemy Attack Waves</summary>
+              <div class="change-documentation">
+                <p>When the most recent attack group is wiped out, the enemy raises the minimum size of its next group by one vehicle, up to six.</p>
+                <p>If too few vehicles are ready at the scheduled departure time, the enemy can skip that departure. The next group waits for another opportunity while production continues.</p>
+              </div>
+            </details>
+
+            <details class="change-entry">
+              <summary>Added Fog of War and Unit Vision</summary>
+              <div class="change-documentation">
+                <p>Unexplored terrain starts covered. Friendly units and buildings reveal their surroundings, and previously explored ground stays dim after the last friendly unit leaves.</p>
+                <p>Enemy contacts disappear when they leave the faction’s current view. The minimap and the Enemy application use the same visibility checks, so neither shows a hidden unit’s current position.</p>
+              </div>
+            </details>
+
+            <details class="change-entry">
+              <summary>Updated Visibility-Based Targeting</summary>
+              <div class="change-documentation">
+                <p>A vehicle can only engage a unit that is in range and visible to its faction. A Recon Drone can spot a target for a vehicle that cannot see it on its own.</p>
+                <p>A location the player explored earlier does not keep an enemy visible. Moving the last scout away can cause friendly vehicles to lose the contact.</p>
+              </div>
+            </details>
+
+            <details class="change-entry">
+              <summary>Added Coordinated Group Movement</summary>
+              <div class="change-documentation">
+                <p>Vehicles given a shared move order adjust their travel speeds to keep the group together. Faster vehicles slow down when slower members fall behind or have a longer route.</p>
+                <p>The group allows time for members to finish queued moves. A vehicle that cannot reach the route does not hold up the rest of the group indefinitely.</p>
+              </div>
+            </details>
+
+            <h2>Controls and Interface</h2>
+
+            <details class="change-entry">
+              <summary>Added Minimap Navigation and Movement Orders</summary>
+              <div class="change-documentation">
+                <p>Left-clicking or dragging on the minimap moves the camera. Right-clicking sends selected units to the corresponding point on the map. Holding Shift adds a waypoint.</p>
+                <p>The minimap uses each level’s terrain and boundaries. It shows friendly positions, visible enemy contacts, resource sites, and airports inside a tablet frame. Clicking the frame leaves movement orders unchanged.</p>
+              </div>
+            </details>
+
+            <details class="change-entry">
+              <summary>Added Control Groups</summary>
+              <div class="change-documentation">
+                <p>Press Ctrl + 0–9 to save a selection. Press the number once to recall the group or twice to center the camera on it.</p>
+                <p>Hold Ctrl + Shift and press a number to add vehicles to a saved group. Hold Shift and press a number to add that group to the current selection. The buttons above the minimap show each group’s size.</p>
+              </div>
+            </details>
+
+            <details class="change-entry">
+              <summary>Expanded Tablet Applications</summary>
+              <div class="change-documentation">
+                <p>Buildings and Units now list active structures and vehicles. Players can filter the list for damaged or idle vehicles and use Find to locate an entry on the map.</p>
+                <p>Logistics shows truck orders, factory batches, and airports. Resources lists stock and export prices. Enemy shows current contacts, Help explains common tasks, and Upgrades manages research.</p>
+              </div>
+            </details>
+
+            <details class="change-entry">
+              <summary>Updated Command Panel Icons and Tooltips</summary>
+              <div class="change-documentation">
+                <p>Build, Move, Route, and the other command slots now have distinct icons. The selection panel uses closer portraits for units and buildings.</p>
+                <p>The fire control tooltip shows the current setting. Players can check whether a vehicle is on Hold Fire or Fire at Will before pressing S to switch modes.</p>
+              </div>
+            </details>
+
+            <details class="change-entry">
+              <summary>Updated Selection Indicators and Health Bars</summary>
+              <div class="change-documentation">
+                <p>Selection outlines now fit the visible footprint of each vehicle and building. The larger outlines make it easier to see which warehouse or production building is selected.</p>
+                <p>Health bars were repositioned to match the new models. The Recon Drone’s bar follows its flight height, and warehouse bars read the health of the building they belong to.</p>
+              </div>
+            </details>
+
+            <details class="change-entry">
+              <summary>Added Movement and Rally Flags</summary>
+              <div class="change-documentation">
+                <p>A temporary flag marks the destination of a move order. It disappears after about 1.4 seconds, leaving permanent route markers visible.</p>
+                <p>Production buildings use a separate rally flag. Selecting a producer and pressing R lets the player set the destination for newly produced vehicles.</p>
+              </div>
+            </details>
+
+            <details class="change-entry">
+              <summary>Added the Controls Guide</summary>
+              <div class="change-documentation">
+                <p>The main menu and the in-game pause menu open the same tablet guide. Six tabs cover Basics, Groups, Routes, Build, Production, and Roads.</p>
+                <p>The guide lists the keys available in each command menu. For example, Q opens Build on a Humvee, while R opens the warehouse choices inside that menu.</p>
+              </div>
+            </details>
+
+            <details class="change-entry">
+              <summary>Updated Pause and Settings Menus</summary>
+              <div class="change-documentation">
+                <p>The pause menu provides Resume, Controls, Settings, Dev Commands, difficulty selection, and Exit to Menu. Exit to Menu returns to the animated title scene.</p>
+                <p>The sound page labels Background Music and Vehicle Sounds separately. Each slider shows its own percentage, and the player’s settings carry between the title scene and campaign maps.</p>
+              </div>
+            </details>
+
+            <details class="change-entry">
+              <summary>Expanded Developer Commands</summary>
+              <div class="change-documentation">
+                <p>Dev Commands groups Give Resources, +6 Hours, and OP Drone in one panel. Advancing the clock makes it possible to inspect day and night lighting without waiting for the full cycle.</p>
+                <p>OP Drone moved out of Upgrades.exe. For the rest of the match, current and newly produced player drones receive 100 times their normal health, twice their movement speed, and the ability to fire tank rounds and HIMARS rockets. The command is free and leaves normal research in progress.</p>
+              </div>
+            </details>
+
+            <details class="change-entry">
+              <summary>Updated Main Menu Audio</summary>
+              <div class="change-documentation">
+                <p>Background music fades in as the convoy starts moving. Truck, tank, and drone sounds follow the vehicles as they pass across the screen.</p>
+                <p>The main menu plays music at one quarter of the selected volume. The saved slider value stays the same when a campaign level loads.</p>
+              </div>
+            </details>
+
+            <h2>Balancing and Corrections</h2>
+
+            <details class="change-entry">
+              <summary>Rebalanced Building Health</summary>
+              <div class="change-documentation">
+                <p>All buildings previously had 100 HP. Headquarters now have 900 HP. Heavy Truck Production Depots and Tracked Vehicle Production buildings have 600 HP each.</p>
+                <p>Factories and Maintenance buildings have 500 HP, Barracks have 400 HP, and warehouses have 300 HP. Both factions use these base values before difficulty adjustments.</p>
+              </div>
+            </details>
+
+            <details class="change-entry">
+              <summary>Rebalanced Vehicle Production Costs and Times</summary>
+              <div class="change-documentation">
+                <p>Humvees take two seconds to produce. Heavy Dump Trucks, Fuel Trucks, and Recon Drones take four seconds. Wreckers and PLS Container Trucks take six seconds. Battle Tanks and HIMARS take eight seconds, and Tracked Artillery takes ten.</p>
+                <p>Tracked Artillery now costs $900, 220 metal, and 100 electronics. Removing a duplicate cash charge brought the Fuel Truck cost to $200 and 40 metal.</p>
+              </div>
+            </details>
+
+            <details class="change-entry">
+              <summary>Updated Resource Storage and Export Values</summary>
+              <div class="change-documentation">
+                <p>The player’s Fuel Warehouse now holds 1,000 units at Rank 1, matching the other resource warehouses. The Water Warehouse now costs $150, 75 wood, and 25 metal. The Food Warehouse displays the correct resource name.</p>
+                <p>Purified water now sells for $36 at the contested airport and $18 locally. The previous $35 price rounded down to $17 at local airstrips.</p>
+              </div>
+            </details>
+
+            <details class="change-entry">
+              <summary>Fixed Resource Routing and Transfer Issues</summary>
+              <div class="change-documentation">
+                <p>A truck could arrive beside a warehouse or airport without completing the transfer if the player clicked the building instead of the dock. Both clicks now use the same transfer point.</p>
+                <p>Automatic wood routes now check both the pickup point and the return path to the Wood Warehouse. If a truck’s assigned position falls outside the drivable area, it tries the dock itself.</p>
+              </div>
+            </details>
+
+            <details class="change-entry">
+              <summary>Fixed Menu Navigation and Pause Behavior</summary>
+              <div class="change-documentation">
+                <p>Opening the pause menu stops the match clock and gameplay commands. Controls, Settings, and Dev Commands hide the underlying pause buttons while a submenu is open.</p>
+                <p>Escape closes the field tablet without clearing the selected units. Closing the Controls guide returns to the menu that opened it. Each submenu has one Back button.</p>
+              </div>
+            </details>
+
+            <h2>Website and Documentation</h2>
+
             <details class="change-entry">
               <summary>Added Interactive Model Previews</summary>
               <div class="change-documentation">
                 <p>The <a href="models.html">Model Library</a> brings together buildings, vehicles, resource sites, props, and animated parts. The viewers support rotation, zoom, and day and night lighting.</p>
                 <p>Buildings appear side by side at both levels. Vehicles can switch between factions and between RTS and close-up detail.</p>
                 <p>All five viewers share the site’s navigation, colors, and typography. The Expand button gives the model more room without leaving the page.</p>
+              </div>
+            </details>
+
+            <details class="change-entry">
+              <summary>Expanded the Model Library</summary>
+              <div class="change-documentation">
+                <p>Added searchable model lists to the five collections. Each entry opens the corresponding 3D preview. The <a href="models.html#maps">map collections</a> group scenery by location and link to the Torbia and Atropia maps.</p>
               </div>
             </details>
 
@@ -133,16 +575,18 @@
             </details>
 
             <details class="change-entry">
-              <summary>Added the Torbia Map Page</summary>
+              <summary>Added Interactive Torbia and Atropia Map Pages</summary>
               <div class="change-documentation">
-                <p>Added <a href="torbia.html">Torbia</a> to the site navigation and reserved a page for the map.</p>
+                <p>The <a href="torbia.html">Torbia</a> and <a href="atropia.html">Atropia</a> pages pair a 3D map with a site plan. Selecting a district moves the camera to that part of the map.</p>
+                <p>Both pages show the terrain, crossings, and freight routes. An optional example layout shows where bases, airfields, and collection sites could fit.</p>
               </div>
             </details>
 
             <details class="change-entry">
-              <summary>Expanded the Model Library</summary>
+              <summary>Added the RTS Reference Guide</summary>
               <div class="change-documentation">
-                <p>Added searchable model lists to the five collections. Each entry opens the corresponding 3D preview. The <a href="models.html#maps">map collections</a> group scenery by location and link to the Torbia and Atropia maps.</p>
+                <p>The <a href="reference.html">RTS Reference</a> compares 513 unit entries and 379 building entries across ten strategy games. Filters narrow the results by game, faction, and role.</p>
+                <p>A unit or building can have several roles. Filtering by a secondary role also finds entries that gain that ability through an upgrade.</p>
               </div>
             </details>
 
@@ -152,6 +596,7 @@
                 <p>The <a href="branding.html">Branding page</a> shows the Sustainment Protocol logo variants, colors, typography and campaign artwork. A gameplay screenshot shows vehicle research on the in-game tablet.</p>
               </div>
             </details>
+
           </div>
         </details>
 
