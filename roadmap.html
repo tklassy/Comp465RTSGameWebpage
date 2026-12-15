@@ -23,11 +23,6 @@
       .roadmap-entry.priority-entry { --panel: #ead2bb; }
       .roadmap-entry.completed-entry { --panel: #c6d8bd; }
 
-      .roadmap-entry .date-description {
-        color: #45433f;
-        font-size: 0.62em;
-        line-height: 1.5;
-      }
       .roadmap-entry summary:focus-visible {
         outline: 3px solid #365973;
         outline-offset: -6px;
@@ -50,7 +45,6 @@
       @media (max-width: 700px) {
         .roadmap-entry summary { padding: 20px 48px 20px 19px; font-size: 1.4rem; }
         .roadmap-entry summary::after { right: 17px; }
-        .roadmap-entry .date-description { font-size: 0.94rem; }
         .roadmap-content { padding: 0 14px 18px; }
         .roadmap-item { padding: 16px; }
       }
@@ -68,8 +62,7 @@
 
           <p>
             Sustainment Protocol 1.0 includes two campaign maps, nine vehicles
-            and twelve buildable structures. The remaining release checks cover
-            both maps and the standalone game.
+            and twelve buildable structures.
           </p>
 
           <p class="as-of-date">
@@ -94,39 +87,11 @@
       <main class="page-content">
         <!-- To Do -->
         <details class="roadmap-entry priority-entry" id="todo">
-          <summary>
-            To Do
-            <span class="date-description">Standalone build checks and planned features.</span>
-          </summary>
+          <summary>To Do</summary>
           <div class="roadmap-content">
-            <div class="roadmap-item priority">
-              <h3>Match Results and Level Changes</h3>
-              <p>Finish Torbia and Atropia in the desktop build. Check victory, defeat and a draw. Check Restart and Main Menu for each result. Confirm that a Torbia victory also offers Next: Atropia.</p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Campaign Timing</h3>
-              <p>Play both maps on Normal. Record the first enemy arrival, first Rank 2 vehicle order and match length. Compare each match with the 15–20 minute goal.</p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Routes and Exports</h3>
-              <p>Test the bridges and warehouse docks on each map. Fill a Wood Warehouse during an automatic route and compare the same shipment at local and contested airports.</p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Display and Controls</h3>
-              <p>Check the tablet, minimap, command panel and menus at different resolutions. Verify that Escape closes the active layer and that saved audio levels carry into both maps.</p>
-            </div>
-
             <div class="roadmap-item priority">
               <h3>Save and Continue</h3>
               <p>Save an in-progress match and resume it after closing the game.</p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Custom Maps</h3>
-              <p>Support additional campaign locations and importing custom terrain or heightmaps.</p>
             </div>
 
             <div class="roadmap-item priority">
@@ -142,11 +107,6 @@
             <div class="roadmap-item priority">
               <h3>Optional Map Overlays</h3>
               <p>Let players switch on route, supply, production and range overlays from the tablet. A supply layer would require the related consumption systems.</p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Selection and Queue Controls</h3>
-              <p>Allow resource tooltip entries to focus a vehicle or warehouse. Add icons for queued units and a cursor that reflects the active command.</p>
             </div>
 
             <div class="roadmap-item priority">
@@ -167,11 +127,6 @@
             <div class="roadmap-item priority">
               <h3>Site Deliveries and Labor</h3>
               <p>Require deliveries to construction sites, limit each drop to the outstanding requirement and let additional builders contribute to the same job.</p>
-            </div>
-
-            <div class="roadmap-item priority">
-              <h3>Imports and Scheduled Shipments</h3>
-              <p>Add incoming orders and dedicated trade warehouses. Explore a seven-day shipping cycle alongside the existing airport sales.</p>
             </div>
 
             <div class="roadmap-item priority">
@@ -205,11 +160,6 @@
             </div>
 
             <div class="roadmap-item priority">
-              <h3>Formation Spacing and Progression</h3>
-              <p>Add tight, normal and spread spacing for groups. Evaluate a third upgrade rank and vehicle experience.</p>
-            </div>
-
-            <div class="roadmap-item priority">
               <h3>Aircraft and Drone Variants</h3>
               <p>Consider dedicated recon, transport and combat aircraft. The standard scout is the only aircraft in normal campaign production.</p>
             </div>
@@ -228,15 +178,17 @@
               <h3>Additional Combat Vehicles</h3>
               <p>Consider a heavier tracked rocket vehicle and dedicated air defense alongside the existing fleet.</p>
             </div>
+
+            <div class="roadmap-item priority">
+              <h3>EM-Based Weaponry</h3>
+              <p>Explore electromagnetic (EM) effects that temporarily interrupt vehicle abilities. Show the remaining effect time in the unit panel.</p>
+            </div>
           </div>
         </details>
 
         <!-- Completed -->
         <details class="roadmap-entry completed-entry" id="completed">
-          <summary>
-            Completed
-            <span class="date-description">Features and milestones from version 1.0 and earlier builds.</span>
-          </summary>
+          <summary>Completed</summary>
           <div class="roadmap-content">
             <div class="roadmap-item completed">
               <h3>Startup Menu and Level Selection</h3>
