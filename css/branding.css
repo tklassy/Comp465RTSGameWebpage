@@ -144,7 +144,12 @@
   font-size: 1rem;
   font-weight: 400;
 }
-.brand section { margin: 34px 0 0; }
+.brand-card {
+  background: var(--blue);
+  border-radius: 15px;
+  padding: 22px;
+  margin: 20px 0 0;
+}
 .row-heading {
   display: flex;
   align-items: center;
@@ -154,7 +159,7 @@
   margin-bottom: 14px;
 }
 .art-picker { display: flex; flex-wrap: wrap; gap: 8px; }
-.art-picker button { min-height: 39px; padding: 7px 15px; font-weight: 600; border: 1px solid #8a8275; border-radius: 8px; }
+.art-picker button { background: var(--paper); min-height: 39px; padding: 7px 15px; font-weight: 600; border: 1px solid #8a8275; border-radius: 8px; }
 .art-picker button:is(:hover,[aria-pressed="true"]) { background: #bfcaaf; border-color: #758366; }
 .art-grid { display: grid; gap: 20px; grid-template-columns: repeat(2,minmax(0,1fr)); }
 .art-grid:not([hidden]) + .art-grid { margin-top: 16px; }
@@ -163,13 +168,13 @@
 .art-body p { margin-top: 6px; }
 .art-body a { color: #344e3a; font-weight: 600; margin-top: auto; padding-top: 12px; align-self: flex-start; text-underline-offset: 3px; }
 .art-body a span { margin-left: 6px; }
-.art-grid:not(.campaign) .zoom-art img { aspect-ratio: 16/9; object-fit: contain; background: var(--carbon); }
-.campaign { grid-template-columns: repeat(3,minmax(0,1fr)); }
-.campaign .zoom-art { background: var(--carbon); padding: 10px; }
-.campaign .zoom-art img { aspect-ratio: 1.3; object-fit: contain; }
-.campaign .art-body { padding: 12px 15px 15px; }
-.campaign .art-body span { font-size: .88rem; margin-top: 4px; color: #505b64; }
-.campaign h3 { font-size: 1.1rem; }
+.art-grid:not(.covers) .zoom-art img { aspect-ratio: 16/9; object-fit: contain; background: var(--carbon); }
+.covers { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.covers .zoom-art { background: var(--carbon); padding: 10px; }
+.covers .zoom-art img { aspect-ratio: 1.3; object-fit: contain; }
+.covers .art-body { padding: 12px 15px 15px; }
+.covers .art-body span { font-size: .88rem; margin-top: 4px; color: #505b64; }
+.covers h3 { font-size: 1.1rem; }
 
 #copy-status { font-size: .94rem; color: #5b584f; }
 .colors { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 10px; }
@@ -192,7 +197,7 @@
 #manual-copy { margin-top: 10px; padding: 6px; font: 500 .95rem "IBM Plex Mono",monospace; }
 
 .specimens { margin-top: 14px !important; background: var(--carbon); color: var(--field); display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
-.specimens > div { display: flex; flex-direction: column; gap: 20px; padding: 22px 24px; }
+.specimens > div { display: flex; flex-direction: column; gap: 20px; padding: 22px 20px; }
 .specimens > div+div { border-left: 1px solid #a9b78c40; }
 .specimens dt { color: var(--sage); font: 500 .78rem/1.5 "IBM Plex Mono",monospace; text-transform: uppercase; letter-spacing: .035em; }
 .specimens dt span { display: block; color: var(--field); font-size: .72rem; }
@@ -204,7 +209,7 @@
 .ui-type { font: 500 clamp(.98rem,1.65vw,1.32rem)/1.3 "IBM Plex Mono", monospace; text-transform: uppercase; }
 .ui-type i { color: var(--amber); font-style: normal; }
 .brand .guide { margin: 15px 0 0; }
-.type + .guide { margin-top: 30px; }
+.type + .guide { margin-top: 20px; }
 .guide summary { line-height: 1.25; }
 .guide .date-description { color: #4b5861; font-size: .94rem; line-height: 1.4; }
 .usage-grid, .copy-card { border-radius: 12px; padding: 22px; background: var(--paper); }
@@ -245,7 +250,7 @@ html.viewing-art { overflow: hidden; }
 .enlarged[data-art="logo"] img { height: min(70dvh,62vw); padding: min(6vw,7dvh); }
 .enlarged[data-art="logo"] { min-height: 145px; display: grid; place-items: center; }
 #art-position { font: 500 .92rem "IBM Plex Mono", monospace; color: var(--sage); }
-@media (max-width: 975px) {
+@media (max-width: 1020px) {
   .identity-grid { grid-template-columns: 1.15fr 1fr; }
   .icon-view { gap: 18px; }
   .colors { grid-template-columns: repeat(3,minmax(0,1fr)); }
@@ -263,7 +268,7 @@ html.viewing-art { overflow: hidden; }
   .choices select { padding-inline: 6px; }
   .signature figcaption { padding: 17px 21px; }
   .signature strong { font-size: 1.6rem; }
-  .campaign { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .covers { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .specimens { grid-template-columns: 1fr; }
   .specimens > div { gap: 9px; padding: 18px 20px; }
   .specimens dd { gap: 8px; }
@@ -279,7 +284,7 @@ html.viewing-art { overflow: hidden; }
   .identity-grid, .art-grid { grid-template-columns: 1fr; gap: 16px; }
   .logo-view, .icon-view { height: 202px; }
   .identity-info { padding: 16px 18px; }
-  .brand section { margin-top: 26px; }
+  .brand-card { padding: 15px; margin-top: 16px; }
   .row-heading { flex-direction: column; align-items: flex-start; gap: 8px; }
   .brand h2 { font-size: 1.42rem; }
   .art-picker { width: 100%; gap: 6px; }
@@ -304,7 +309,10 @@ html.viewing-art { overflow: hidden; }
   .icon-view { gap: 10px; }
   .icon-size { font-size: .7rem; }
   .hue { font-size:.91rem; }
-  .hex { margin-inline: 9px; }
+  .brand-card { padding: 12px; }
+  .art-picker button { padding-inline: 3px; }
+  .hex { margin-inline: 8px; font-size: .78rem; }
+  .hue { margin-inline: 8px; }
   .brand .enlarge-icon { width:25px; height:25px; }
 }
 @media (max-height: 540px) {

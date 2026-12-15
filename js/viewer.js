@@ -31,6 +31,39 @@ function revealSelection(item) {
 
 const viewer = document.querySelector(".viewer");
 const expand = document.getElementById("expand");
+// Narrow screens can open the same categorized list as the desktop sidebar.
+const browseModels = document.getElementById("browse-models");
+const modelPanel = document.getElementById("model-panel");
+const modelPreview = viewer.querySelector(".preview");
+const compactViewer = matchMedia("(max-width: 965px)");
+
+function setBrowsing(open) {
+  viewer.classList.toggle("browsing", open);
+  modelPreview.inert = open;
+  browseModels.setAttribute("aria-expanded", String(open));
+  browseModels.querySelector("span").textContent = open ? "Close" : "Browse";
+  if (open) {
+    const selected = modelPanel.querySelector('[aria-current="true"]');
+    if (selected) {
+      revealSelection(selected);
+      selected.focus({ preventScroll: true });
+    }
+    if (typeof thumbnails === "function") thumbnails().catch(error);
+  } else if (compactViewer.matches) {
+    browseModels.focus({ preventScroll: true });
+  }
+}
+
+browseModels.addEventListener("click", () => setBrowsing(!viewer.classList.contains("browsing")));
+modelPanel.addEventListener("click", event => {
+  if (compactViewer.matches && event.target.closest("button")) setBrowsing(false);
+});
+compactViewer.addEventListener("change", () => {
+  if (viewer.classList.contains("browsing")) setBrowsing(false);
+  const selected = modelPanel.querySelector('[aria-current="true"]');
+  if (selected && !compactViewer.matches) revealSelection(selected);
+});
+
 function setExpanded(expanded) {
   viewer.classList.toggle("expanded", expanded);
   document.documentElement.classList.toggle("viewer-open", expanded);
@@ -43,7 +76,9 @@ function setExpanded(expanded) {
 }
 expand.addEventListener("click", () => setExpanded(!viewer.classList.contains("expanded")));
 document.addEventListener("keydown", event => {
-  if (event.key === "Escape" && viewer.classList.contains("expanded")) setExpanded(false);
+  if (event.key !== "Escape") return;
+  if (viewer.classList.contains("browsing")) setBrowsing(false);
+  else if (viewer.classList.contains("expanded")) setExpanded(false);
 });
 
 // Comparison links can select a different model without a page reload.

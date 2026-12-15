@@ -15,7 +15,7 @@
     />
 
     <link rel="stylesheet" href="css/styles.css" />
-    <link rel="stylesheet" href="css/branding.css" />
+    <link rel="stylesheet" href="css/branding.css?v=cards2" />
     <script src="js/branding.js" defer></script>
   </head>
 
@@ -99,13 +99,13 @@
           </article>
         </div>
 
-        <section class="art" aria-labelledby="art-title">
+        <section class="art brand-card" aria-labelledby="art-title">
           <div class="row-heading">
             <h2 id="art-title">Game artwork</h2>
             <div class="art-picker" role="group" aria-label="Artwork collection" hidden>
               <button type="button" aria-pressed="true" aria-controls="menus">Menus</button>
               <button type="button" aria-pressed="false" aria-controls="maps">Maps</button>
-              <button type="button" aria-pressed="false" aria-controls="campaign">Campaign</button>
+              <button type="button" aria-pressed="false" aria-controls="covers">Covers</button>
             </div>
           </div>
           <div class="art-grid" id="menus" role="group" aria-label="Menu designs">
@@ -140,7 +140,7 @@
               <div class="art-body"><h3>Atropia · Qaya Pass</h3><p>A dry riverbed cuts through the plateau. Four bridges carry traffic between the two banks.</p><a href="atropia.html">Explore Atropia in 3D <span aria-hidden="true">→</span></a></div>
             </article>
           </div>
-          <div class="art-grid campaign" id="campaign" role="group" aria-label="Campaign artwork">
+          <div class="art-grid covers" id="covers" role="group" aria-label="Cover artwork">
             <article class="art-card">
               <button class="zoom-art" type="button" data-art="title" data-title="Title screen" aria-label="Enlarge Title screen">
             <img src="images/branding/title.webp" width="1680" height="945" alt="The stacked name and crate on the left, opposite a supply convoy" loading="lazy">
@@ -186,7 +186,7 @@
           </div>
         </section>
 
-        <section class="palette" aria-labelledby="color-title">
+        <section class="palette brand-card" aria-labelledby="color-title">
           <div class="row-heading">
             <h2 id="color-title">Color palette</h2>
             <span id="copy-status" role="status">Select a color to copy its hex code.</span>
@@ -220,7 +220,7 @@
           <input id="manual-copy" aria-label="Selected hex code" readonly hidden>
         </section>
 
-        <section class="type" aria-labelledby="type-title">
+        <section class="type brand-card" aria-labelledby="type-title">
           <h2 id="type-title">Typography</h2>
           <dl class="specimens">
             <div>

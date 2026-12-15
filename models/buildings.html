@@ -15,7 +15,7 @@
     />
 
     <link rel="stylesheet" href="../css/styles.css" />
-    <link rel="stylesheet" href="../css/viewer.css?v=e77ca35" />
+    <link rel="stylesheet" href="../css/viewer.css?v=collections2" />
     <link rel="stylesheet" href="../css/factions.css" />
   </head>
 
@@ -46,7 +46,18 @@
 
       <main class="page-content">
         <div class="viewer" role="region" aria-label="Interactive 3D viewer">
-          <aside aria-label="Buildings">
+          <div class="viewer-links" role="navigation" aria-label="3D model viewers">
+            <span aria-current="page">Buildings</span>
+            <a href="units.html#PLSContainerTruck">Vehicles</a>
+            <a href="resources.html#Water"><span class="long-label">Resource Sites</span><span class="short-label">Resources</span></a>
+            <a href="props.html#SiteLarge">Props<span class="long-label"> &amp; Scenery</span></a>
+            <a href="attachments.html#PetalTerminal">Attachments</a>
+            <button id="browse-models" type="button" aria-controls="model-panel" aria-expanded="false">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 5h2m4 0h12M3 12h2m4 0h12M3 19h2m4 0h12"/></svg>
+              <span>Browse</span>
+            </button>
+          </div>
+          <aside id="model-panel" aria-label="Buildings">
             <div id="list"></div>
           </aside>
           <div class="preview">
@@ -524,7 +535,7 @@ function mark(i){activePreset=i;angles.forEach((b,j)=>b.setAttribute('aria-press
 function view(i){stopRotation();[yaw,pitch]=angleFor(i);zoom=1;mark(i);frame()}
 
 </script>
-<script src="../js/viewer.js?v=66e73ba"></script>
+<script src="../js/viewer.js?v=collections2"></script>
 <script>
 try{if(gl)setup();new ResizeObserver(resize).observe(canvas);resize();openLink()}catch(e){error(e)}
 </script></body></html>
