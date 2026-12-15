@@ -15,6 +15,7 @@
     />
 
     <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/torbia.css" />
   </head>
 
   <body>
@@ -22,6 +23,7 @@
       <header>
         <div class="content-wrap">
           <h1>Torbia</h1>
+          <p>Explore the San Isidro Basin, where four bridges connect two towns and an island airfield.</p>
           <p class="as-of-date">
             <strong>As of:</strong> December 14, 2026
           </p>
@@ -38,7 +40,121 @@
         <a href="changelog.html">Changelog</a>
       </nav>
 
-      <main></main>
+      <main class="basin">
+        <section id="map" aria-labelledby="basin-title">
+          <div class="map-bar">
+            <div class="map-title">
+              <h2 id="basin-title">San Isidro Basin</h2>
+              <span>820 × 920 m</span>
+            </div>
+            <label class="location">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 12-7 12S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              <select id="place" aria-label="Jump to a location"></select>
+            </label>
+            <button id="expand" class="icon" type="button" aria-label="Expand map" title="Expand map" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg>
+            </button>
+          </div>
+          <div id="stage">
+            <img id="fallback" src="images/torbia/fallback.webp" alt="Aerial view of Torbia and the four river crossings">
+            <canvas id="terrain" tabindex="0" aria-label="Interactive 3D map of Torbia" aria-describedby="gestures"></canvas>
+            <svg id="leaders" aria-hidden="true"></svg>
+            <div id="pins" aria-label="Map locations"></div>
+            <div class="map-switch" role="group" aria-label="Map display">
+              <button type="button" id="terrainBtn" aria-pressed="true">3D view</button>
+              <button type="button" id="planBtn" aria-pressed="false">Site plan</button>
+            </div>
+            <button type="button" id="north" class="map-glass" title="Look straight down with north at the top" aria-label="North up">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><g id="dial"><path d="M24 14 31 37 24 33 17 37Z" fill="#ebe5cb"/><path d="M24 14 31 37 24 33Z" fill="#d07152"/><text x="24" y="11" text-anchor="middle">N</text></g></svg>
+            </button>
+            <div class="scale" aria-hidden="true"><span id="length">100 m</span><i id="ruler"></i></div>
+            <div class="zoom-stack">
+              <button type="button" id="zoomIn" title="Zoom in" aria-label="Zoom in">+</button>
+              <button type="button" id="zoomOut" title="Zoom out" aria-label="Zoom out">−</button>
+            </div>
+            <div id="plan" tabindex="0" aria-label="Site plan" hidden><img draggable="false" src="images/torbia/plan.webp" alt="North-up plan of the player terrace, enemy basin, towns, resource plots and airfields"></div>
+            <div id="loading" role="status">Loading Torbia…</div>
+          </div>
+          <div id="tools">
+            <div role="group" aria-label="Drag controls" class="pair">
+              <button id="orbit" type="button" aria-pressed="true">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="12" rx="10" ry="5" transform="rotate(-25 12 12)"/><path d="m8 7 4 1-2 4"/></svg>Orbit
+              </button>
+              <button id="pan" type="button" aria-pressed="false">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20M9 5l3-3 3 3M5 9l-3 3 3 3m14-6 3 3-3 3M9 19l3 3 3-3"/></svg>Pan
+              </button>
+            </div>
+            <button id="spin" type="button" aria-pressed="false">Rotate</button>
+            <button id="labels" type="button" aria-pressed="true">Labels</button>
+            <button id="layout" type="button" aria-pressed="false" title="Preview the two headquarters, three airfields and twenty collection sites">Example layout</button>
+            <button id="night" type="button" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg>Dusk
+            </button>
+            <button type="button" id="reset" title="Return to the basin overview">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 7M4 4v7h7"/></svg>Reset
+            </button>
+          </div>
+          <div class="readout">
+            <div aria-live="polite"><strong id="focusTitle">Basin overview</strong>
+              <p id="focusInfo">Select a map label or choose a location above to fly in for a closer look.</p>
+              <span id="trainStatus" hidden></span>
+            </div>
+            <button id="rail" type="button" aria-pressed="false">Run train</button>
+          </div>
+        </section>
+        <p id="gestures">Drag to orbit, right-drag to pan, and scroll to zoom. On a touch screen, use two fingers to pan or pinch. Press Home to reset the view.</p>
+        <section class="brief" aria-labelledby="assignment">
+          <div>
+            <h2 id="assignment">The supply route</h2>
+            <p>Start on the northwest terrace. Move materials from the collection sites to storage, then deliver them to the construction crews. Keep Santa Rita, San Roque, and Isla Verde Airport connected as the network grows.</p>
+            <p>Malaya and Mabini bridge the river directly. The other two crossings take traffic through Isla Verde. The four-lane roads narrow at the entrances to the collection yards.</p>
+          </div>
+          <dl>
+            <div><dt>Player build area</dt><dd>26,400 m²</dd></div>
+            <div><dt>Enemy build area</dt><dd>26,800 m²</dd></div>
+            <div><dt>Resource plots</dt><dd>20</dd></div>
+            <div><dt>Airfields</dt><dd>3</dd></div>
+            <div><dt>Construction lots</dt><dd>2</dd></div>
+          </dl>
+        </section>
+        <section class="guide" aria-labelledby="guide-title">
+          <h2 id="guide-title">Around the basin</h2>
+          <div class="places">
+          <button type="button" class="landmark" data-jump="santa">
+            <img src="images/torbia/santa.webp" alt="">
+            <span class="caption"><strong>Santa Rita</strong><span>The district hospital and police station share the north bank’s main avenue. The road east leads to Tala Ridge.</span><span class="go">View on map <span aria-hidden="true">↗</span></span></span>
+          </button>
+          <button type="button" class="landmark" data-jump="rail">
+            <img src="images/torbia/rail.webp" alt="">
+            <span class="caption"><strong>San Roque freight yard</strong><span>A locomotive and four wagons shuttle west from the platform. Trucks take over for local deliveries.</span><span class="go">View on map <span aria-hidden="true">↗</span></span></span>
+          </button>
+          <button type="button" class="landmark" data-jump="mabini">
+            <img src="images/torbia/mabini.webp" alt="">
+            <span class="caption"><strong>Port Mabini</strong><span>Cranes mark the east wharf. Like Port Malaya on the opposite bank, the port is closed to exports.</span><span class="go">View on map <span aria-hidden="true">↗</span></span></span>
+          </button>
+          <button type="button" class="landmark" data-jump="power">
+            <img src="images/torbia/power.webp" alt="">
+            <span class="caption"><strong>Tala Ridge</strong><span>The basin’s only power plant sits above Santa Rita. Two cooling towers overlook the switchyard.</span><span class="go">View on map <span aria-hidden="true">↗</span></span></span>
+          </button>
+          <button type="button" class="landmark" data-jump="island">
+            <img src="images/torbia/island.webp" alt="">
+            <span class="caption"><strong>Isla Verde Airport</strong><span>A bridge at each end connects the island to the mainland. Both sides share the central apron.</span><span class="go">View on map <span aria-hidden="true">↗</span></span></span>
+          </button>
+          <button type="button" class="landmark" data-jump="river">
+            <img src="images/torbia/river.webp" alt="">
+            <span class="caption"><strong>San Isidro River</strong><span>The planned shipping channel runs south of Isla Verde. The bridges leave just over 18 metres above the water.</span><span class="go">View on map <span aria-hidden="true">↗</span></span></span>
+          </button>
+          </div>
+        </section>
+        <section class="placements" aria-labelledby="sites-title">
+          <h2 id="sites-title">Sites and resources</h2>
+          <p>Each starting area has six nearby plots. Eight more lie farther out, including the coal cut in the north and the sulfur pit west of San Roque. Each resource plot measures 30 × 30 metres.</p>
+          <p>The <strong>Example layout</strong> adds two headquarters, three airfields, and twenty collection sites to the empty plots for scale. It illustrates one possible arrangement. The two construction lots stay open.</p>
+          <div id="siteGroups"></div>
+          <p class="reference">Torbia V4 · Coordinates are in metres from the map center. X increases eastward and Z increases northward.</p>
+        </section>
+      </main>
+
 
       <footer>
         <div class="content-wrap">
@@ -47,5 +163,7 @@
         </div>
       </footer>
     </div>
+    <script src="js/torbia-data.js"></script>
+    <script src="js/torbia.js"></script>
   </body>
 </html>
